@@ -70,3 +70,19 @@ add_filter( 'script_loader_tag', function ( $tag, $handle, $src ) {
 	}
 	return str_replace( ' src=', ' defer src=', $tag );
 }, 20, 3 );
+
+// Two tiny inline scripts expect their library to be loaded already, which is no longer true once scripts are deferred.
+add_action( 'wp_enqueue_scripts', function () {
+	if ( is_admin() || is_user_logged_in() || isset( $_GET['elementor-preview'] ) ) { // phpcs:ignore
+		return;
+	}
+	$s = wp_scripts();
+	if ( isset( $s->registered['jquery-ui-core'] ) ) {
+		unset( $s->registered['jquery-ui-core']->extra['before'] );
+		wp_register_script( 'dbc-ui-compat', DBC_URL . 'assets/js/ui-compat.js', array( 'jquery' ), DBC_VER, true );
+		$s->registered['jquery-ui-core']->deps[] = 'dbc-ui-compat';
+	}
+	if ( isset( $s->registered['wp-i18n'] ) && ! is_rtl() ) {
+		unset( $s->registered['wp-i18n']->extra['after'] ); // only sets the text direction to "ltr", which is the default
+	}
+}, 999 );
