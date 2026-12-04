@@ -1,0 +1,44 @@
+{
+ "services": [
+  {
+   "slug": "ios-app-development",
+   "title": "iOS App Development",
+   "desc": "Swift and SwiftUI apps for iPhone and iPad"
+  },
+  {
+   "slug": "android-app-development",
+   "title": "Android App Development",
+   "desc": "Kotlin apps for every Android device"
+  },
+  {
+   "slug": "flutter-app-development",
+   "title": "Flutter App Development",
+   "desc": "One codebase for iOS and Android"
+  },
+  {
+   "slug": "react-native-app-development",
+   "title": "React Native Development",
+   "desc": "Cross-platform apps that share code with web"
+  },
+  {
+   "slug": "/ai-app-development-company-dubai-uae/",
+   "title": "AI App Development",
+   "desc": "Chatbots, copilots and generative AI"
+  },
+  {
+   "slug": "app-automation",
+   "title": "App & Workflow Automation",
+   "desc": "QA automation, CI/CD and business workflows"
+  },
+  {
+   "slug": "ui-ux-design",
+   "title": "UI/UX Design",
+   "desc": "Research, prototypes and Arabic/English UI"
+  },
+  {
+   "slug": "web-development",
+   "title": "Web Apps & Dashboards",
+   "desc": "Portals, admin panels and APIs"
+  }
+ ]
+}

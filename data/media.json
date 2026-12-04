@@ -14,16 +14,6 @@
   "title": "DeviceBee icon",
   "alt": "DeviceBee"
  },
- "hero-phones": {
-  "file": "hero-phones.webp",
-  "title": "iOS and Android app screens",
-  "alt": "iOS and Android app screens designed by DeviceBee"
- },
- "hero-ai": {
-  "file": "hero-ai.webp",
-  "title": "AI assistant app interface",
-  "alt": "AI assistant app interface built by DeviceBee"
- },
  "cover-legal-platform": {
   "file": "cover-legal-platform.webp",
   "title": "Legal Platform app",
@@ -123,5 +113,180 @@
   "file": "cover-job-search-app-letsparttime.webp",
   "title": "LetsPartTime app",
   "alt": "LetsPartTime app by DeviceBee"
+ },
+ "app-bastah": {
+  "file": "app-bastah.webp",
+  "title": "Bastah shopping app",
+  "alt": "Bastah shopping app developed by DeviceBee"
+ },
+ "app-candy": {
+  "file": "app-candy.webp",
+  "title": "Candy Home smart appliance app",
+  "alt": "Candy Home smart appliance app developed by DeviceBee"
+ },
+ "app-chamber": {
+  "file": "app-chamber.webp",
+  "title": "Dubai Chamber app",
+  "alt": "Dubai Chamber app developed by DeviceBee"
+ },
+ "app-chowking": {
+  "file": "app-chowking.webp",
+  "title": "Chowking food ordering app",
+  "alt": "Chowking food ordering app developed by DeviceBee"
+ },
+ "app-cleanbasket": {
+  "file": "app-cleanbasket.webp",
+  "title": "Clean Basket laundry app",
+  "alt": "Clean Basket laundry app developed by DeviceBee"
+ },
+ "app-clickfood": {
+  "file": "app-clickfood.webp",
+  "title": "ClickFood delivery app",
+  "alt": "ClickFood delivery app developed by DeviceBee"
+ },
+ "app-emiratihub": {
+  "file": "app-emiratihub.webp",
+  "title": "Emirati Hub jobs app",
+  "alt": "Emirati Hub jobs app developed by DeviceBee"
+ },
+ "app-gear": {
+  "file": "app-gear.webp",
+  "title": "Gear car rental app",
+  "alt": "Gear car rental app developed by DeviceBee"
+ },
+ "app-honeywell": {
+  "file": "app-honeywell.webp",
+  "title": "Honeywell app",
+  "alt": "Honeywell app developed by DeviceBee"
+ },
+ "app-legal": {
+  "file": "app-legal.webp",
+  "title": "Legal Platform app",
+  "alt": "Legal Platform app developed by DeviceBee"
+ },
+ "app-lgsoms": {
+  "file": "app-lgsoms.webp",
+  "title": "LG SOMS app",
+  "alt": "LG SOMS app developed by DeviceBee"
+ },
+ "app-mubadala": {
+  "file": "app-mubadala.webp",
+  "title": "Mubadala app",
+  "alt": "Mubadala app developed by DeviceBee"
+ },
+ "app-saveme": {
+  "file": "app-saveme.webp",
+  "title": "SaveMe app",
+  "alt": "SaveMe app developed by DeviceBee"
+ },
+ "app-sofra": {
+  "file": "app-sofra.webp",
+  "title": "My Sofra food delivery app",
+  "alt": "My Sofra food delivery app developed by DeviceBee"
+ },
+ "app-superstamp": {
+  "file": "app-superstamp.webp",
+  "title": "SuperStamp loyalty app",
+  "alt": "SuperStamp loyalty app developed by DeviceBee"
+ },
+ "app-unilever": {
+  "file": "app-unilever.webp",
+  "title": "Unilever app",
+  "alt": "Unilever app developed by DeviceBee"
+ },
+ "app-wingstop": {
+  "file": "app-wingstop.webp",
+  "title": "Wingstop ordering app",
+  "alt": "Wingstop ordering app developed by DeviceBee"
+ },
+ "logo-al-tamimi-co": {
+  "file": "logo-al-tamimi-co.webp",
+  "title": "Al Tamimi & Co. logo",
+  "alt": "Al Tamimi & Co."
+ },
+ "logo-emaar": {
+  "file": "logo-emaar.webp",
+  "title": "Emaar logo",
+  "alt": "Emaar"
+ },
+ "logo-unilever": {
+  "file": "logo-unilever.webp",
+  "title": "Unilever logo",
+  "alt": "Unilever"
+ },
+ "logo-lg": {
+  "file": "logo-lg.webp",
+  "title": "LG logo",
+  "alt": "LG"
+ },
+ "logo-federal-youth-author": {
+  "file": "logo-federal-youth-author.webp",
+  "title": "Federal Youth Authority logo",
+  "alt": "Federal Youth Authority"
+ },
+ "logo-slb": {
+  "file": "logo-slb.webp",
+  "title": "SLB logo",
+  "alt": "SLB"
+ },
+ "logo-mubadala": {
+  "file": "logo-mubadala.webp",
+  "title": "Mubadala logo",
+  "alt": "Mubadala"
+ },
+ "logo-union-properties": {
+  "file": "logo-union-properties.webp",
+  "title": "Union Properties logo",
+  "alt": "Union Properties"
+ },
+ "logo-chalhoub-group": {
+  "file": "logo-chalhoub-group.webp",
+  "title": "Chalhoub Group logo",
+  "alt": "Chalhoub Group"
+ },
+ "logo-honeywell": {
+  "file": "logo-honeywell.webp",
+  "title": "Honeywell logo",
+  "alt": "Honeywell"
+ },
+ "logo-majid-al-futtaim": {
+  "file": "logo-majid-al-futtaim.webp",
+  "title": "Majid Al Futtaim logo",
+  "alt": "Majid Al Futtaim"
+ },
+ "logo-candy": {
+  "file": "logo-candy.webp",
+  "title": "Candy logo",
+  "alt": "Candy"
+ },
+ "logo-nutella": {
+  "file": "logo-nutella.webp",
+  "title": "Nutella logo",
+  "alt": "Nutella"
+ },
+ "logo-volkswagen": {
+  "file": "logo-volkswagen.webp",
+  "title": "Volkswagen logo",
+  "alt": "Volkswagen"
+ },
+ "logo-rta": {
+  "file": "logo-rta.webp",
+  "title": "RTA logo",
+  "alt": "RTA"
+ },
+ "logo-dubai-media": {
+  "file": "logo-dubai-media.webp",
+  "title": "Dubai Media logo",
+  "alt": "Dubai Media"
+ },
+ "logo-wingstop": {
+  "file": "logo-wingstop.webp",
+  "title": "Wingstop logo",
+  "alt": "Wingstop"
+ },
+ "logo-ngi-national-general": {
+  "file": "logo-ngi-national-general.webp",
+  "title": "NGI logo",
+  "alt": "NGI"
  }
 }

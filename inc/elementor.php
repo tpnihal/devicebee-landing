@@ -14,6 +14,11 @@ add_action( 'elementor/widgets/register', function ( $widgets ) {
 	require_once DBC_DIR . 'inc/widgets/class-faq.php';
 	require_once DBC_DIR . 'inc/widgets/class-contact-form.php';
 	require_once DBC_DIR . 'inc/widgets/class-marquee.php';
+	require_once DBC_DIR . 'inc/widgets/class-v3.php';
+	foreach ( array( 'Header', 'Showcase', 'Steps', 'Stats', 'Logos', 'Orbit', 'Services', 'Projects_Rail' ) as $c ) {
+		$class = '\\DeviceBee\\Widgets\\' . $c;
+		$widgets->register( new $class() );
+	}
 	$widgets->register( new \DeviceBee\Widgets\Nav_Menu() );
 	$widgets->register( new \DeviceBee\Widgets\Projects_Grid() );
 	$widgets->register( new \DeviceBee\Widgets\FAQ() );

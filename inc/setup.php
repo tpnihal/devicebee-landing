@@ -157,7 +157,7 @@ function dbc_setup_phase_two( $overwrite ) {
 	dbc_setup_kit( $log );
 
 	/* ---------- Projects ---------- */
-	dbc_setup_projects( $media, $log );
+	dbc_setup_projects( $media, $log, $overwrite );
 
 	/* ---------- Header and footer templates ---------- */
 	$opts = get_option( 'dbc_options', dbc_default_options() );
@@ -185,18 +185,24 @@ function dbc_setup_phase_two( $overwrite ) {
 	$pages = dbc_data( 'pages.json' );
 	$ids   = array();
 	foreach ( (array) $pages as $pg ) {
-		$existing = get_page_by_path( $pg['slug'], OBJECT, 'page' );
-		if ( $existing && ! $overwrite ) {
+		$parent   = ! empty( $pg['parent'] ) && isset( $ids[ $pg['parent'] ] ) ? (int) $ids[ $pg['parent'] ] : 0;
+		$path     = ( $parent ? $pg['parent'] . '/' : '' ) . $pg['slug'];
+		$data     = dbc_data( 'page-' . $pg['slug'] . '.json' );
+		$existing = get_page_by_path( $path, OBJECT, 'page' );
+		// Pages that have no design yet are placeholders: never replace a page someone has since built.
+		if ( $existing && ( ! $overwrite || ( ! $data && get_post_meta( $existing->ID, '_elementor_data', true ) ) ) ) {
 			$ids[ $pg['slug'] ] = $existing->ID;
-			$log[] = 'Page /' . $pg['slug'] . '/: kept';
+			$log[] = 'Page /' . $path . '/: kept';
 			continue;
 		}
 		$id = $existing ? $existing->ID : wp_insert_post( array(
-			'post_type'   => 'page',
-			'post_status' => 'publish',
-			'post_title'  => $pg['title'],
-			'post_name'   => $pg['slug'],
-			'menu_order'  => isset( $pg['order'] ) ? (int) $pg['order'] : 0,
+			'post_type'    => 'page',
+			'post_status'  => 'publish',
+			'post_title'   => $pg['title'],
+			'post_name'    => $pg['slug'],
+			'post_parent'  => $parent,
+			'post_content' => isset( $pg['content'] ) ? $pg['content'] : '',
+			'menu_order'   => isset( $pg['order'] ) ? (int) $pg['order'] : 0,
 		) );
 		if ( is_wp_error( $id ) || ! $id ) {
 			$log[] = 'Page /' . $pg['slug'] . '/: could not create';
@@ -204,7 +210,6 @@ function dbc_setup_phase_two( $overwrite ) {
 		}
 		wp_update_post( array( 'ID' => $id, 'post_title' => $pg['title'], 'post_status' => 'publish' ) );
 		update_post_meta( $id, '_wp_page_template', 'elementor_header_footer' );
-		$data = dbc_data( 'page-' . $pg['slug'] . '.json' );
 		if ( $data ) {
 			dbc_save_elementor( $id, dbc_tokens( $data, $media ), array( 'template' => 'elementor_header_footer' ) );
 		}
@@ -340,13 +345,18 @@ function dbc_setup_kit( &$log ) {
 	if ( $kit_data ) {
 		$current = get_post_meta( $kid, '_elementor_page_settings', true );
 		$current = is_array( $current ) ? $current : array();
+		foreach ( array_keys( $current ) as $k ) {
+			if ( false !== strpos( $k, '_typography_' ) || 0 === strpos( $k, 'link_' ) ) {
+				unset( $current[ $k ] ); // fonts come from the plugin's own two font files, not from Google Fonts
+			}
+		}
 		update_post_meta( $kid, '_elementor_page_settings', array_merge( $current, $kit_data ) );
 		delete_post_meta( $kid, '_elementor_css' );
-		$log[] = 'Global kit #' . $kid . ': brand colors, Sora + Plus Jakarta Sans, buttons, 1200px container';
+		$log[] = 'Global kit #' . $kid . ': brand colors, buttons, 1280px container (Outfit + Inter are served by the plugin)';
 	}
 }
 
-function dbc_setup_projects( $media, &$log ) {
+function dbc_setup_projects( $media, &$log, $overwrite = false ) {
 	$data = dbc_data( 'projects.json' );
 	if ( ! $data ) {
 		return;
@@ -358,7 +368,19 @@ function dbc_setup_projects( $media, &$log ) {
 	}
 	$made = 0;
 	foreach ( $data['projects'] as $i => $p ) {
-		if ( get_page_by_path( $p['slug'], OBJECT, 'project' ) ) {
+		$old = get_page_by_path( $p['slug'], OBJECT, 'project' );
+		if ( $old ) {
+			// Existing project: content is never touched. With "Overwrite" the design fields are refreshed.
+			if ( $overwrite ) {
+				wp_update_post( array( 'ID' => $old->ID, 'menu_order' => $i ) );
+				update_post_meta( $old->ID, '_dbc_featured', isset( $p['meta']['featured'] ) ? $p['meta']['featured'] : '' );
+				if ( ! empty( $p['meta']['color'] ) ) {
+					update_post_meta( $old->ID, '_dbc_color', $p['meta']['color'] );
+				}
+				if ( ! empty( $p['mockup'] ) && isset( $media[ $p['mockup'] ] ) ) {
+					update_post_meta( $old->ID, '_dbc_mockup', $media[ $p['mockup'] ]['id'] );
+				}
+			}
 			continue;
 		}
 		$id = wp_insert_post( array(
@@ -381,6 +403,9 @@ function dbc_setup_projects( $media, &$log ) {
 		if ( isset( $media[ $p['image'] ] ) ) {
 			set_post_thumbnail( $id, $media[ $p['image'] ]['id'] );
 		}
+		if ( ! empty( $p['mockup'] ) && isset( $media[ $p['mockup'] ] ) ) {
+			update_post_meta( $id, '_dbc_mockup', $media[ $p['mockup'] ]['id'] );
+		}
 		$made++;
 	}
 	$log[] = 'Projects: ' . $made . ' sample projects added, ' . count( $data['categories'] ) . ' categories';
@@ -397,8 +422,9 @@ function dbc_setup_menu( $ids, &$log ) {
 	} else {
 		$mid = wp_create_nav_menu( $name );
 	}
-	$add = function ( $title, $slug, $parent = 0 ) use ( $mid, $ids ) {
-		$args = array( 'menu-item-title' => $title, 'menu-item-status' => 'publish', 'menu-item-parent-id' => $parent );
+	$add = function ( $title, $slug, $parent = 0, $desc = '' ) use ( $mid, $ids ) {
+		$args = array( 'menu-item-title' => $title, 'menu-item-status' => 'publish', 'menu-item-parent-id' => $parent, 'menu-item-description' => $desc );
+		$slug = trim( $slug, '/' );
 		if ( 'home' === $slug ) {
 			$args['menu-item-url']  = home_url( '/' );
 			$args['menu-item-type'] = 'custom';
@@ -414,16 +440,17 @@ function dbc_setup_menu( $ids, &$log ) {
 	};
 	$add( 'Home', 'home' );
 	$services = $add( 'Services', 'services' );
-	$add( 'Mobile App Development Dubai', 'mobile-app-development-company-dubai', $services );
-	$add( 'App Development Abu Dhabi', 'mobile-app-development-company-in-abudhabi', $services );
-	$add( 'AI Development Dubai', 'ai-app-development-company-dubai-uae', $services );
+	$menu_data = dbc_data( 'menu.json' );
+	foreach ( (array) ( $menu_data ? $menu_data['services'] : array() ) as $sv ) {
+		$add( $sv['title'], $sv['slug'], $services, $sv['desc'] ); // the description shows under the title in the mega menu
+	}
 	$add( 'Portfolio', 'portfolio' );
 	$add( 'About Us', 'about-us' );
 	$add( 'Contact', 'contact-us' );
 	$locs           = get_theme_mod( 'nav_menu_locations', array() );
 	$locs['menu-1'] = $mid;
 	set_theme_mod( 'nav_menu_locations', $locs );
-	$log[] = 'Menu: Main menu assigned to the header';
+	$log[] = 'Menu: Main menu with service sub-items assigned to the header';
 }
 
 function dbc_setup_yoast( $media, &$log ) {

@@ -31,6 +31,10 @@
   "lifestyle": {
    "name": "Lifestyle & Fitness",
    "description": "Consumer apps for fitness, wellness, jobs and everyday life."
+  },
+  "ecommerce-retail": {
+   "name": "E-commerce & Retail",
+   "description": "Shopping, loyalty and connected-product apps for retailers and consumer brands."
   }
  },
  "projects": [
@@ -56,8 +60,387 @@
     "services": "UI/UX design, Mobile apps, Web portal, Admin dashboard",
     "featured": "1",
     "features": "Case submission by legal category\nSecure document upload\nLawyer directory with filters and reviews\nIn-app video calls and chat\nAppointment scheduling\nReal-time case status notifications",
-    "stats": "1M+|Downloads\n4.8/5|App rating\n$1M+|Funding raised"
-   }
+    "stats": "1M+|Downloads\n4.8/5|App rating\n$1M+|Funding raised",
+    "color": "#6a6af5"
+   },
+   "mockup": "app-legal"
+  },
+  {
+   "slug": "wingstop",
+   "title": "Wingstop",
+   "categories": [
+    "food-delivery"
+   ],
+   "excerpt": "Ordering, loyalty and delivery app for Wingstop restaurants in the UAE.",
+   "content": "<p>DeviceBee designed and built the Wingstop ordering experience for iOS and Android: menu browsing, customisation, checkout, loyalty and delivery tracking.</p>",
+   "tech": [
+    "iOS",
+    "Android"
+   ],
+   "image": "app-wingstop",
+   "meta": {
+    "client": "Wingstop",
+    "location": "UAE",
+    "platforms": "iOS, Android",
+    "services": "UI/UX design, Mobile apps",
+    "stats": "iOS|Android\nUAE|Launch",
+    "color": "#26b062",
+    "featured": "1"
+   },
+   "mockup": "app-wingstop"
+  },
+  {
+   "slug": "gear",
+   "title": "Gear",
+   "categories": [
+    "logistics-mobility"
+   ],
+   "excerpt": "Rent luxury and everyday cars across Dubai in a few taps, with live availability and in-app booking.",
+   "content": "<p>Gear lets customers browse cars, compare prices, book and pay from their phone, while rental partners manage fleet and bookings from a dashboard.</p>",
+   "tech": [
+    "iOS",
+    "Android",
+    "Web"
+   ],
+   "image": "app-gear",
+   "meta": {
+    "client": "Gear",
+    "location": "Dubai, UAE",
+    "platforms": "iOS, Android, Web",
+    "services": "UI/UX design, Mobile apps, Admin dashboard",
+    "stats": "24/7|Booking\niOS|Android",
+    "color": "#ffc24a",
+    "featured": "1"
+   },
+   "mockup": "app-gear"
+  },
+  {
+   "slug": "dubai-chamber",
+   "title": "Dubai Chamber App",
+   "categories": [
+    "government-enterprise"
+   ],
+   "excerpt": "Design and development of the Dubai Chamber mobile app, giving members fast access to services, events and business updates.",
+   "content": "<p>Dubai Chamber needed an app that matches the quality of its member services. Our UI/UX team crafted a clean, bilingual interface and our engineers built native-quality iOS and Android apps connected to the Chamber's service platforms.</p>",
+   "tech": [
+    "iOS",
+    "Android",
+    "REST APIs"
+   ],
+   "image": "cover-dubai-chamber",
+   "meta": {
+    "client": "Dubai Chamber",
+    "location": "Dubai, UAE",
+    "platforms": "iOS, Android",
+    "services": "Product design, Mobile apps, Integration",
+    "featured": "1",
+    "features": "Member services on mobile\nEvents and registrations\nNews and business updates\nArabic and English interface\nSecure member login",
+    "stats": "",
+    "color": "#4fb3f2"
+   },
+   "mockup": "app-chamber"
+  },
+  {
+   "slug": "emirati-hub",
+   "title": "Emirati Hub",
+   "categories": [
+    "government-enterprise"
+   ],
+   "excerpt": "A premium job platform built for UAE nationals, connecting Emirati talent with employers.",
+   "content": "<p>Emirati Hub helps UAE nationals discover jobs, build a profile and apply in a few taps, while employers manage listings and candidates from a web dashboard.</p>",
+   "tech": [
+    "iOS",
+    "Android",
+    "Web"
+   ],
+   "image": "app-emiratihub",
+   "meta": {
+    "client": "Emirati Hub",
+    "location": "UAE",
+    "platforms": "iOS, Android, Web",
+    "services": "UI/UX design, Mobile apps, Web dashboard",
+    "stats": "UAE|Nationals\niOS|Android",
+    "color": "#5fa8ff",
+    "featured": "1"
+   },
+   "mockup": "app-emiratihub"
+  },
+  {
+   "slug": "bastah",
+   "title": "Bastah",
+   "categories": [
+    "ecommerce-retail"
+   ],
+   "excerpt": "A fashion and lifestyle shopping app with a smooth catalogue, cart and checkout.",
+   "content": "<p>Bastah brings fashion and lifestyle shopping to mobile with fast browsing, wishlists, secure checkout and an admin panel to manage products and orders.</p>",
+   "tech": [
+    "iOS",
+    "Android",
+    "Web"
+   ],
+   "image": "app-bastah",
+   "meta": {
+    "client": "Bastah",
+    "location": "UAE",
+    "platforms": "iOS, Android, Web admin",
+    "services": "UI/UX design, Mobile apps, Admin dashboard",
+    "stats": "iOS|Android\nWeb|Admin",
+    "color": "#e3c39c",
+    "featured": "1"
+   },
+   "mockup": "app-bastah"
+  },
+  {
+   "slug": "candy-home",
+   "title": "Candy Home",
+   "categories": [
+    "ecommerce-retail"
+   ],
+   "excerpt": "A connected appliance app that lets Candy customers control and monitor their home devices.",
+   "content": "<p>The Candy Home app pairs with connected appliances so customers can start programmes, check status and get alerts from their phone.</p>",
+   "tech": [
+    "iOS",
+    "Android",
+    "IoT"
+   ],
+   "image": "app-candy",
+   "meta": {
+    "client": "Candy",
+    "location": "UAE",
+    "platforms": "iOS, Android",
+    "services": "UI/UX design, Mobile apps",
+    "stats": "IoT|Devices\niOS|Android",
+    "color": "#38c2ff",
+    "featured": "1"
+   },
+   "mockup": "app-candy"
+  },
+  {
+   "slug": "clean-basket-app",
+   "title": "CleanBasket",
+   "categories": [
+    "on-demand"
+   ],
+   "excerpt": "A laundry pickup and delivery app in Jeddah with service selection, scheduling, live order tracking and provider dashboards.",
+   "content": "<p>CleanBasket lets customers schedule laundry pickups from their doorstep, choose services and track orders in real time. Admin and service provider dashboards give the business full control of orders and customers.</p>",
+   "tech": [
+    "Flutter",
+    "Laravel"
+   ],
+   "image": "cover-clean-basket-app",
+   "meta": {
+    "client": "CleanBasket",
+    "location": "Jeddah, Saudi Arabia",
+    "platforms": "iOS, Android, Web",
+    "services": "Mobile apps, Dashboards",
+    "featured": "1",
+    "features": "Doorstep pickup scheduling\nService and price selection\nReal-time order tracking\nAdmin and provider dashboards\nDeals and discounts",
+    "stats": "",
+    "color": "#4fd1b5"
+   },
+   "mockup": "app-cleanbasket"
+  },
+  {
+   "slug": "sofra-app",
+   "title": "Sofra",
+   "categories": [
+    "food-delivery"
+   ],
+   "excerpt": "A one-stop ordering app in the UAE for food, groceries and medicine delivery with real-time tracking and secure payments.",
+   "content": "<p>Sofra brings restaurants, grocery stores and pharmacies into one app. Customers browse menus, order in a few taps, pay securely and follow their order from preparation to delivery.</p>",
+   "tech": [
+    "Flutter",
+    "Firebase"
+   ],
+   "image": "cover-sofra-app",
+   "meta": {
+    "client": "Sofra",
+    "location": "UAE",
+    "platforms": "iOS, Android",
+    "services": "Mobile apps, Vendor dashboard",
+    "featured": "1",
+    "features": "Restaurants, groceries and pharmacies in one app\nReal-time tracking\nCard and cash on delivery\nPersonalised recommendations\nExclusive deals",
+    "stats": "",
+    "color": "#ff8a4c"
+   },
+   "mockup": "app-sofra"
+  },
+  {
+   "slug": "honeywell-valueseries-app",
+   "title": "Honeywell ValueSeries App",
+   "categories": [
+    "government-enterprise"
+   ],
+   "excerpt": "A product portfolio app for Honeywell Safety & Productivity Solutions that helps sales teams and partners present the ValueSeries range.",
+   "content": "<p>Honeywell wanted a portfolio app that brings its ValueSeries products to life for distributors and partners. We designed an immersive catalogue with product details, specifications and media that works smoothly on phones and tablets.</p>",
+   "tech": [
+    "iOS",
+    "Android"
+   ],
+   "image": "cover-honeywell-valueseries-app",
+   "meta": {
+    "client": "Honeywell",
+    "location": "Middle East",
+    "platforms": "iOS, Android",
+    "services": "UI/UX design, Mobile apps",
+    "featured": "1",
+    "features": "Interactive product catalogue\nSpecifications and media\nOffline-ready content\nTablet and phone layouts",
+    "stats": "",
+    "color": "#3a3d5c"
+   },
+   "mockup": "app-honeywell"
+  },
+  {
+   "slug": "superstamp",
+   "title": "SuperStamp",
+   "categories": [
+    "ecommerce-retail"
+   ],
+   "excerpt": "Digital stamp cards and rewards that help UAE retailers bring customers back.",
+   "content": "<p>SuperStamp replaces paper loyalty cards with a mobile app for customers and a web dashboard where retailers create offers and track visits.</p>",
+   "tech": [
+    "iOS",
+    "Android",
+    "Web"
+   ],
+   "image": "app-superstamp",
+   "meta": {
+    "client": "SuperStamp",
+    "location": "UAE",
+    "platforms": "iOS, Android, Web",
+    "services": "UI/UX design, Mobile apps, Web dashboard",
+    "stats": "iOS|Android\nWeb|Dashboard",
+    "color": "#ff6aa2",
+    "featured": "1"
+   },
+   "mockup": "app-superstamp"
+  },
+  {
+   "slug": "save-me-app",
+   "title": "SaveMe",
+   "categories": [
+    "food-delivery"
+   ],
+   "excerpt": "A multi-vendor food delivery app in Dubai that offers discounted meals from well-known restaurants.",
+   "content": "<p>SaveMe helps diners in Dubai enjoy great food for less. Restaurants list discounted meals and customers order for delivery or pickup. We built the customer app, restaurant tools and admin platform.</p>",
+   "tech": [
+    "React Native",
+    "Laravel"
+   ],
+   "image": "cover-save-me-app",
+   "meta": {
+    "client": "SaveMe",
+    "location": "Dubai, UAE",
+    "platforms": "iOS, Android",
+    "services": "Mobile apps, Admin platform",
+    "featured": "1",
+    "features": "Discounted restaurant deals\nDelivery and pickup\nRestaurant management tools\nAdmin and finance reports",
+    "stats": "",
+    "color": "#5ad08a"
+   },
+   "mockup": "app-saveme"
+  },
+  {
+   "slug": "clickfood",
+   "title": "ClickFood",
+   "categories": [
+    "food-delivery"
+   ],
+   "excerpt": "A food and grocery delivery platform built in React Native and launched in the UAE and Lebanon with 300+ partner restaurants.",
+   "content": "<p>ClickFood lets users order from hundreds of local restaurants and grocery stores, track deliveries live and enjoy exclusive deals. We built the customer app, restaurant and driver apps, and the operations dashboard on a React Native stack for fast releases on both platforms.</p>",
+   "tech": [
+    "React Native",
+    "Node.js",
+    "Google Maps"
+   ],
+   "image": "cover-clickfood",
+   "meta": {
+    "client": "ClickFood",
+    "location": "UAE and Lebanon",
+    "platforms": "iOS, Android, Web",
+    "services": "UI/UX design, Mobile apps, Admin panel",
+    "featured": "",
+    "features": "Multi-vendor restaurant and grocery ordering\nLive order tracking\nDeals and promotions\nRestaurant and driver apps\nOperations dashboard",
+    "stats": "300+|Partner restaurants\n2|Countries",
+    "color": "#ff6b5e"
+   },
+   "mockup": "app-clickfood"
+  },
+  {
+   "slug": "chowking",
+   "title": "Chowking",
+   "categories": [
+    "food-delivery"
+   ],
+   "excerpt": "A branded food delivery app for the Chowking restaurant chain in Dubai with menu ordering, offers and order tracking.",
+   "content": "<p>Chowking needed its own ordering channel in Dubai. We built a branded app with the full menu, combo offers, saved addresses and live order status, connected to the restaurants' kitchen workflow.</p>",
+   "tech": [
+    "iOS",
+    "Android"
+   ],
+   "image": "cover-chowking",
+   "meta": {
+    "client": "Chowking",
+    "location": "Dubai, UAE",
+    "platforms": "iOS, Android",
+    "services": "Mobile apps",
+    "featured": "",
+    "features": "Branded menu ordering\nCombo deals\nSaved addresses\nLive order status",
+    "stats": "",
+    "color": "#f5841f"
+   },
+   "mockup": "app-chowking"
+  },
+  {
+   "slug": "lg-soms-app",
+   "title": "LG Sell Out Management System",
+   "categories": [
+    "government-enterprise"
+   ],
+   "excerpt": "A business app for LG that tracks sell-out performance across retail partners and gives managers real-time sales insight.",
+   "content": "<p>LG's sales teams needed a faster way to capture and review sell-out data from retail partners. We built a mobile system that collects store data, syncs it to a central dashboard and gives managers clear, real-time reports.</p>",
+   "tech": [
+    "React Native",
+    "Node.js",
+    "Power BI"
+   ],
+   "image": "cover-lg-soms-app",
+   "meta": {
+    "client": "LG Electronics",
+    "location": "UAE",
+    "platforms": "iOS, Android, Web",
+    "services": "Mobile apps, Dashboard, Integrations",
+    "featured": "",
+    "features": "Sell-out data capture in store\nReal-time sales dashboards\nRole-based access\nReports by store, region and product",
+    "stats": "",
+    "color": "#c2416b"
+   },
+   "mockup": "app-lgsoms"
+  },
+  {
+   "slug": "car-rental-app",
+   "title": "RentPro Car Rental",
+   "categories": [
+    "logistics-mobility"
+   ],
+   "excerpt": "A car rental app with a wide vehicle selection, real-time availability, flexible plans and secure payments.",
+   "content": "<p>RentPro makes renting a car fast and transparent. Customers compare vehicles, check live availability, choose flexible rental plans and pay securely in the app.</p>",
+   "tech": [
+    "Flutter",
+    "Laravel"
+   ],
+   "image": "cover-car-rental-app",
+   "meta": {
+    "client": "RentPro",
+    "location": "UAE",
+    "platforms": "iOS, Android",
+    "services": "Mobile apps, Admin panel",
+    "featured": "",
+    "features": "Vehicle catalogue\nReal-time availability\nFlexible rental plans\nReviews and ratings\nSecure payments",
+    "stats": "",
+    "color": "#ffc24a"
+   },
+   "mockup": "app-gear"
   },
   {
    "slug": "ngi-health",
@@ -78,7 +461,7 @@
     "location": "UAE",
     "platforms": "iOS, Android",
     "services": "Product design, Mobile apps, Integrations",
-    "featured": "1",
+    "featured": "",
     "features": "Claims submission and tracking\nTelehealth consultations\nAppointment booking\nAI health tips\nUAE PASS integration\nPolicy and network directory",
     "stats": "100K+|Downloads\n4.5/5|App rating\n$100M+|Client funding"
    }
@@ -102,80 +485,9 @@
     "location": "UAE",
     "platforms": "iOS, Android, Web",
     "services": "UI/UX design, Mobile apps, Web platform",
-    "featured": "1",
+    "featured": "",
     "features": "Service marketplace with verified providers\nOnline booking and payments\nHome service scheduling\nProvider dashboard\nRatings and reviews\nAdmin panel and reports",
     "stats": "10K+|Downloads\n4.8/5|App rating\n$0.5M+|Funding raised"
-   }
-  },
-  {
-   "slug": "dubai-chamber",
-   "title": "Dubai Chamber App",
-   "categories": [
-    "government-enterprise"
-   ],
-   "excerpt": "Design and development of the Dubai Chamber mobile app, giving members fast access to services, events and business updates.",
-   "content": "<p>Dubai Chamber needed an app that matches the quality of its member services. Our UI/UX team crafted a clean, bilingual interface and our engineers built native-quality iOS and Android apps connected to the Chamber's service platforms.</p>",
-   "tech": [
-    "iOS",
-    "Android",
-    "REST APIs"
-   ],
-   "image": "cover-dubai-chamber",
-   "meta": {
-    "client": "Dubai Chamber",
-    "location": "Dubai, UAE",
-    "platforms": "iOS, Android",
-    "services": "Product design, Mobile apps, Integration",
-    "featured": "",
-    "features": "Member services on mobile\nEvents and registrations\nNews and business updates\nArabic and English interface\nSecure member login",
-    "stats": ""
-   }
-  },
-  {
-   "slug": "honeywell-valueseries-app",
-   "title": "Honeywell ValueSeries App",
-   "categories": [
-    "government-enterprise"
-   ],
-   "excerpt": "A product portfolio app for Honeywell Safety & Productivity Solutions that helps sales teams and partners present the ValueSeries range.",
-   "content": "<p>Honeywell wanted a portfolio app that brings its ValueSeries products to life for distributors and partners. We designed an immersive catalogue with product details, specifications and media that works smoothly on phones and tablets.</p>",
-   "tech": [
-    "iOS",
-    "Android"
-   ],
-   "image": "cover-honeywell-valueseries-app",
-   "meta": {
-    "client": "Honeywell",
-    "location": "Middle East",
-    "platforms": "iOS, Android",
-    "services": "UI/UX design, Mobile apps",
-    "featured": "",
-    "features": "Interactive product catalogue\nSpecifications and media\nOffline-ready content\nTablet and phone layouts",
-    "stats": ""
-   }
-  },
-  {
-   "slug": "lg-soms-app",
-   "title": "LG Sell Out Management System",
-   "categories": [
-    "government-enterprise"
-   ],
-   "excerpt": "A business app for LG that tracks sell-out performance across retail partners and gives managers real-time sales insight.",
-   "content": "<p>LG's sales teams needed a faster way to capture and review sell-out data from retail partners. We built a mobile system that collects store data, syncs it to a central dashboard and gives managers clear, real-time reports.</p>",
-   "tech": [
-    "React Native",
-    "Node.js",
-    "Power BI"
-   ],
-   "image": "cover-lg-soms-app",
-   "meta": {
-    "client": "LG Electronics",
-    "location": "UAE",
-    "platforms": "iOS, Android, Web",
-    "services": "Mobile apps, Dashboard, Integrations",
-    "featured": "1",
-    "features": "Sell-out data capture in store\nReal-time sales dashboards\nRole-based access\nReports by store, region and product",
-    "stats": ""
    }
   },
   {
@@ -202,99 +514,6 @@
    }
   },
   {
-   "slug": "clickfood",
-   "title": "ClickFood",
-   "categories": [
-    "food-delivery"
-   ],
-   "excerpt": "A food and grocery delivery platform built in React Native and launched in the UAE and Lebanon with 300+ partner restaurants.",
-   "content": "<p>ClickFood lets users order from hundreds of local restaurants and grocery stores, track deliveries live and enjoy exclusive deals. We built the customer app, restaurant and driver apps, and the operations dashboard on a React Native stack for fast releases on both platforms.</p>",
-   "tech": [
-    "React Native",
-    "Node.js",
-    "Google Maps"
-   ],
-   "image": "cover-clickfood",
-   "meta": {
-    "client": "ClickFood",
-    "location": "UAE and Lebanon",
-    "platforms": "iOS, Android, Web",
-    "services": "UI/UX design, Mobile apps, Admin panel",
-    "featured": "1",
-    "features": "Multi-vendor restaurant and grocery ordering\nLive order tracking\nDeals and promotions\nRestaurant and driver apps\nOperations dashboard",
-    "stats": "300+|Partner restaurants\n2|Countries"
-   }
-  },
-  {
-   "slug": "sofra-app",
-   "title": "Sofra",
-   "categories": [
-    "food-delivery"
-   ],
-   "excerpt": "A one-stop ordering app in the UAE for food, groceries and medicine delivery with real-time tracking and secure payments.",
-   "content": "<p>Sofra brings restaurants, grocery stores and pharmacies into one app. Customers browse menus, order in a few taps, pay securely and follow their order from preparation to delivery.</p>",
-   "tech": [
-    "Flutter",
-    "Firebase"
-   ],
-   "image": "cover-sofra-app",
-   "meta": {
-    "client": "Sofra",
-    "location": "UAE",
-    "platforms": "iOS, Android",
-    "services": "Mobile apps, Vendor dashboard",
-    "featured": "",
-    "features": "Restaurants, groceries and pharmacies in one app\nReal-time tracking\nCard and cash on delivery\nPersonalised recommendations\nExclusive deals",
-    "stats": ""
-   }
-  },
-  {
-   "slug": "save-me-app",
-   "title": "SaveMe",
-   "categories": [
-    "food-delivery"
-   ],
-   "excerpt": "A multi-vendor food delivery app in Dubai that offers discounted meals from well-known restaurants.",
-   "content": "<p>SaveMe helps diners in Dubai enjoy great food for less. Restaurants list discounted meals and customers order for delivery or pickup. We built the customer app, restaurant tools and admin platform.</p>",
-   "tech": [
-    "React Native",
-    "Laravel"
-   ],
-   "image": "cover-save-me-app",
-   "meta": {
-    "client": "SaveMe",
-    "location": "Dubai, UAE",
-    "platforms": "iOS, Android",
-    "services": "Mobile apps, Admin platform",
-    "featured": "",
-    "features": "Discounted restaurant deals\nDelivery and pickup\nRestaurant management tools\nAdmin and finance reports",
-    "stats": ""
-   }
-  },
-  {
-   "slug": "chowking",
-   "title": "Chowking",
-   "categories": [
-    "food-delivery"
-   ],
-   "excerpt": "A branded food delivery app for the Chowking restaurant chain in Dubai with menu ordering, offers and order tracking.",
-   "content": "<p>Chowking needed its own ordering channel in Dubai. We built a branded app with the full menu, combo offers, saved addresses and live order status, connected to the restaurants' kitchen workflow.</p>",
-   "tech": [
-    "iOS",
-    "Android"
-   ],
-   "image": "cover-chowking",
-   "meta": {
-    "client": "Chowking",
-    "location": "Dubai, UAE",
-    "platforms": "iOS, Android",
-    "services": "Mobile apps",
-    "featured": "",
-    "features": "Branded menu ordering\nCombo deals\nSaved addresses\nLive order status",
-    "stats": ""
-   }
-  },
-  {
    "slug": "glamji",
    "title": "GlamJi",
    "categories": [
@@ -314,29 +533,6 @@
     "services": "UI/UX design, Mobile apps",
     "featured": "",
     "features": "Salon and stylist discovery\nInstant booking\nSalon dashboard\nReminders and notifications",
-    "stats": ""
-   }
-  },
-  {
-   "slug": "clean-basket-app",
-   "title": "CleanBasket",
-   "categories": [
-    "on-demand"
-   ],
-   "excerpt": "A laundry pickup and delivery app in Jeddah with service selection, scheduling, live order tracking and provider dashboards.",
-   "content": "<p>CleanBasket lets customers schedule laundry pickups from their doorstep, choose services and track orders in real time. Admin and service provider dashboards give the business full control of orders and customers.</p>",
-   "tech": [
-    "Flutter",
-    "Laravel"
-   ],
-   "image": "cover-clean-basket-app",
-   "meta": {
-    "client": "CleanBasket",
-    "location": "Jeddah, Saudi Arabia",
-    "platforms": "iOS, Android, Web",
-    "services": "Mobile apps, Dashboards",
-    "featured": "",
-    "features": "Doorstep pickup scheduling\nService and price selection\nReal-time order tracking\nAdmin and provider dashboards\nDeals and discounts",
     "stats": ""
    }
   },
@@ -388,29 +584,6 @@
    }
   },
   {
-   "slug": "car-rental-app",
-   "title": "RentPro Car Rental",
-   "categories": [
-    "logistics-mobility"
-   ],
-   "excerpt": "A car rental app with a wide vehicle selection, real-time availability, flexible plans and secure payments.",
-   "content": "<p>RentPro makes renting a car fast and transparent. Customers compare vehicles, check live availability, choose flexible rental plans and pay securely in the app.</p>",
-   "tech": [
-    "Flutter",
-    "Laravel"
-   ],
-   "image": "cover-car-rental-app",
-   "meta": {
-    "client": "RentPro",
-    "location": "UAE",
-    "platforms": "iOS, Android",
-    "services": "Mobile apps, Admin panel",
-    "featured": "",
-    "features": "Vehicle catalogue\nReal-time availability\nFlexible rental plans\nReviews and ratings\nSecure payments",
-    "stats": ""
-   }
-  },
-  {
    "slug": "fesilah-app",
    "title": "Fesilah Plant Care",
    "categories": [
@@ -429,7 +602,7 @@
     "location": "UAE",
     "platforms": "iOS, Android",
     "services": "AI integration, Mobile apps",
-    "featured": "1",
+    "featured": "",
     "features": "AI plant identification\nDisease detection\nPlant database\nConsult plant doctors\nCare reminders",
     "stats": ""
    }

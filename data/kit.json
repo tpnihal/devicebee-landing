@@ -13,7 +13,7 @@
   {
    "_id": "text",
    "title": "Body text",
-   "color": "#4A5068"
+   "color": "#555A70"
   },
   {
    "_id": "accent",
@@ -25,27 +25,32 @@
   {
    "_id": "dbink",
    "title": "Ink",
-   "color": "#12142B"
+   "color": "#0B0D1F"
   },
   {
-   "_id": "dbdeep",
-   "title": "Deep navy",
-   "color": "#0C0C3A"
+   "_id": "dbmute",
+   "title": "Grey (two-tone headings)",
+   "color": "#9A9FB2"
   },
   {
    "_id": "dbblue7",
    "title": "Blue dark",
-   "color": "#0244D6"
+   "color": "#0B55E0"
   },
   {
    "_id": "dbsoft",
    "title": "Soft background",
-   "color": "#F5F8FF"
+   "color": "#F4F5F8"
+  },
+  {
+   "_id": "dbtint",
+   "title": "Blue tint",
+   "color": "#EAF3FF"
   },
   {
    "_id": "dbline",
    "title": "Lines",
-   "color": "#E4E8F3"
+   "color": "#E9EBF2"
   }
  ],
  "system_typography": [
@@ -53,75 +58,49 @@
    "_id": "primary",
    "title": "Headings",
    "typography_typography": "custom",
-   "typography_font_family": "Sora",
-   "typography_font_weight": "800"
+   "typography_font_family": "",
+   "typography_font_weight": "300"
   },
   {
    "_id": "secondary",
    "title": "Subheadings",
    "typography_typography": "custom",
-   "typography_font_family": "Sora",
-   "typography_font_weight": "700"
+   "typography_font_family": "",
+   "typography_font_weight": "400"
   },
   {
    "_id": "text",
    "title": "Body",
    "typography_typography": "custom",
-   "typography_font_family": "Plus Jakarta Sans",
+   "typography_font_family": "",
    "typography_font_weight": "400"
   },
   {
    "_id": "accent",
    "title": "Buttons",
    "typography_typography": "custom",
-   "typography_font_family": "Plus Jakarta Sans",
-   "typography_font_weight": "700"
+   "typography_font_family": "",
+   "typography_font_weight": "500"
   }
  ],
- "body_color": "#4A5068",
- "body_typography_typography": "custom",
- "body_typography_font_family": "Plus Jakarta Sans",
- "body_typography_font_size": {
-  "unit": "px",
-  "size": 16,
-  "sizes": []
- },
- "body_typography_line_height": {
-  "unit": "em",
-  "size": 1.6,
-  "sizes": []
- },
- "h1_color": "#12142B",
- "h2_color": "#12142B",
- "h3_color": "#12142B",
- "h1_typography_typography": "custom",
- "h1_typography_font_family": "Sora",
- "h1_typography_font_weight": "800",
- "h2_typography_typography": "custom",
- "h2_typography_font_family": "Sora",
- "h2_typography_font_weight": "800",
- "h3_typography_typography": "custom",
- "h3_typography_font_family": "Sora",
- "h3_typography_font_weight": "700",
- "link_normal_color": "#0244D6",
- "link_hover_color": "#1E7BFF",
- "button_typography_typography": "custom",
- "button_typography_font_family": "Plus Jakarta Sans",
- "button_typography_font_weight": "700",
+ "body_color": "#555A70",
+ "h1_color": "#0B0D1F",
+ "h2_color": "#0B0D1F",
+ "h3_color": "#0B0D1F",
  "button_text_color": "#FFFFFF",
  "button_background_color": "#1E7BFF",
- "button_hover_background_color": "#0244D6",
+ "button_hover_background_color": "#0B55E0",
  "button_border_radius": {
   "unit": "px",
-  "top": "999",
-  "right": "999",
-  "bottom": "999",
-  "left": "999",
+  "top": "14",
+  "right": "14",
+  "bottom": "14",
+  "left": "14",
   "isLinked": true
  },
  "container_width": {
   "unit": "px",
-  "size": 1200,
+  "size": 1280,
   "sizes": []
  },
  "space_between_widgets": {

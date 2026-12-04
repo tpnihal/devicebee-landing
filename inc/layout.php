@@ -15,9 +15,14 @@ function dbc_template_ready( $id ) {
 }
 
 add_action( 'wp_enqueue_scripts', function () {
-	wp_enqueue_style( 'devicebee', DBC_URL . 'assets/css/devicebee.css', array(), DBC_VER );
-	wp_enqueue_script( 'devicebee', DBC_URL . 'assets/js/devicebee.js', array(), DBC_VER, array( 'strategy' => 'defer', 'in_footer' => true ) );
-	wp_localize_script( 'devicebee', 'dbcData', array( 'ajax' => admin_url( 'admin-ajax.php' ) ) );
+	// v3 design system (header, footer, home, app bar) loads everywhere; the older inner-page styles only off the home page.
+	wp_enqueue_style( 'db3', DBC_URL . 'assets/css/db3.css', array(), DBC_VER );
+	wp_enqueue_script( 'db3', DBC_URL . 'assets/js/db3.js', array(), DBC_VER, array( 'strategy' => 'defer', 'in_footer' => true ) );
+	if ( ! is_front_page() ) {
+		wp_enqueue_style( 'devicebee', DBC_URL . 'assets/css/devicebee.css', array( 'db3' ), DBC_VER );
+		wp_enqueue_script( 'devicebee', DBC_URL . 'assets/js/devicebee.js', array(), DBC_VER, array( 'strategy' => 'defer', 'in_footer' => true ) );
+		wp_localize_script( 'devicebee', 'dbcData', array( 'ajax' => admin_url( 'admin-ajax.php' ) ) );
+	}
 
 	// Load the header/footer template CSS in <head> to avoid a flash of unstyled header.
 	if ( did_action( 'elementor/loaded' ) && class_exists( '\Elementor\Core\Files\CSS\Post' ) ) {
@@ -36,10 +41,17 @@ function dbc_render_template( $id ) {
 	return \Elementor\Plugin::instance()->frontend->get_builder_content_for_display( (int) $id, false );
 }
 
+// The two font files are needed for the first paint: fetch them early.
+add_action( 'wp_head', function () {
+	foreach ( array( 'outfit', 'inter' ) as $f ) {
+		echo '<link rel="preload" href="' . esc_url( DBC_URL . 'assets/fonts/' . $f . '.woff2' ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
+	}
+}, 1 );
+
 add_action( 'wp_body_open', function () {
-	echo '<a class="dbc-skip" href="#content">' . esc_html__( 'Skip to content', 'devicebee' ) . '</a>';
+	echo '<a class="db-skip" href="#content">' . esc_html__( 'Skip to content', 'devicebee' ) . '</a>';
 	$html = dbc_render_template( dbc_opt( 'header_id' ) );
-	echo '<header id="site-header" class="dbc-header" role="banner">';
+	echo '<header id="site-header" class="db-header" role="banner">';
 	if ( $html ) {
 		echo $html; // phpcs:ignore
 	} else {
@@ -50,7 +62,7 @@ add_action( 'wp_body_open', function () {
 
 add_action( 'get_footer', function () {
 	$html = dbc_render_template( dbc_opt( 'footer_id' ) );
-	echo '<footer id="site-footer" class="dbc-footer" role="contentinfo">';
+	echo '<footer id="site-footer" class="db-footer" role="contentinfo">';
 	if ( $html ) {
 		echo $html; // phpcs:ignore
 	} else {
@@ -58,17 +70,12 @@ add_action( 'get_footer', function () {
 	}
 	echo '</footer>';
 	if ( dbc_opt( 'show_whatsapp', 1 ) && dbc_opt( 'whatsapp' ) ) {
-		echo '<a class="dbc-wa" href="' . esc_url( 'https://wa.me/' . preg_replace( '/\D/', '', dbc_opt( 'whatsapp' ) ) ) . '" target="_blank" rel="noopener" aria-label="' . esc_attr__( 'Chat with DeviceBee on WhatsApp', 'devicebee' ) . '">' . dbc_icon( 'whatsapp', 28 ) . '</a>'; // phpcs:ignore
+		echo '<a class="db-wa" href="' . esc_url( 'https://wa.me/' . preg_replace( '/\D/', '', dbc_opt( 'whatsapp' ) ) ) . '" target="_blank" rel="noopener" aria-label="' . esc_attr__( 'Chat with DeviceBee on WhatsApp', 'devicebee' ) . '">' . dbc_icon( 'whatsapp', 28 ) . '</a>'; // phpcs:ignore
 	}
 } );
 
 function dbc_fallback_header() {
-	$logo = get_option( 'dbc_media', array() );
-	$logo = isset( $logo['devicebee-logo'] ) ? $logo['devicebee-logo']['url'] : '';
-	echo '<div class="dbc-wrap dbc-fallback-head">';
-	echo '<a class="dbc-fallback-head__logo" href="' . esc_url( home_url( '/' ) ) . '">' . ( $logo ? '<img src="' . esc_url( $logo ) . '" width="150" height="40" alt="DeviceBee">' : 'DeviceBee' ) . '</a>';
-	echo dbc_nav_markup( 0 ); // phpcs:ignore
-	echo '</div>';
+	echo db_header_markup(); // phpcs:ignore
 }
 
 /** Navigation markup shared by the Nav Menu widget and the fallback header. */

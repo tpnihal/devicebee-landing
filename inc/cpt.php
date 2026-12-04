@@ -16,6 +16,8 @@ function dbc_project_fields() {
 		'appstore'  => array( 'label' => __( 'App Store URL', 'devicebee' ), 'type' => 'url' ),
 		'playstore' => array( 'label' => __( 'Google Play URL', 'devicebee' ), 'type' => 'url' ),
 		'website'   => array( 'label' => __( 'Website URL', 'devicebee' ), 'type' => 'url' ),
+		'mockup'    => array( 'label' => __( 'App mockup image (transparent PNG/WebP of the phone screens, shown on the coloured cards)', 'devicebee' ), 'type' => 'image' ),
+		'color'     => array( 'label' => __( 'Card colour', 'devicebee' ), 'type' => 'color' ),
 		'featured'  => array( 'label' => __( 'Feature this project on the home and service pages', 'devicebee' ), 'type' => 'checkbox' ),
 	);
 }
@@ -100,9 +102,16 @@ function dbc_project_box( $post ) {
 	foreach ( dbc_project_fields() as $key => $f ) {
 		$val  = get_post_meta( $post->ID, '_dbc_' . $key, true );
 		$id   = 'dbc_' . $key;
-		$wide = in_array( $f['type'], array( 'textarea', 'checkbox' ), true ) ? ' class="wide"' : '';
+		$wide = in_array( $f['type'], array( 'textarea', 'checkbox', 'image' ), true ) ? ' class="wide"' : '';
 		echo '<p' . $wide . '>';
-		if ( 'checkbox' === $f['type'] ) {
+		if ( 'image' === $f['type'] ) {
+			$src = $val ? wp_get_attachment_image_url( (int) $val, 'thumbnail' ) : '';
+			echo '<label>' . esc_html( $f['label'] ) . '</label><input type="hidden" id="' . esc_attr( $id ) . '" name="' . esc_attr( $id ) . '" value="' . esc_attr( $val ) . '">';
+			echo '<img class="dbc-pick-prev" src="' . esc_url( $src ) . '" alt="" style="max-height:90px;vertical-align:middle;margin-right:10px;' . ( $src ? '' : 'display:none' ) . '">';
+			echo '<button type="button" class="button dbc-pick" data-target="' . esc_attr( $id ) . '">' . esc_html__( 'Choose image', 'devicebee' ) . '</button> <button type="button" class="button-link dbc-pick-clear" data-target="' . esc_attr( $id ) . '">' . esc_html__( 'Remove', 'devicebee' ) . '</button>';
+		} elseif ( 'color' === $f['type'] ) {
+			echo '<label for="' . esc_attr( $id ) . '">' . esc_html( $f['label'] ) . '</label><input type="color" id="' . esc_attr( $id ) . '" name="' . esc_attr( $id ) . '" value="' . esc_attr( $val ? $val : '#1e7bff' ) . '">';
+		} elseif ( 'checkbox' === $f['type'] ) {
 			echo '<label><input type="checkbox" name="' . esc_attr( $id ) . '" value="1" ' . checked( $val, '1', false ) . '> ' . esc_html( $f['label'] ) . '</label>';
 		} elseif ( 'textarea' === $f['type'] ) {
 			echo '<label for="' . esc_attr( $id ) . '">' . esc_html( $f['label'] ) . '</label><textarea rows="5" id="' . esc_attr( $id ) . '" name="' . esc_attr( $id ) . '">' . esc_textarea( $val ) . '</textarea>';
@@ -113,6 +122,16 @@ function dbc_project_box( $post ) {
 		echo '</p>';
 	}
 	echo '</div>';
+	wp_enqueue_media();
+	?>
+	<script>
+	jQuery(function($){
+		$('.dbc-pick').on('click',function(e){e.preventDefault();var b=$(this),f=wp.media({title:'App mockup',multiple:false,library:{type:'image'}});
+			f.on('select',function(){var a=f.state().get('selection').first().toJSON();$('#'+b.data('target')).val(a.id);b.siblings('.dbc-pick-prev').attr('src',(a.sizes&&a.sizes.thumbnail?a.sizes.thumbnail.url:a.url)).show();});f.open();});
+		$('.dbc-pick-clear').on('click',function(e){e.preventDefault();$('#'+$(this).data('target')).val('');$(this).siblings('.dbc-pick-prev').hide();});
+	});
+	</script>
+	<?php
 }
 
 add_action( 'save_post_project', function ( $post_id ) {
@@ -134,6 +153,12 @@ add_action( 'save_post_project', function ( $post_id ) {
 				break;
 			case 'checkbox':
 				$val = $raw ? '1' : '';
+				break;
+			case 'image':
+				$val = $raw ? (string) absint( $raw ) : '';
+				break;
+			case 'color':
+				$val = (string) sanitize_hex_color( $raw );
 				break;
 			default:
 				$val = sanitize_text_field( $raw );

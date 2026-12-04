@@ -3,11 +3,250 @@
   "slug": "home",
   "title": "Home",
   "order": 0,
-  "image": "hero-phones",
+  "image": "app-legal",
   "seo": {
-   "title": "App Development Company in the UAE | iOS, Android & AI | DeviceBee",
-   "desc": "DeviceBee is a leading app development company in the UAE. 13+ years and 700+ iOS, Android, web and AI apps for brands in Dubai and Abu Dhabi. Get a free quote.",
+   "title": "Mobile App Development Company in Dubai, UAE | DeviceBee",
+   "desc": "DeviceBee is a mobile app development company in Dubai and Abu Dhabi. 13+ years and 700+ iOS, Android, Flutter and AI apps for UAE brands. Get a free quote.",
+   "keyword": "mobile app development company in Dubai"
+  }
+ },
+ {
+  "slug": "services",
+  "title": "Services",
+  "order": 1,
+  "content": "<div class=\"db-ph\"><h1>App Development Services in Dubai</h1><p>Native iOS and Android, Flutter, React Native, AI, automation, UI/UX design and web dashboards from one team in Dubai. This page is being designed.</p><p><a class=\"db-btn db-btn-p\" href=\"/contact-us/\">Get a free quote</a></p></div>",
+  "seo": {
+   "title": "App Development Services in Dubai & the UAE | DeviceBee",
+   "desc": "App development services in Dubai: iOS, Android, Flutter, React Native, AI, automation, UI/UX design and web dashboards from one local team.",
+   "keyword": "app development services in Dubai"
+  }
+ },
+ {
+  "slug": "ios-app-development",
+  "parent": "services",
+  "title": "iOS App Development",
+  "order": 1,
+  "content": "<div class=\"db-ph\"><h1>iOS App Development</h1><p>Native iOS app development in Dubai. Swift and SwiftUI apps for iPhone and iPad, designed, built and launched on the App Store by DeviceBee. This page is being designed.</p><p><a class=\"db-btn db-btn-p\" href=\"/contact-us/\">Get a free quote</a></p></div>",
+  "seo": {
+   "title": "iOS App Development in Dubai, UAE | DeviceBee",
+   "desc": "Native iOS app development in Dubai. Swift and SwiftUI apps for iPhone and iPad, designed, built and launched on the App Store by DeviceBee.",
+   "keyword": "iOS app development company in Dubai"
+  },
+  "service": {
+   "name": "iOS App Development",
+   "type": "iOS App Development",
+   "description": "Native iOS app development in Dubai. Swift and SwiftUI apps for iPhone and iPad, designed, built and launched on the App Store by DeviceBee.",
+   "area": "Dubai"
+  }
+ },
+ {
+  "slug": "android-app-development",
+  "parent": "services",
+  "title": "Android App Development",
+  "order": 2,
+  "content": "<div class=\"db-ph\"><h1>Android App Development</h1><p>Native Android app development in Dubai. Kotlin and Jetpack Compose apps built for speed and security, launched on Google Play by DeviceBee. This page is being designed.</p><p><a class=\"db-btn db-btn-p\" href=\"/contact-us/\">Get a free quote</a></p></div>",
+  "seo": {
+   "title": "Android App Development in Dubai, UAE | DeviceBee",
+   "desc": "Native Android app development in Dubai. Kotlin and Jetpack Compose apps built for speed and security, launched on Google Play by DeviceBee.",
+   "keyword": "Android app development company in Dubai"
+  },
+  "service": {
+   "name": "Android App Development",
+   "type": "Android App Development",
+   "description": "Native Android app development in Dubai. Kotlin and Jetpack Compose apps built for speed and security, launched on Google Play by DeviceBee.",
+   "area": "Dubai"
+  }
+ },
+ {
+  "slug": "flutter-app-development",
+  "parent": "services",
+  "title": "Flutter App Development",
+  "order": 3,
+  "content": "<div class=\"db-ph\"><h1>Flutter App Development</h1><p>Flutter app development in Dubai. One Dart codebase, native performance on iOS and Android, and MVPs launched in 8 to 12 weeks. This page is being designed.</p><p><a class=\"db-btn db-btn-p\" href=\"/contact-us/\">Get a free quote</a></p></div>",
+  "seo": {
+   "title": "Flutter App Development in Dubai, UAE | DeviceBee",
+   "desc": "Flutter app development in Dubai. One Dart codebase, native performance on iOS and Android, and MVPs launched in 8 to 12 weeks.",
+   "keyword": "Flutter app development company in Dubai"
+  },
+  "service": {
+   "name": "Flutter App Development",
+   "type": "Flutter App Development",
+   "description": "Flutter app development in Dubai. One Dart codebase, native performance on iOS and Android, and MVPs launched in 8 to 12 weeks.",
+   "area": "Dubai"
+  }
+ },
+ {
+  "slug": "react-native-app-development",
+  "parent": "services",
+  "title": "React Native Development",
+  "order": 4,
+  "content": "<div class=\"db-ph\"><h1>React Native Development</h1><p>React Native app development in Dubai. Cross-platform apps that share logic with your React web app, built by DeviceBee. This page is being designed.</p><p><a class=\"db-btn db-btn-p\" href=\"/contact-us/\">Get a free quote</a></p></div>",
+  "seo": {
+   "title": "React Native Development in Dubai, UAE | DeviceBee",
+   "desc": "React Native app development in Dubai. Cross-platform apps that share logic with your React web app, built by DeviceBee.",
+   "keyword": "React Native app development company in Dubai"
+  },
+  "service": {
+   "name": "React Native Development",
+   "type": "React Native Development",
+   "description": "React Native app development in Dubai. Cross-platform apps that share logic with your React web app, built by DeviceBee.",
+   "area": "Dubai"
+  }
+ },
+ {
+  "slug": "app-automation",
+  "parent": "services",
+  "title": "App & Workflow Automation",
+  "order": 5,
+  "content": "<div class=\"db-ph\"><h1>App & Workflow Automation</h1><p>App and workflow automation in Dubai: automated QA testing, CI/CD pipelines and business process automation from DeviceBee. This page is being designed.</p><p><a class=\"db-btn db-btn-p\" href=\"/contact-us/\">Get a free quote</a></p></div>",
+  "seo": {
+   "title": "App & Workflow Automation in Dubai, UAE | DeviceBee",
+   "desc": "App and workflow automation in Dubai: automated QA testing, CI/CD pipelines and business process automation from DeviceBee.",
+   "keyword": "app automation services in Dubai"
+  },
+  "service": {
+   "name": "App & Workflow Automation",
+   "type": "App & Workflow Automation",
+   "description": "App and workflow automation in Dubai: automated QA testing, CI/CD pipelines and business process automation from DeviceBee.",
+   "area": "Dubai"
+  }
+ },
+ {
+  "slug": "ui-ux-design",
+  "parent": "services",
+  "title": "UI/UX Design",
+  "order": 6,
+  "content": "<div class=\"db-ph\"><h1>UI/UX Design</h1><p>UI/UX design in Dubai. User research, clickable prototypes and bilingual Arabic and English app interfaces by DeviceBee. This page is being designed.</p><p><a class=\"db-btn db-btn-p\" href=\"/contact-us/\">Get a free quote</a></p></div>",
+  "seo": {
+   "title": "UI/UX Design in Dubai, UAE | DeviceBee",
+   "desc": "UI/UX design in Dubai. User research, clickable prototypes and bilingual Arabic and English app interfaces by DeviceBee.",
+   "keyword": "UI/UX design company in Dubai"
+  },
+  "service": {
+   "name": "UI/UX Design",
+   "type": "UI/UX Design",
+   "description": "UI/UX design in Dubai. User research, clickable prototypes and bilingual Arabic and English app interfaces by DeviceBee.",
+   "area": "Dubai"
+  }
+ },
+ {
+  "slug": "web-development",
+  "parent": "services",
+  "title": "Web Apps & Dashboards",
+  "order": 7,
+  "content": "<div class=\"db-ph\"><h1>Web Apps & Dashboards</h1><p>Web app and dashboard development in Dubai. Admin panels, portals and APIs integrated with UAE PASS and payment gateways. This page is being designed.</p><p><a class=\"db-btn db-btn-p\" href=\"/contact-us/\">Get a free quote</a></p></div>",
+  "seo": {
+   "title": "Web Apps & Dashboards in Dubai, UAE | DeviceBee",
+   "desc": "Web app and dashboard development in Dubai. Admin panels, portals and APIs integrated with UAE PASS and payment gateways.",
+   "keyword": "web app development company in Dubai"
+  },
+  "service": {
+   "name": "Web Apps & Dashboards",
+   "type": "Web Apps & Dashboards",
+   "description": "Web app and dashboard development in Dubai. Admin panels, portals and APIs integrated with UAE PASS and payment gateways.",
+   "area": "Dubai"
+  }
+ },
+ {
+  "slug": "app-maintenance-support",
+  "parent": "services",
+  "title": "App Maintenance & Support",
+  "order": 8,
+  "content": "<div class=\"db-ph\"><h1>App Maintenance & Support</h1><p>App maintenance and support in Dubai. OS updates, crash monitoring, security patches and new features after launch. This page is being designed.</p><p><a class=\"db-btn db-btn-p\" href=\"/contact-us/\">Get a free quote</a></p></div>",
+  "seo": {
+   "title": "App Maintenance & Support in Dubai, UAE | DeviceBee",
+   "desc": "App maintenance and support in Dubai. OS updates, crash monitoring, security patches and new features after launch.",
+   "keyword": "app maintenance and support in Dubai"
+  },
+  "service": {
+   "name": "App Maintenance & Support",
+   "type": "App Maintenance & Support",
+   "description": "App maintenance and support in Dubai. OS updates, crash monitoring, security patches and new features after launch.",
+   "area": "Dubai"
+  }
+ },
+ {
+  "slug": "mobile-app-development-company-dubai",
+  "title": "Mobile App Development Company in Dubai",
+  "order": 20,
+  "content": "<div class=\"db-ph\"><h1>Mobile App Development Company in Dubai</h1><p>DeviceBee is a mobile app development company in Dubai building iOS, Android and Flutter apps for startups, enterprises and government. This page is being designed.</p><p><a class=\"db-btn db-btn-p\" href=\"/contact-us/\">Get a free quote</a></p></div>",
+  "seo": {
+   "title": "Mobile App Development Company in Dubai, UAE | DeviceBee",
+   "desc": "DeviceBee is a mobile app development company in Dubai building iOS, Android and Flutter apps for startups, enterprises and government.",
+   "keyword": "mobile app development company in Dubai"
+  },
+  "service": {
+   "name": "Mobile App Development Company in Dubai",
+   "type": "Mobile app development",
+   "description": "DeviceBee is a mobile app development company in Dubai building iOS, Android and Flutter apps for startups, enterprises and government.",
+   "area": "Dubai"
+  }
+ },
+ {
+  "slug": "mobile-app-development-company-in-abudhabi",
+  "title": "Mobile App Development Company in Abu Dhabi",
+  "order": 20,
+  "content": "<div class=\"db-ph\"><h1>Mobile App Development Company in Abu Dhabi</h1><p>DeviceBee is a mobile app development company serving Abu Dhabi with secure bilingual apps, UAE PASS integration and local data hosting. This page is being designed.</p><p><a class=\"db-btn db-btn-p\" href=\"/contact-us/\">Get a free quote</a></p></div>",
+  "seo": {
+   "title": "Mobile App Development Company in Abu Dhabi, UAE | DeviceBee",
+   "desc": "DeviceBee is a mobile app development company serving Abu Dhabi with secure bilingual apps, UAE PASS integration and local data hosting.",
+   "keyword": "mobile app development company in Abu Dhabi"
+  },
+  "service": {
+   "name": "Mobile App Development Company in Abu Dhabi",
+   "type": "Mobile app development",
+   "description": "DeviceBee is a mobile app development company serving Abu Dhabi with secure bilingual apps, UAE PASS integration and local data hosting.",
+   "area": "Abu Dhabi"
+  }
+ },
+ {
+  "slug": "ai-app-development-company-dubai-uae",
+  "title": "AI Development Company in Dubai",
+  "order": 20,
+  "content": "<div class=\"db-ph\"><h1>AI Development Company in Dubai</h1><p>DeviceBee is an AI development company in Dubai building chatbots, copilots, computer vision and generative AI apps with Arabic language support. This page is being designed.</p><p><a class=\"db-btn db-btn-p\" href=\"/contact-us/\">Get a free quote</a></p></div>",
+  "seo": {
+   "title": "AI Development Company in Dubai, UAE | DeviceBee",
+   "desc": "DeviceBee is an AI development company in Dubai building chatbots, copilots, computer vision and generative AI apps with Arabic language support.",
+   "keyword": "AI development company in Dubai"
+  },
+  "service": {
+   "name": "AI Development Company in Dubai",
+   "type": "AI development",
+   "description": "DeviceBee is an AI development company in Dubai building chatbots, copilots, computer vision and generative AI apps with Arabic language support.",
+   "area": "Dubai"
+  }
+ },
+ {
+  "slug": "portfolio",
+  "title": "Portfolio",
+  "order": 30,
+  "content": "<div class=\"db-ph\"><h1>App Development Portfolio</h1><p>Apps DeviceBee has designed, built and launched for UAE brands and government. This page is being designed.</p><p><a class=\"db-btn db-btn-p\" href=\"/contact-us/\">Get a free quote</a></p></div>",
+  "seo": {
+   "title": "App Development Portfolio | iOS, Android & AI Apps | DeviceBee",
+   "desc": "See iOS, Android, Flutter and AI apps DeviceBee has launched for Emaar, Mubadala, LG, Dubai Chamber and other UAE brands.",
+   "keyword": "app development portfolio"
+  }
+ },
+ {
+  "slug": "about-us",
+  "title": "About Us",
+  "order": 31,
+  "content": "<div class=\"db-ph\"><h1>About DeviceBee</h1><p>A Dubai app development team with 13+ years of experience and 700+ projects delivered. This page is being designed.</p><p><a class=\"db-btn db-btn-p\" href=\"/contact-us/\">Get a free quote</a></p></div>",
+  "seo": {
+   "title": "About DeviceBee | App Development Company in the UAE",
+   "desc": "DeviceBee is an app development company in the UAE with 13+ years of experience, 700+ projects and 150+ clients across the GCC.",
    "keyword": "app development company in the UAE"
+  }
+ },
+ {
+  "slug": "contact-us",
+  "title": "Contact",
+  "order": 32,
+  "content": "<div class=\"db-ph\"><h1>Contact DeviceBee</h1><p>Call +971 52 519 5366 or visit Office 817, Building 5, Dubai Outsource City. This page is being designed.</p><p><a class=\"db-btn db-btn-p\" href=\"/contact-us/\">Get a free quote</a></p></div>",
+  "seo": {
+   "title": "Contact DeviceBee | App Developers in Dubai",
+   "desc": "Talk to DeviceBee about your app. Free consultation and a fixed quote from our Dubai team within one business day.",
+   "keyword": "app developers in Dubai"
   }
  }
 ]
