@@ -16,7 +16,7 @@ function dbc_template_ready( $id ) {
 
 add_action( 'wp_enqueue_scripts', function () {
 	// v3 design system (header, footer, home, app bar) loads everywhere; the older inner-page styles only off the home page.
-	wp_enqueue_style( 'db3', DBC_URL . 'assets/css/db3.css', array(), DBC_VER );
+	wp_enqueue_style( 'db3', DBC_URL . 'assets/css/db3.css', wp_style_is( 'elementor-frontend', 'registered' ) ? array( 'elementor-frontend' ) : array(), DBC_VER ); // after Elementor's base CSS so the design rules win
 	wp_enqueue_script( 'db3', DBC_URL . 'assets/js/db3.js', array(), DBC_VER, array( 'strategy' => 'defer', 'in_footer' => true ) );
 	if ( ! is_front_page() ) {
 		wp_enqueue_style( 'devicebee', DBC_URL . 'assets/css/devicebee.css', array( 'db3' ), DBC_VER );
