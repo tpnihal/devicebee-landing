@@ -271,6 +271,8 @@ h1,h2,h3,h4{font-family:Outfit,system-ui,sans-serif;color:var(--ink)}
 .elementor .e-con.db-faqg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px}
 .db-faqg .db-txt{margin-top:14px}
 .db-stack p{display:contents}
+.db-mini img,.db-dash-top img,.db-logo img{object-fit:contain}
+.db-txt a{text-decoration:underline;text-underline-offset:3px}
 .elementor .e-con.db-cta{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:32px;align-items:center}
 .db-cta .db-lead{margin-top:14px;max-width:560px!important}.db-cta .db-lead,.db-cta .db-lead p{font-size:18px}
 .elementor .e-con.db-cta .db-cb{display:flex;flex-direction:column;gap:12px;align-items:flex-start;padding:0}
