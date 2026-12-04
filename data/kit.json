@@ -87,17 +87,6 @@
  "h1_color": "#0B0D1F",
  "h2_color": "#0B0D1F",
  "h3_color": "#0B0D1F",
- "button_text_color": "#FFFFFF",
- "button_background_color": "#1E7BFF",
- "button_hover_background_color": "#0B55E0",
- "button_border_radius": {
-  "unit": "px",
-  "top": "14",
-  "right": "14",
-  "bottom": "14",
-  "left": "14",
-  "isLinked": true
- },
  "container_width": {
   "unit": "px",
   "size": 1280,

@@ -346,7 +346,7 @@ function dbc_setup_kit( &$log ) {
 		$current = get_post_meta( $kid, '_elementor_page_settings', true );
 		$current = is_array( $current ) ? $current : array();
 		foreach ( array_keys( $current ) as $k ) {
-			if ( false !== strpos( $k, '_typography_' ) || 0 === strpos( $k, 'link_' ) ) {
+			if ( false !== strpos( $k, '_typography_' ) || 0 === strpos( $k, 'link_' ) || 0 === strpos( $k, 'button_' ) ) {
 				unset( $current[ $k ] ); // fonts come from the plugin's own two font files, not from Google Fonts
 			}
 		}
