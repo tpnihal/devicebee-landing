@@ -56,3 +56,17 @@ add_action( 'init', function () {
 if ( ! defined( 'WP_POST_REVISIONS' ) ) {
 	define( 'WP_POST_REVISIONS', 10 );
 }
+
+// WordPress prints its block "global styles" in the footer as well when block assets are split; Elementor pages do not use them.
+remove_action( 'wp_footer', 'wp_enqueue_global_styles', 1 );
+
+// Visitors: load every script with "defer" so nothing blocks the first paint. Editors and the Elementor editor are left alone.
+add_filter( 'script_loader_tag', function ( $tag, $handle, $src ) {
+	if ( is_admin() || is_user_logged_in() || isset( $_GET['elementor-preview'] ) || ! $src ) { // phpcs:ignore
+		return $tag;
+	}
+	if ( false !== strpos( $tag, ' defer' ) || false !== strpos( $tag, ' async' ) || false !== strpos( $tag, 'type="module"' ) ) {
+		return $tag;
+	}
+	return str_replace( ' src=', ' defer src=', $tag );
+}, 20, 3 );
