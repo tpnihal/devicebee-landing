@@ -84,3 +84,26 @@ add_action( 'admin_bar_menu', function ( $bar ) {
 		) );
 	}
 }, 100 );
+
+/**
+ * Pages still being built: only logged-in editors/admins can open them. Everyone else (including people
+ * holding the preview link) is sent back to the home page. Remove a slug here when its page is ready.
+ */
+function dbc_admin_only_slugs() {
+	return apply_filters( 'dbc_admin_only_slugs', array( 'services', 'mobile-app-development-company-dubai', 'mobile-app-development-company-in-abudhabi', 'ai-app-development-company-dubai-uae' ) );
+}
+
+add_action( 'template_redirect', function () {
+	if ( ! is_page() || current_user_can( 'edit_pages' ) ) {
+		return;
+	}
+	$page  = get_queried_object();
+	$chain = array_merge( array( $page->ID ), get_post_ancestors( $page ) ); // a service page under /services/ is covered by its parent
+	foreach ( $chain as $id ) {
+		if ( in_array( get_post_field( 'post_name', $id ), dbc_admin_only_slugs(), true ) ) {
+			nocache_headers();
+			wp_safe_redirect( home_url( '/#services' ), 302 );
+			exit;
+		}
+	}
+}, 1 );
