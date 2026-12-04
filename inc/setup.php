@@ -42,7 +42,7 @@ add_action( 'admin_post_dbc_setup', function () {
 	if ( empty( $_REQUEST['phase2'] ) ) {
 		$log = dbc_setup_phase_one();
 		set_transient( 'dbc_setup_log', $log, DAY_IN_SECONDS );
-		wp_safe_redirect( wp_nonce_url( admin_url( 'admin-post.php?action=dbc_setup&phase2=1' . ( $overwrite ? '&overwrite=1' : '' ) ), 'dbc_setup' ) );
+		wp_safe_redirect( admin_url( 'admin-post.php?action=dbc_setup&phase2=1' . ( $overwrite ? '&overwrite=1' : '' ) . '&_wpnonce=' . wp_create_nonce( 'dbc_setup' ) ) );
 		exit;
 	}
 
@@ -288,8 +288,10 @@ function dbc_save_elementor( $post_id, $elements, $args ) {
 		update_post_meta( $post_id, '_elementor_version', defined( 'ELEMENTOR_VERSION' ) ? ELEMENTOR_VERSION : '3.0.0' );
 		update_post_meta( $post_id, '_elementor_data', wp_slash( wp_json_encode( $elements ) ) );
 	}
-	delete_post_meta( $post_id, '_elementor_css' );
 	delete_post_meta( $post_id, '_elementor_element_cache' );
+	if ( class_exists( '\Elementor\Core\Files\CSS\Post' ) ) {
+		\Elementor\Core\Files\CSS\Post::create( $post_id )->update();
+	}
 }
 
 function dbc_import_media( &$log ) {
@@ -397,7 +399,10 @@ function dbc_setup_menu( $ids, &$log ) {
 	}
 	$add = function ( $title, $slug, $parent = 0 ) use ( $mid, $ids ) {
 		$args = array( 'menu-item-title' => $title, 'menu-item-status' => 'publish', 'menu-item-parent-id' => $parent );
-		if ( isset( $ids[ $slug ] ) ) {
+		if ( 'home' === $slug ) {
+			$args['menu-item-url']  = home_url( '/' );
+			$args['menu-item-type'] = 'custom';
+		} elseif ( isset( $ids[ $slug ] ) ) {
 			$args['menu-item-object']    = 'page';
 			$args['menu-item-object-id'] = $ids[ $slug ];
 			$args['menu-item-type']      = 'post_type';
@@ -407,12 +412,13 @@ function dbc_setup_menu( $ids, &$log ) {
 		}
 		return wp_update_nav_menu_item( $mid, 0, $args );
 	};
-	$services = $add( 'Services', 'mobile-app-development-company-dubai' );
+	$add( 'Home', 'home' );
+	$services = $add( 'Services', 'services' );
 	$add( 'Mobile App Development Dubai', 'mobile-app-development-company-dubai', $services );
 	$add( 'App Development Abu Dhabi', 'mobile-app-development-company-in-abudhabi', $services );
 	$add( 'AI Development Dubai', 'ai-app-development-company-dubai-uae', $services );
-	$add( 'Projects', 'projects' );
-	$add( 'About', 'about-us' );
+	$add( 'Portfolio', 'portfolio' );
+	$add( 'About Us', 'about-us' );
 	$add( 'Contact', 'contact-us' );
 	$locs           = get_theme_mod( 'nav_menu_locations', array() );
 	$locs['menu-1'] = $mid;

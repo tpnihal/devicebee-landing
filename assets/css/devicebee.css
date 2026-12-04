@@ -43,23 +43,28 @@ img{max-width:100%;height:auto}
  body.dbc-menu-open{overflow:hidden}
 }
 
+/* Header layout */
+.dbc-header .e-con-inner>.e-con{--width:auto;width:auto;flex:0 0 auto}
+.dbc-header .e-con-inner>.e-con:nth-child(2){flex:1 1 auto}
+.dbc-header .dbc-logo img{display:block}
+
 /* Buttons: Elementor button widgets get these through their CSS class */
-.dbc-btn,.dbc-b-primary .elementor-button,.dbc-b-ghost .elementor-button,.dbc-b-light .elementor-button,.dbc-b-outline .elementor-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--db-font);font-weight:700;font-size:15px;line-height:1.2;padding:16px 28px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease,background .2s;white-space:nowrap}
-.dbc-btn:hover,.dbc-b-primary .elementor-button:hover,.dbc-b-ghost .elementor-button:hover,.dbc-b-light .elementor-button:hover,.dbc-b-outline .elementor-button:hover{transform:translateY(-2px)}
-.dbc-btn--primary,.dbc-b-primary .elementor-button{color:#fff;background:linear-gradient(135deg,var(--db-blue) 0%,var(--db-blue-700) 100%);box-shadow:0 10px 24px -8px rgba(2,68,214,.6)}
-.dbc-btn--primary:hover,.dbc-b-primary .elementor-button:hover{color:#fff;box-shadow:0 16px 32px -10px rgba(2,68,214,.7)}
-.dbc-btn--ghost,.dbc-b-ghost .elementor-button{color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.24)}
-.dbc-btn--ghost:hover,.dbc-b-ghost .elementor-button:hover{color:#fff;background:rgba(255,255,255,.16)}
-.dbc-btn--light,.dbc-b-light .elementor-button{background:#fff;color:var(--db-navy)}
-.dbc-btn--light:hover,.dbc-b-light .elementor-button:hover{color:var(--db-blue-700)}
-.dbc-b-outline .elementor-button{background:transparent;color:var(--db-navy);border:1.5px solid var(--db-navy)}
-.dbc-b-outline .elementor-button:hover{background:var(--db-navy);color:#fff}
+.dbc-btn,.elementor .dbc-b-primary .elementor-button,.elementor .dbc-b-ghost .elementor-button,.elementor .dbc-b-light .elementor-button,.elementor .dbc-b-outline .elementor-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--db-font);font-weight:700;font-size:15px;line-height:1.2;padding:16px 28px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease,background .2s;white-space:nowrap}
+.dbc-btn:hover,.elementor .dbc-b-primary .elementor-button:hover,.elementor .dbc-b-ghost .elementor-button:hover,.elementor .dbc-b-light .elementor-button:hover,.elementor .dbc-b-outline .elementor-button:hover{transform:translateY(-2px)}
+.dbc-btn--primary,.elementor .dbc-b-primary .elementor-button{color:#fff;background:linear-gradient(135deg,var(--db-blue) 0%,var(--db-blue-700) 100%);box-shadow:0 10px 24px -8px rgba(2,68,214,.6)}
+.dbc-btn--primary:hover,.elementor .dbc-b-primary .elementor-button:hover{color:#fff;box-shadow:0 16px 32px -10px rgba(2,68,214,.7)}
+.dbc-btn--ghost,.elementor .dbc-b-ghost .elementor-button{color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.24)}
+.dbc-btn--ghost:hover,.elementor .dbc-b-ghost .elementor-button:hover{color:#fff;background:rgba(255,255,255,.16)}
+.dbc-btn--light,.elementor .dbc-b-light .elementor-button{background:#fff;color:var(--db-navy)}
+.dbc-btn--light:hover,.elementor .dbc-b-light .elementor-button:hover{color:var(--db-blue-700)}
+.elementor .dbc-b-outline .elementor-button{background:transparent;color:var(--db-navy);border:1.5px solid var(--db-navy)}
+.elementor .dbc-b-outline .elementor-button:hover{background:var(--db-navy);color:#fff}
 .dbc-btn--block{width:100%}
-.dbc-b-sm .elementor-button{padding:12px 22px;font-size:14px}
+.elementor .dbc-b-sm .elementor-button{padding:12px 22px;font-size:14px}
 .elementor-button .elementor-button-icon svg{width:1em;height:1em;fill:currentColor}
 
 /* Hero backgrounds (on Elementor containers with class dbc-hero) */
-.dbc-hero{position:relative;overflow:hidden;isolation:isolate}
+.dbc-hero,.e-con.dbc-hero{position:relative;overflow:hidden;isolation:isolate}
 .dbc-hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 60% 30%,#000 20%,transparent 70%);mask-image:radial-gradient(ellipse at 60% 30%,#000 20%,transparent 70%)}
 .dbc-hero::after{content:"";position:absolute;z-index:-1;width:560px;height:560px;right:-140px;top:-160px;border-radius:50%;background:radial-gradient(circle,rgba(43,155,230,.45),transparent 65%);pointer-events:none}
 .dbc-eyebrow .elementor-heading-title{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16)}
@@ -215,3 +220,19 @@ img{max-width:100%;height:auto}
 .dbc-footer .elementor-icon-list-item a:hover .elementor-icon-list-text{color:#fff!important}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* FAQ (Elementor Toggle widget with FAQ schema) */
+.dbc-faq-toggle .elementor-toggle{display:flex;flex-direction:column;gap:12px}
+.dbc-faq-toggle .elementor-toggle-item{background:#fff;border:1px solid var(--db-line);border-radius:16px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.dbc-faq-toggle .elementor-toggle-item:has(.elementor-active){border-color:#cfdcff;box-shadow:var(--db-shadow)}
+.dbc-faq-toggle .elementor-tab-title{border:0!important;display:flex;align-items:center;flex-direction:row-reverse;justify-content:space-between;gap:16px}
+.dbc-faq-toggle .elementor-toggle-icon{flex:none;width:32px!important;height:32px;border-radius:50%;background:var(--db-soft);display:grid!important;place-items:center}
+.dbc-faq-toggle .elementor-toggle-icon svg{width:12px!important;height:12px!important}
+.dbc-faq-toggle .elementor-tab-content{border:0!important}
+/* Card polish */
+.dbc-card--dark:hover{border-color:rgba(108,198,255,.45)!important;box-shadow:0 24px 48px -20px rgba(43,155,230,.45)}
+.dbc-card .elementor-icon{transition:transform .3s ease}
+.dbc-card:hover .elementor-icon{transform:scale(1.08) rotate(-4deg)}
+.dbc-head{text-align:center}
+.e-con.dbc-head{--width:100%}
+.elementor-widget-dbc-marquee{width:100%}

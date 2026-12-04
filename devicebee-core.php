@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'DBC_VER', '1.0.0' );
+define( 'DBC_VER', '1.0.1' );
 define( 'DBC_FILE', __FILE__ );
 define( 'DBC_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DBC_URL', plugin_dir_url( __FILE__ ) );

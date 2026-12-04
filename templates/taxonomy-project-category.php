@@ -11,7 +11,7 @@ $term = get_queried_object();
 		<div class="dbc-wrap">
 			<nav class="dbc-crumbs" aria-label="<?php esc_attr_e( 'Breadcrumb', 'devicebee' ); ?>">
 				<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'devicebee' ); ?></a> /
-				<a href="<?php echo esc_url( home_url( '/projects/' ) ); ?>"><?php esc_html_e( 'Projects', 'devicebee' ); ?></a> /
+				<a href="<?php echo esc_url( home_url( '/portfolio/' ) ); ?>"><?php esc_html_e( 'Portfolio', 'devicebee' ); ?></a> /
 				<span aria-current="page"><?php echo esc_html( $term->name ); ?></span>
 			</nav>
 			<h1 class="dbc-phero__title"><?php echo esc_html( sprintf( __( '%s app projects', 'devicebee' ), $term->name ) ); ?></h1>

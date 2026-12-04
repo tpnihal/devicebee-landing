@@ -57,7 +57,7 @@ function dbc_register_content_types() {
 		'public'            => true,
 		'show_admin_column' => true,
 		'show_in_rest'      => true,
-		'rewrite'           => array( 'slug' => 'projects/category', 'with_front' => false ),
+		'rewrite'           => array( 'slug' => 'portfolio/category', 'with_front' => false ),
 	) );
 
 	register_taxonomy( 'project_tech', 'project', array(

@@ -30,7 +30,7 @@ while ( have_posts() ) :
 				<div>
 					<nav class="dbc-crumbs" aria-label="<?php esc_attr_e( 'Breadcrumb', 'devicebee' ); ?>">
 						<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'devicebee' ); ?></a> /
-						<a href="<?php echo esc_url( home_url( '/projects/' ) ); ?>"><?php esc_html_e( 'Projects', 'devicebee' ); ?></a> /
+						<a href="<?php echo esc_url( home_url( '/portfolio/' ) ); ?>"><?php esc_html_e( 'Portfolio', 'devicebee' ); ?></a> /
 						<span aria-current="page"><?php the_title(); ?></span>
 					</nav>
 					<?php if ( $terms && ! is_wp_error( $terms ) ) : ?>
