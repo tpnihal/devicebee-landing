@@ -1,0 +1,110 @@
+<?php
+/**
+ * Site header and footer: rendered from Elementor templates chosen in DeviceBee > Site settings,
+ * with a lightweight built-in fallback. Works with the Hello Elementor theme (its own header/footer is turned off).
+ */
+defined( 'ABSPATH' ) || exit;
+
+add_filter( 'hello_elementor_header_footer', '__return_false' );
+add_filter( 'hello_elementor_page_title', '__return_false' );
+add_filter( 'hello_elementor_description_meta_tag', '__return_false' );
+add_filter( 'hello_elementor_enqueue_theme_style', '__return_false' ); // theme.css is not needed; reset.css stays.
+
+function dbc_template_ready( $id ) {
+	return $id && 'publish' === get_post_status( $id ) && did_action( 'elementor/loaded' );
+}
+
+add_action( 'wp_enqueue_scripts', function () {
+	wp_enqueue_style( 'devicebee', DBC_URL . 'assets/css/devicebee.css', array(), DBC_VER );
+	wp_enqueue_script( 'devicebee', DBC_URL . 'assets/js/devicebee.js', array(), DBC_VER, array( 'strategy' => 'defer', 'in_footer' => true ) );
+	wp_localize_script( 'devicebee', 'dbcData', array( 'ajax' => admin_url( 'admin-ajax.php' ) ) );
+
+	// Load the header/footer template CSS in <head> to avoid a flash of unstyled header.
+	if ( did_action( 'elementor/loaded' ) && class_exists( '\Elementor\Core\Files\CSS\Post' ) ) {
+		foreach ( array( dbc_opt( 'header_id' ), dbc_opt( 'footer_id' ) ) as $tid ) {
+			if ( dbc_template_ready( $tid ) ) {
+				\Elementor\Core\Files\CSS\Post::create( (int) $tid )->enqueue();
+			}
+		}
+	}
+}, 20 );
+
+function dbc_render_template( $id ) {
+	if ( ! dbc_template_ready( $id ) ) {
+		return '';
+	}
+	return \Elementor\Plugin::instance()->frontend->get_builder_content_for_display( (int) $id, false );
+}
+
+add_action( 'wp_body_open', function () {
+	echo '<a class="dbc-skip" href="#content">' . esc_html__( 'Skip to content', 'devicebee' ) . '</a>';
+	$html = dbc_render_template( dbc_opt( 'header_id' ) );
+	echo '<header id="site-header" class="dbc-header" role="banner">';
+	if ( $html ) {
+		echo $html; // phpcs:ignore
+	} else {
+		dbc_fallback_header();
+	}
+	echo '</header>';
+}, 5 );
+
+add_action( 'get_footer', function () {
+	$html = dbc_render_template( dbc_opt( 'footer_id' ) );
+	echo '<footer id="site-footer" class="dbc-footer" role="contentinfo">';
+	if ( $html ) {
+		echo $html; // phpcs:ignore
+	} else {
+		echo '<div class="dbc-wrap dbc-footer__fallback"><p>&copy; ' . esc_html( gmdate( 'Y' ) . ' ' . dbc_opt( 'company' ) ) . '</p></div>';
+	}
+	echo '</footer>';
+	if ( dbc_opt( 'show_whatsapp', 1 ) && dbc_opt( 'whatsapp' ) ) {
+		echo '<a class="dbc-wa" href="' . esc_url( 'https://wa.me/' . preg_replace( '/\D/', '', dbc_opt( 'whatsapp' ) ) ) . '" target="_blank" rel="noopener" aria-label="' . esc_attr__( 'Chat with DeviceBee on WhatsApp', 'devicebee' ) . '">' . dbc_icon( 'whatsapp', 28 ) . '</a>'; // phpcs:ignore
+	}
+} );
+
+function dbc_fallback_header() {
+	$logo = get_option( 'dbc_media', array() );
+	$logo = isset( $logo['devicebee-logo'] ) ? $logo['devicebee-logo']['url'] : '';
+	echo '<div class="dbc-wrap dbc-fallback-head">';
+	echo '<a class="dbc-fallback-head__logo" href="' . esc_url( home_url( '/' ) ) . '">' . ( $logo ? '<img src="' . esc_url( $logo ) . '" width="150" height="40" alt="DeviceBee">' : 'DeviceBee' ) . '</a>';
+	echo dbc_nav_markup( 0 ); // phpcs:ignore
+	echo '</div>';
+}
+
+/** Navigation markup shared by the Nav Menu widget and the fallback header. */
+function dbc_nav_markup( $menu_id = 0, $cta = array() ) {
+	$args = array(
+		'container'   => false,
+		'menu_class'  => 'dbc-nav__list',
+		'echo'        => false,
+		'fallback_cb' => '__return_empty_string',
+		'depth'       => 2,
+	);
+	if ( $menu_id ) {
+		$args['menu'] = (int) $menu_id;
+	} else {
+		$args['theme_location'] = 'menu-1';
+	}
+	$menu = wp_nav_menu( $args );
+	$uid  = 'dbc-nav-' . wp_unique_id();
+	$out  = '<nav class="dbc-nav" aria-label="' . esc_attr__( 'Main', 'devicebee' ) . '">';
+	$out .= '<button class="dbc-nav__toggle" type="button" aria-expanded="false" aria-controls="' . esc_attr( $uid ) . '"><span class="screen-reader-text">' . esc_html__( 'Menu', 'devicebee' ) . '</span>' . dbc_icon( 'menu', 24 ) . dbc_icon( 'close', 24 ) . '</button>';
+	$out .= '<div class="dbc-nav__panel" id="' . esc_attr( $uid ) . '">' . $menu;
+	if ( ! empty( $cta['text'] ) ) {
+		$out .= '<a class="dbc-nav__cta" href="' . esc_url( $cta['url'] ) . '">' . esc_html( $cta['text'] ) . '</a>';
+	}
+	$out .= '</div></nav>';
+	return $out;
+}
+
+/* Hello Elementor registers "menu-1"; make sure it exists even with another theme. */
+add_action( 'after_setup_theme', function () {
+	register_nav_menus( array( 'menu-1' => __( 'Header', 'devicebee' ) ) );
+}, 20 );
+
+add_action( 'elementor/page_templates/header-footer/before_content', function () {
+	echo '<main id="content" class="dbc-main">';
+} );
+add_action( 'elementor/page_templates/header-footer/after_content', function () {
+	echo '</main>';
+} );

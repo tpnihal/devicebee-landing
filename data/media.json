@@ -1,0 +1,127 @@
+{
+ "devicebee-logo": {
+  "file": "devicebee-logo.png",
+  "title": "DeviceBee logo",
+  "alt": "DeviceBee"
+ },
+ "devicebee-logo-white": {
+  "file": "devicebee-logo-white.png",
+  "title": "DeviceBee logo white",
+  "alt": "DeviceBee"
+ },
+ "favicon": {
+  "file": "favicon.png",
+  "title": "DeviceBee icon",
+  "alt": "DeviceBee"
+ },
+ "hero-phones": {
+  "file": "hero-phones.webp",
+  "title": "iOS and Android app screens",
+  "alt": "iOS and Android app screens designed by DeviceBee"
+ },
+ "hero-ai": {
+  "file": "hero-ai.webp",
+  "title": "AI assistant app interface",
+  "alt": "AI assistant app interface built by DeviceBee"
+ },
+ "cover-legal-platform": {
+  "file": "cover-legal-platform.webp",
+  "title": "Legal Platform app",
+  "alt": "Legal Platform app by DeviceBee"
+ },
+ "cover-ngi-health": {
+  "file": "cover-ngi-health.webp",
+  "title": "NGI Health app",
+  "alt": "NGI Health app by DeviceBee"
+ },
+ "cover-wecares": {
+  "file": "cover-wecares.webp",
+  "title": "WeCares app",
+  "alt": "WeCares app by DeviceBee"
+ },
+ "cover-dubai-chamber": {
+  "file": "cover-dubai-chamber.webp",
+  "title": "Dubai Chamber App app",
+  "alt": "Dubai Chamber App app by DeviceBee"
+ },
+ "cover-honeywell-valueseries-app": {
+  "file": "cover-honeywell-valueseries-app.webp",
+  "title": "Honeywell ValueSeries App app",
+  "alt": "Honeywell ValueSeries App app by DeviceBee"
+ },
+ "cover-lg-soms-app": {
+  "file": "cover-lg-soms-app.webp",
+  "title": "LG Sell Out Management System app",
+  "alt": "LG Sell Out Management System app by DeviceBee"
+ },
+ "cover-altamimi-droppit-app": {
+  "file": "cover-altamimi-droppit-app.webp",
+  "title": "Al Tamimi Droppit app",
+  "alt": "Al Tamimi Droppit app by DeviceBee"
+ },
+ "cover-clickfood": {
+  "file": "cover-clickfood.webp",
+  "title": "ClickFood app",
+  "alt": "ClickFood app by DeviceBee"
+ },
+ "cover-sofra-app": {
+  "file": "cover-sofra-app.webp",
+  "title": "Sofra app",
+  "alt": "Sofra app by DeviceBee"
+ },
+ "cover-save-me-app": {
+  "file": "cover-save-me-app.webp",
+  "title": "SaveMe app",
+  "alt": "SaveMe app by DeviceBee"
+ },
+ "cover-chowking": {
+  "file": "cover-chowking.webp",
+  "title": "Chowking app",
+  "alt": "Chowking app by DeviceBee"
+ },
+ "cover-glamji": {
+  "file": "cover-glamji.webp",
+  "title": "GlamJi app",
+  "alt": "GlamJi app by DeviceBee"
+ },
+ "cover-clean-basket-app": {
+  "file": "cover-clean-basket-app.webp",
+  "title": "CleanBasket app",
+  "alt": "CleanBasket app by DeviceBee"
+ },
+ "cover-courier-app-development-dubai-uae": {
+  "file": "cover-courier-app-development-dubai-uae.webp",
+  "title": "Courier & Delivery Platform app",
+  "alt": "Courier & Delivery Platform app by DeviceBee"
+ },
+ "cover-cargocab": {
+  "file": "cover-cargocab.webp",
+  "title": "CargoCab app",
+  "alt": "CargoCab app by DeviceBee"
+ },
+ "cover-car-rental-app": {
+  "file": "cover-car-rental-app.webp",
+  "title": "RentPro Car Rental app",
+  "alt": "RentPro Car Rental app by DeviceBee"
+ },
+ "cover-fesilah-app": {
+  "file": "cover-fesilah-app.webp",
+  "title": "Fesilah Plant Care app",
+  "alt": "Fesilah Plant Care app by DeviceBee"
+ },
+ "cover-healthcare-app-development-dubai": {
+  "file": "cover-healthcare-app-development-dubai.webp",
+  "title": "Aloteb Telehealth app",
+  "alt": "Aloteb Telehealth app by DeviceBee"
+ },
+ "cover-fitness-app-development": {
+  "file": "cover-fitness-app-development.webp",
+  "title": "Fitness Elite app",
+  "alt": "Fitness Elite app by DeviceBee"
+ },
+ "cover-job-search-app-letsparttime": {
+  "file": "cover-job-search-app-letsparttime.webp",
+  "title": "LetsPartTime app",
+  "alt": "LetsPartTime app by DeviceBee"
+ }
+}

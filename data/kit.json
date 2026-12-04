@@ -1,0 +1,146 @@
+{
+ "system_colors": [
+  {
+   "_id": "primary",
+   "title": "Navy",
+   "color": "#272780"
+  },
+  {
+   "_id": "secondary",
+   "title": "Sky blue",
+   "color": "#2B9BE6"
+  },
+  {
+   "_id": "text",
+   "title": "Body text",
+   "color": "#4A5068"
+  },
+  {
+   "_id": "accent",
+   "title": "Button blue",
+   "color": "#1E7BFF"
+  }
+ ],
+ "custom_colors": [
+  {
+   "_id": "dbink",
+   "title": "Ink",
+   "color": "#12142B"
+  },
+  {
+   "_id": "dbdeep",
+   "title": "Deep navy",
+   "color": "#0C0C3A"
+  },
+  {
+   "_id": "dbblue7",
+   "title": "Blue dark",
+   "color": "#0244D6"
+  },
+  {
+   "_id": "dbsoft",
+   "title": "Soft background",
+   "color": "#F5F8FF"
+  },
+  {
+   "_id": "dbline",
+   "title": "Lines",
+   "color": "#E4E8F3"
+  }
+ ],
+ "system_typography": [
+  {
+   "_id": "primary",
+   "title": "Headings",
+   "typography_typography": "custom",
+   "typography_font_family": "Sora",
+   "typography_font_weight": "800"
+  },
+  {
+   "_id": "secondary",
+   "title": "Subheadings",
+   "typography_typography": "custom",
+   "typography_font_family": "Sora",
+   "typography_font_weight": "700"
+  },
+  {
+   "_id": "text",
+   "title": "Body",
+   "typography_typography": "custom",
+   "typography_font_family": "Plus Jakarta Sans",
+   "typography_font_weight": "400"
+  },
+  {
+   "_id": "accent",
+   "title": "Buttons",
+   "typography_typography": "custom",
+   "typography_font_family": "Plus Jakarta Sans",
+   "typography_font_weight": "700"
+  }
+ ],
+ "body_color": "#4A5068",
+ "body_typography_typography": "custom",
+ "body_typography_font_family": "Plus Jakarta Sans",
+ "body_typography_font_size": {
+  "unit": "px",
+  "size": 16,
+  "sizes": []
+ },
+ "body_typography_line_height": {
+  "unit": "em",
+  "size": 1.6,
+  "sizes": []
+ },
+ "h1_color": "#12142B",
+ "h2_color": "#12142B",
+ "h3_color": "#12142B",
+ "h1_typography_typography": "custom",
+ "h1_typography_font_family": "Sora",
+ "h1_typography_font_weight": "800",
+ "h2_typography_typography": "custom",
+ "h2_typography_font_family": "Sora",
+ "h2_typography_font_weight": "800",
+ "h3_typography_typography": "custom",
+ "h3_typography_font_family": "Sora",
+ "h3_typography_font_weight": "700",
+ "link_normal_color": "#0244D6",
+ "link_hover_color": "#1E7BFF",
+ "button_typography_typography": "custom",
+ "button_typography_font_family": "Plus Jakarta Sans",
+ "button_typography_font_weight": "700",
+ "button_text_color": "#FFFFFF",
+ "button_background_color": "#1E7BFF",
+ "button_hover_background_color": "#0244D6",
+ "button_border_radius": {
+  "unit": "px",
+  "top": "999",
+  "right": "999",
+  "bottom": "999",
+  "left": "999",
+  "isLinked": true
+ },
+ "container_width": {
+  "unit": "px",
+  "size": 1200,
+  "sizes": []
+ },
+ "space_between_widgets": {
+  "column": "0",
+  "row": "0",
+  "isLinked": true,
+  "unit": "px",
+  "size": 0
+ },
+ "container_padding": {
+  "unit": "px",
+  "top": "0",
+  "right": "0",
+  "bottom": "0",
+  "left": "0",
+  "isLinked": true
+ },
+ "site_name": "DeviceBee",
+ "site_description": "App Development Company in the UAE",
+ "viewport_mobile": 767,
+ "viewport_tablet": 1024
+}

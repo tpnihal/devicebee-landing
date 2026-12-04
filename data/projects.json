@@ -1,0 +1,507 @@
+{
+ "categories": {
+  "food-delivery": {
+   "name": "Food & Delivery",
+   "description": "Food ordering, grocery and multi-vendor delivery apps built for the UAE and GCC."
+  },
+  "healthcare": {
+   "name": "Healthcare",
+   "description": "Telehealth, insurance and healthcare booking apps with secure patient data."
+  },
+  "government-enterprise": {
+   "name": "Government & Enterprise",
+   "description": "Apps and portals for government entities and enterprise brands in the UAE."
+  },
+  "on-demand": {
+   "name": "On-Demand Services",
+   "description": "Booking and on-demand service apps for salons, laundry, car wash and more."
+  },
+  "logistics-mobility": {
+   "name": "Logistics & Mobility",
+   "description": "Courier, trucking, taxi and car rental platforms with live tracking."
+  },
+  "legal-fintech": {
+   "name": "Legal & Fintech",
+   "description": "Secure platforms for legal services, payments and financial products."
+  },
+  "ai-apps": {
+   "name": "AI Apps",
+   "description": "Apps powered by computer vision, machine learning and generative AI."
+  },
+  "lifestyle": {
+   "name": "Lifestyle & Fitness",
+   "description": "Consumer apps for fitness, wellness, jobs and everyday life."
+  }
+ },
+ "projects": [
+  {
+   "slug": "legal-platform",
+   "title": "Legal Platform",
+   "categories": [
+    "legal-fintech"
+   ],
+   "excerpt": "A two-sided legal marketplace that connects clients in the UAE with qualified lawyers through secure chat, video calls and case tracking.",
+   "content": "<p>LegalPlatform bridges the gap between lawyers and clients in the UAE. Clients submit cases across legal categories, upload documents securely, compare lawyers by expertise, location and reviews, and hire directly in the app.</p><p>Lawyers get a dedicated workspace to manage cases, appointments and client communication. We designed and built the iOS and Android apps, the web portal and the admin dashboard, with real-time notifications and end-to-end secure messaging.</p>",
+   "tech": [
+    "Flutter",
+    "Node.js",
+    "WebRTC",
+    "AWS"
+   ],
+   "image": "cover-legal-platform",
+   "meta": {
+    "client": "LegalPlatform",
+    "location": "UAE",
+    "platforms": "iOS, Android, Web",
+    "services": "UI/UX design, Mobile apps, Web portal, Admin dashboard",
+    "featured": "1",
+    "features": "Case submission by legal category\nSecure document upload\nLawyer directory with filters and reviews\nIn-app video calls and chat\nAppointment scheduling\nReal-time case status notifications",
+    "stats": "1M+|Downloads\n4.8/5|App rating\n$1M+|Funding raised"
+   }
+  },
+  {
+   "slug": "ngi-health",
+   "title": "NGI Health",
+   "categories": [
+    "healthcare"
+   ],
+   "excerpt": "An insurance and health companion app for members of National General Insurance with claims, telehealth, bookings and UAE PASS login.",
+   "content": "<p>NGI Health puts insurance members in control of their healthcare. Members submit and track claims, book appointments, consult doctors through telehealth and receive AI-driven health tips, all inside one secure app.</p><p>We integrated UAE PASS for fast, government-grade sign-in and connected the app to the insurer's core systems so members see live policy and claim data.</p>",
+   "tech": [
+    "React Native",
+    "UAE PASS",
+    "REST APIs"
+   ],
+   "image": "cover-ngi-health",
+   "meta": {
+    "client": "National General Insurance (NGI)",
+    "location": "UAE",
+    "platforms": "iOS, Android",
+    "services": "Product design, Mobile apps, Integrations",
+    "featured": "1",
+    "features": "Claims submission and tracking\nTelehealth consultations\nAppointment booking\nAI health tips\nUAE PASS integration\nPolicy and network directory",
+    "stats": "100K+|Downloads\n4.5/5|App rating\n$100M+|Client funding"
+   }
+  },
+  {
+   "slug": "wecares",
+   "title": "WeCares",
+   "categories": [
+    "healthcare"
+   ],
+   "excerpt": "A mobile and web marketplace to buy and book healthcare services across the UAE, from lab tests to home nursing.",
+   "content": "<p>WeCares makes healthcare services easy to find and book. Patients browse verified providers, compare packages and book lab tests, check-ups and home care in a few taps, with secure online payment.</p><p>DeviceBee delivered the customer apps, provider dashboard and admin panel, built to scale across the Emirates.</p>",
+   "tech": [
+    "Flutter",
+    "Laravel",
+    "Payment gateway"
+   ],
+   "image": "cover-wecares",
+   "meta": {
+    "client": "WeCares",
+    "location": "UAE",
+    "platforms": "iOS, Android, Web",
+    "services": "UI/UX design, Mobile apps, Web platform",
+    "featured": "1",
+    "features": "Service marketplace with verified providers\nOnline booking and payments\nHome service scheduling\nProvider dashboard\nRatings and reviews\nAdmin panel and reports",
+    "stats": "10K+|Downloads\n4.8/5|App rating\n$0.5M+|Funding raised"
+   }
+  },
+  {
+   "slug": "dubai-chamber",
+   "title": "Dubai Chamber App",
+   "categories": [
+    "government-enterprise"
+   ],
+   "excerpt": "Design and development of the Dubai Chamber mobile app, giving members fast access to services, events and business updates.",
+   "content": "<p>Dubai Chamber needed an app that matches the quality of its member services. Our UI/UX team crafted a clean, bilingual interface and our engineers built native-quality iOS and Android apps connected to the Chamber's service platforms.</p>",
+   "tech": [
+    "iOS",
+    "Android",
+    "REST APIs"
+   ],
+   "image": "cover-dubai-chamber",
+   "meta": {
+    "client": "Dubai Chamber",
+    "location": "Dubai, UAE",
+    "platforms": "iOS, Android",
+    "services": "Product design, Mobile apps, Integration",
+    "featured": "",
+    "features": "Member services on mobile\nEvents and registrations\nNews and business updates\nArabic and English interface\nSecure member login",
+    "stats": ""
+   }
+  },
+  {
+   "slug": "honeywell-valueseries-app",
+   "title": "Honeywell ValueSeries App",
+   "categories": [
+    "government-enterprise"
+   ],
+   "excerpt": "A product portfolio app for Honeywell Safety & Productivity Solutions that helps sales teams and partners present the ValueSeries range.",
+   "content": "<p>Honeywell wanted a portfolio app that brings its ValueSeries products to life for distributors and partners. We designed an immersive catalogue with product details, specifications and media that works smoothly on phones and tablets.</p>",
+   "tech": [
+    "iOS",
+    "Android"
+   ],
+   "image": "cover-honeywell-valueseries-app",
+   "meta": {
+    "client": "Honeywell",
+    "location": "Middle East",
+    "platforms": "iOS, Android",
+    "services": "UI/UX design, Mobile apps",
+    "featured": "",
+    "features": "Interactive product catalogue\nSpecifications and media\nOffline-ready content\nTablet and phone layouts",
+    "stats": ""
+   }
+  },
+  {
+   "slug": "lg-soms-app",
+   "title": "LG Sell Out Management System",
+   "categories": [
+    "government-enterprise"
+   ],
+   "excerpt": "A business app for LG that tracks sell-out performance across retail partners and gives managers real-time sales insight.",
+   "content": "<p>LG's sales teams needed a faster way to capture and review sell-out data from retail partners. We built a mobile system that collects store data, syncs it to a central dashboard and gives managers clear, real-time reports.</p>",
+   "tech": [
+    "React Native",
+    "Node.js",
+    "Power BI"
+   ],
+   "image": "cover-lg-soms-app",
+   "meta": {
+    "client": "LG Electronics",
+    "location": "UAE",
+    "platforms": "iOS, Android, Web",
+    "services": "Mobile apps, Dashboard, Integrations",
+    "featured": "1",
+    "features": "Sell-out data capture in store\nReal-time sales dashboards\nRole-based access\nReports by store, region and product",
+    "stats": ""
+   }
+  },
+  {
+   "slug": "altamimi-droppit-app",
+   "title": "Al Tamimi Droppit",
+   "categories": [
+    "government-enterprise"
+   ],
+   "excerpt": "A personal assistant app for Al Tamimi & Company to manage documents, emails, tasks and projects from one place.",
+   "content": "<p>Droppit helps professionals stay on top of their work. Documents, emails and tasks are organised by project, so lawyers and staff can find what they need and act on it quickly from their phone.</p>",
+   "tech": [
+    "iOS",
+    "Android"
+   ],
+   "image": "cover-altamimi-droppit-app",
+   "meta": {
+    "client": "Al Tamimi & Company",
+    "location": "Dubai, UAE",
+    "platforms": "iOS, Android",
+    "services": "Product strategy, UI/UX, Mobile apps",
+    "featured": "",
+    "features": "Document management\nEmail and task organisation\nProject workspaces\nSecure enterprise login",
+    "stats": ""
+   }
+  },
+  {
+   "slug": "clickfood",
+   "title": "ClickFood",
+   "categories": [
+    "food-delivery"
+   ],
+   "excerpt": "A food and grocery delivery platform built in React Native and launched in the UAE and Lebanon with 300+ partner restaurants.",
+   "content": "<p>ClickFood lets users order from hundreds of local restaurants and grocery stores, track deliveries live and enjoy exclusive deals. We built the customer app, restaurant and driver apps, and the operations dashboard on a React Native stack for fast releases on both platforms.</p>",
+   "tech": [
+    "React Native",
+    "Node.js",
+    "Google Maps"
+   ],
+   "image": "cover-clickfood",
+   "meta": {
+    "client": "ClickFood",
+    "location": "UAE and Lebanon",
+    "platforms": "iOS, Android, Web",
+    "services": "UI/UX design, Mobile apps, Admin panel",
+    "featured": "1",
+    "features": "Multi-vendor restaurant and grocery ordering\nLive order tracking\nDeals and promotions\nRestaurant and driver apps\nOperations dashboard",
+    "stats": "300+|Partner restaurants\n2|Countries"
+   }
+  },
+  {
+   "slug": "sofra-app",
+   "title": "Sofra",
+   "categories": [
+    "food-delivery"
+   ],
+   "excerpt": "A one-stop ordering app in the UAE for food, groceries and medicine delivery with real-time tracking and secure payments.",
+   "content": "<p>Sofra brings restaurants, grocery stores and pharmacies into one app. Customers browse menus, order in a few taps, pay securely and follow their order from preparation to delivery.</p>",
+   "tech": [
+    "Flutter",
+    "Firebase"
+   ],
+   "image": "cover-sofra-app",
+   "meta": {
+    "client": "Sofra",
+    "location": "UAE",
+    "platforms": "iOS, Android",
+    "services": "Mobile apps, Vendor dashboard",
+    "featured": "",
+    "features": "Restaurants, groceries and pharmacies in one app\nReal-time tracking\nCard and cash on delivery\nPersonalised recommendations\nExclusive deals",
+    "stats": ""
+   }
+  },
+  {
+   "slug": "save-me-app",
+   "title": "SaveMe",
+   "categories": [
+    "food-delivery"
+   ],
+   "excerpt": "A multi-vendor food delivery app in Dubai that offers discounted meals from well-known restaurants.",
+   "content": "<p>SaveMe helps diners in Dubai enjoy great food for less. Restaurants list discounted meals and customers order for delivery or pickup. We built the customer app, restaurant tools and admin platform.</p>",
+   "tech": [
+    "React Native",
+    "Laravel"
+   ],
+   "image": "cover-save-me-app",
+   "meta": {
+    "client": "SaveMe",
+    "location": "Dubai, UAE",
+    "platforms": "iOS, Android",
+    "services": "Mobile apps, Admin platform",
+    "featured": "",
+    "features": "Discounted restaurant deals\nDelivery and pickup\nRestaurant management tools\nAdmin and finance reports",
+    "stats": ""
+   }
+  },
+  {
+   "slug": "chowking",
+   "title": "Chowking",
+   "categories": [
+    "food-delivery"
+   ],
+   "excerpt": "A branded food delivery app for the Chowking restaurant chain in Dubai with menu ordering, offers and order tracking.",
+   "content": "<p>Chowking needed its own ordering channel in Dubai. We built a branded app with the full menu, combo offers, saved addresses and live order status, connected to the restaurants' kitchen workflow.</p>",
+   "tech": [
+    "iOS",
+    "Android"
+   ],
+   "image": "cover-chowking",
+   "meta": {
+    "client": "Chowking",
+    "location": "Dubai, UAE",
+    "platforms": "iOS, Android",
+    "services": "Mobile apps",
+    "featured": "",
+    "features": "Branded menu ordering\nCombo deals\nSaved addresses\nLive order status",
+    "stats": ""
+   }
+  },
+  {
+   "slug": "glamji",
+   "title": "GlamJi",
+   "categories": [
+    "on-demand"
+   ],
+   "excerpt": "A salon and beauty booking app with instant online booking, built on iOS and Android.",
+   "content": "<p>GlamJi makes booking beauty services simple. Customers discover salons and stylists, see availability and book instantly, while salons manage appointments from their own dashboard.</p>",
+   "tech": [
+    "iOS",
+    "Android"
+   ],
+   "image": "cover-glamji",
+   "meta": {
+    "client": "GlamJi",
+    "location": "UAE",
+    "platforms": "iOS, Android",
+    "services": "UI/UX design, Mobile apps",
+    "featured": "",
+    "features": "Salon and stylist discovery\nInstant booking\nSalon dashboard\nReminders and notifications",
+    "stats": ""
+   }
+  },
+  {
+   "slug": "clean-basket-app",
+   "title": "CleanBasket",
+   "categories": [
+    "on-demand"
+   ],
+   "excerpt": "A laundry pickup and delivery app in Jeddah with service selection, scheduling, live order tracking and provider dashboards.",
+   "content": "<p>CleanBasket lets customers schedule laundry pickups from their doorstep, choose services and track orders in real time. Admin and service provider dashboards give the business full control of orders and customers.</p>",
+   "tech": [
+    "Flutter",
+    "Laravel"
+   ],
+   "image": "cover-clean-basket-app",
+   "meta": {
+    "client": "CleanBasket",
+    "location": "Jeddah, Saudi Arabia",
+    "platforms": "iOS, Android, Web",
+    "services": "Mobile apps, Dashboards",
+    "featured": "",
+    "features": "Doorstep pickup scheduling\nService and price selection\nReal-time order tracking\nAdmin and provider dashboards\nDeals and discounts",
+    "stats": ""
+   }
+  },
+  {
+   "slug": "courier-app-development-dubai-uae",
+   "title": "Courier & Delivery Platform",
+   "categories": [
+    "logistics-mobility"
+   ],
+   "excerpt": "A ready-to-launch courier platform with driver app, client and trader portals, live tracking and open APIs.",
+   "content": "<p>Our courier and delivery platform helps logistics businesses go fully digital. It includes a driver app with route tracking, client and e-commerce trader portals, an advanced dashboard and open APIs for integrations.</p>",
+   "tech": [
+    "Flutter",
+    "Node.js",
+    "Google Maps"
+   ],
+   "image": "cover-courier-app-development-dubai-uae",
+   "meta": {
+    "client": "DeviceBee product",
+    "location": "UAE",
+    "platforms": "iOS, Android, Web",
+    "services": "Product development, Mobile apps, Web portals",
+    "featured": "",
+    "features": "Driver tracking app\nClient and trader portals\nAI-based delivery tracking\nOnline payments\nAdvanced admin dashboard\nOpen APIs",
+    "stats": ""
+   }
+  },
+  {
+   "slug": "cargocab",
+   "title": "CargoCab",
+   "categories": [
+    "logistics-mobility"
+   ],
+   "excerpt": "An on-demand trucking app that matches shippers with nearby trucks, with live tracking and transparent pricing.",
+   "content": "<p>CargoCab works like a taxi app for cargo. Shippers request a truck, see the price up front and track the load live, while drivers receive and manage jobs in their own app.</p>",
+   "tech": [
+    "React Native",
+    "Node.js"
+   ],
+   "image": "cover-cargocab",
+   "meta": {
+    "client": "CargoCab",
+    "location": "UAE",
+    "platforms": "iOS, Android",
+    "services": "Mobile apps, Admin panel",
+    "featured": "",
+    "features": "On-demand truck booking\nUpfront pricing\nLive load tracking\nDriver app\nAdmin dispatch",
+    "stats": ""
+   }
+  },
+  {
+   "slug": "car-rental-app",
+   "title": "RentPro Car Rental",
+   "categories": [
+    "logistics-mobility"
+   ],
+   "excerpt": "A car rental app with a wide vehicle selection, real-time availability, flexible plans and secure payments.",
+   "content": "<p>RentPro makes renting a car fast and transparent. Customers compare vehicles, check live availability, choose flexible rental plans and pay securely in the app.</p>",
+   "tech": [
+    "Flutter",
+    "Laravel"
+   ],
+   "image": "cover-car-rental-app",
+   "meta": {
+    "client": "RentPro",
+    "location": "UAE",
+    "platforms": "iOS, Android",
+    "services": "Mobile apps, Admin panel",
+    "featured": "",
+    "features": "Vehicle catalogue\nReal-time availability\nFlexible rental plans\nReviews and ratings\nSecure payments",
+    "stats": ""
+   }
+  },
+  {
+   "slug": "fesilah-app",
+   "title": "Fesilah Plant Care",
+   "categories": [
+    "ai-apps"
+   ],
+   "excerpt": "An AI plant care app that identifies plants from the camera, detects diseases and connects users with plant doctors.",
+   "content": "<p>Fesilah uses computer vision to identify plants and trees from a photo and spot signs of disease. Users get care tips, reminders and can consult professional botanists inside the app.</p>",
+   "tech": [
+    "Flutter",
+    "Computer vision",
+    "TensorFlow"
+   ],
+   "image": "cover-fesilah-app",
+   "meta": {
+    "client": "Fesilah",
+    "location": "UAE",
+    "platforms": "iOS, Android",
+    "services": "AI integration, Mobile apps",
+    "featured": "1",
+    "features": "AI plant identification\nDisease detection\nPlant database\nConsult plant doctors\nCare reminders",
+    "stats": ""
+   }
+  },
+  {
+   "slug": "healthcare-app-development-dubai",
+   "title": "Aloteb Telehealth",
+   "categories": [
+    "healthcare"
+   ],
+   "excerpt": "A telehealth app for doctor consultations at home, online sessions and mental health support.",
+   "content": "<p>Aloteb brings doctors to patients' homes. Users book online consultations and in-home visits, attend mental health sessions and keep their records in one secure place.</p>",
+   "tech": [
+    "Flutter",
+    "WebRTC"
+   ],
+   "image": "cover-healthcare-app-development-dubai",
+   "meta": {
+    "client": "Aloteb",
+    "location": "Dubai, UAE",
+    "platforms": "iOS, Android",
+    "services": "Mobile apps, Doctor dashboard",
+    "featured": "",
+    "features": "Online doctor consultations\nHome visit booking\nMental health sessions\nSecure health records",
+    "stats": ""
+   }
+  },
+  {
+   "slug": "fitness-app-development",
+   "title": "Fitness Elite",
+   "categories": [
+    "lifestyle"
+   ],
+   "excerpt": "A fitness app with personalised workout plans, progress tracking, challenges and an exercise library.",
+   "content": "<p>Fitness Elite helps users reach their goals with personalised plans, real-time progress tracking, an exercise library and community challenges that keep motivation high.</p>",
+   "tech": [
+    "Flutter",
+    "Firebase"
+   ],
+   "image": "cover-fitness-app-development",
+   "meta": {
+    "client": "Fitness Elite",
+    "location": "UAE",
+    "platforms": "iOS, Android",
+    "services": "UI/UX design, Mobile apps",
+    "featured": "",
+    "features": "Personalised workout plans\nProgress tracking\nExercise library\nGoals and reminders\nChallenges and rewards",
+    "stats": ""
+   }
+  },
+  {
+   "slug": "job-search-app-letsparttime",
+   "title": "LetsPartTime",
+   "categories": [
+    "lifestyle"
+   ],
+   "excerpt": "A part-time jobs app that matches employers with available talent using a smart matching algorithm.",
+   "content": "<p>LetsPartTime lets companies post last-minute jobs and get matched with the right people quickly, without long forms or CVs. We defined the UX, built the app and launched it on time.</p>",
+   "tech": [
+    "React Native",
+    "Node.js"
+   ],
+   "image": "cover-job-search-app-letsparttime",
+   "meta": {
+    "client": "LetsPartTime",
+    "location": "Dubai, UAE",
+    "platforms": "iOS, Android",
+    "services": "UI/UX design, Mobile apps",
+    "featured": "",
+    "features": "Quick job posting\nSmart employee matching\nProfiles without long CVs\nIn-app chat",
+    "stats": ""
+   }
+  }
+ ]
+}
