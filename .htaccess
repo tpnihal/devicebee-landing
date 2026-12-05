@@ -1,3 +1,12 @@
+# Developer-only access (remove this block to make the demo public)
+AuthType Basic
+AuthName "DeviceBee demo (private)"
+AuthUserFile /home/u118062073/domains/avid-palevioletred-hare-32.hostingersite.com/public_html/.htpasswd
+Require valid-user
+<FilesMatch "^\.ht">
+  Require all denied
+</FilesMatch>
+
 RedirectMatch 404 /\.git
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
