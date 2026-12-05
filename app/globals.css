@@ -17,8 +17,8 @@
   --sh: 0 1px 2px rgba(13, 17, 64, .04), 0 18px 40px -18px rgba(39, 39, 128, .22);
   --sh-lg: 0 40px 80px -30px rgba(30, 60, 160, .35);
   --ease: cubic-bezier(.2, .8, .2, 1);
-  --display: 'Sora', 'Plus Jakarta Sans', system-ui, sans-serif;
-  --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --display: var(--f-sora), 'Sora', var(--f-jak), system-ui, sans-serif;
+  --font: var(--f-jak), 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -795,3 +795,23 @@ html { scroll-padding-top: 90px; }
 .tm-fb { display: grid; place-items: center; width: 22px; height: 22px; color: var(--blue); }
 .stack-chips li:hover .tm-fb { color: #fff; }
 .stack-chips li:hover .tech-mark { transform: scale(1.12) rotate(-6deg); filter: brightness(0) invert(1); }
+
+/* heading hierarchy (SEO) without visual change */
+.hero-title .badge { display: flex; width: fit-content; font-family: var(--font); letter-spacing: normal; line-height: 1.6; font-weight: 600; }
+.mf-title { color: #fff; font-family: var(--display); font-weight: 700; font-size: 21px; line-height: 1.25; letter-spacing: -.035em; }
+.f-title { font-family: var(--display); font-weight: 700; font-size: 15px; line-height: 1.08; letter-spacing: -.035em; color: var(--ink); margin-bottom: 16px; }
+.faq summary h3 { font: inherit; letter-spacing: inherit; color: inherit; line-height: inherit; margin: 0; }
+h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; color: var(--blue-d); }
+.s-hero h1 .s-kw { display: flex; width: fit-content; margin: 0 0 18px; font-family: var(--font); font-size: 13px; line-height: 1.6; letter-spacing: .02em; font-weight: 700; }
+.s-hero.center h1 .s-kw { margin-inline: auto; }
+/* Hero intro runs on CSS only so the first paint never waits for JavaScript (better LCP). */
+@keyframes heroIn { from { opacity: 0; transform: translateY(34px); } to { opacity: 1; transform: none; } }
+@keyframes wordIn { from { opacity: 0; transform: translateY(105%); } to { opacity: 1; transform: none; } }
+.js .hero-copy [data-reveal] { opacity: 1; transform: none; transition: none; animation: heroIn .9s var(--ease) both; animation-delay: var(--d, 0ms); }
+.js .hero-title .word { opacity: 1; transform: none; transition: none; animation: wordIn 1s var(--ease) both; animation-delay: calc(var(--i, 0) * 70ms + 100ms); }
+.js .hero-title .rotator { opacity: 1; transform: none; transition: none; animation: wordIn 1s var(--ease) 380ms both; }
+@media (prefers-reduced-motion: reduce) { .js .hero-copy [data-reveal], .js .hero-title .word, .js .hero-title .rotator { animation: none; } }
+.js .s-hero [data-reveal] { opacity: 1; transform: none; transition: none; animation: heroIn .9s var(--ease) both; animation-delay: var(--d, 0ms); }
+@media (prefers-reduced-motion: reduce) { .js .s-hero [data-reveal] { animation: none; } }
+.js .s-hero + .section .tint-card[data-reveal] { opacity: 1; transform: none; transition: none; animation: heroIn .9s var(--ease) both; animation-delay: var(--d, 0ms); }
+@media (prefers-reduced-motion: reduce) { .js .s-hero + .section .tint-card[data-reveal] { animation: none; } }

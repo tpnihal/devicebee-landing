@@ -3,7 +3,7 @@
 import Icon from './Icon.jsx';
 import { Shell, Head, Faq, Contact, ProjectArt } from './shared.jsx';
 import { process } from './data.js';
-import { serviceList, serviceFaqs, projectList } from './content.js';
+import { serviceList, allServices, projectList } from './content.js';
 import { techPaths, techFallback } from './techIcons.js';
 
 function TechMark({ name }) {
@@ -16,15 +16,14 @@ function TechMark({ name }) {
 const TINTS = ['t-sky', 't-ice', 't-mint', 't-rose', 't-lilac', 't-sand', 't-sky', 't-ice'];
 
 export function ServiceDetail({ slug }) {
-  const s = serviceList.find((x) => x.slug === slug);
+  const s = allServices.find((x) => x.slug === slug);
   const others = serviceList.filter((x) => x.slug !== slug).slice(0, 3);
   return (
     <Shell active="Services">
       <section className="s-hero" data-glow>
         <div className="wrap s-hero-in">
           <nav className="crumbs" aria-label="Breadcrumb" data-reveal><a href="/">Home</a><span>/</span><a href="/services/">Services</a><span>/</span><b>{s.title}</b></nav>
-          <p className="eyebrow" data-reveal>{s.title} company in Dubai</p>
-          <h1 data-reveal style={{ '--d': '80ms' }}>{s.heading}</h1>
+          <h1 data-reveal style={{ '--d': '80ms' }}><span className="eyebrow s-kw">{s.kw}</span>{s.heading}</h1>
           <p className="lead" data-reveal style={{ '--d': '160ms' }}>{s.lead}</p>
           <div className="hero-actions" data-reveal style={{ '--d': '240ms' }}>
             <a className="btn btn-primary" href="#contact" data-magnet>Get a free estimate <Icon name="arrow" size={18} /></a>
@@ -99,7 +98,7 @@ export function ServiceDetail({ slug }) {
         </div>
       </section>
 
-      <Faq items={serviceFaqs(s.title)} kicker="FAQ" title={<>{s.title}: <em>your questions.</em></>} />
+      <Faq items={s.faq.map(([q, a]) => ({ q, a }))} kicker="FAQ" title={<>{s.title}: <em>your questions.</em></>} />
 
       <section className="section soft">
         <div className="wrap">
@@ -116,7 +115,7 @@ export function ServiceDetail({ slug }) {
         </div>
       </section>
 
-      <Contact service={s.title} />
+      <Contact service={s.contact || s.title} />
     </Shell>
   );
 }

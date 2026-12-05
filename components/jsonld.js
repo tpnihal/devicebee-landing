@@ -1,4 +1,4 @@
-import { faqs, PHONE } from './data.js';
+import { faqs, PHONE, SITE_URL } from './data.js';
 
 export const jsonld = {
   '@context': 'https://schema.org',
@@ -6,8 +6,8 @@ export const jsonld = {
     {
       '@type': 'ProfessionalService',
       name: 'DeviceBee Technologies',
-      url: 'https://www.devicebee.com/',
-      logo: 'https://www.devicebee.com/wp-content/uploads/2021/11/devicebee-logo.png',
+      url: `${SITE_URL}/`,
+      logo: `${SITE_URL}/devicebee-logo.png`,
       telephone: PHONE,
       priceRange: '$$',
       address: {
@@ -17,6 +17,7 @@ export const jsonld = {
         addressCountry: 'AE',
       },
       areaServed: ['Dubai', 'Abu Dhabi', 'United Arab Emirates'],
+      knowsAbout: ['Mobile app development', 'iOS app development', 'Android app development', 'AI development', 'Flutter', 'React Native'],
       aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', bestRating: '5', reviewCount: '150' },
       sameAs: [
         'https://www.linkedin.com/company/devicebee',

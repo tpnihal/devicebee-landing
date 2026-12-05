@@ -60,8 +60,8 @@ function Hero() {
       <div className="hero-bg" aria-hidden="true"><span className="blob b1" /><span className="blob b2" /><span className="blob b3" /><span className="dots" /></div>
       <div className="wrap hero-grid">
         <div className="hero-copy">
-          <p className="badge" data-reveal><span className="live" />Mobile App Development Company in Dubai, UAE</p>
           <h1 className="hero-title">
+            <span className="badge" data-reveal><span className="live" />Mobile App Development Company in Dubai, UAE</span>
             <span className="line">{words.map((w, i) => <span key={w} className="word" style={{ '--i': i }}>{w}&nbsp;</span>)}</span>
             <span className="line"><RotatingWord /></span>
             <span className="line"><span className="word" style={{ '--i': 5 }}>people love to use.</span></span>
@@ -99,7 +99,7 @@ function Clients() {
   const rows = [clientLogos.slice(0, half), clientLogos.slice(half)];
   return (
     <section className="clients" id="clients" aria-label="Trusted by">
-      <p className="eyebrow center">Trusted by leading brands &amp; government entities in the UAE</p>
+      <h2 className="eyebrow center">Trusted by leading brands &amp; government entities in the UAE</h2>
       {rows.map((r, k) => (
         <div key={k} className={`marquee logos${k ? ' rev' : ''}`}>
           <ul>{[...r, ...r].map(([n, f, w], i) => (
@@ -155,7 +155,7 @@ function Services() {
   return (
     <section className="section" id="services">
       <div className="wrap">
-        <Head kicker="What we do" title={<>Digital products, <em>built for what’s next.</em></>} text="From your first app to your next chapter. We design, build and scale digital products for ambitious businesses in Dubai and beyond." />
+        <Head kicker="What we do" title={<>Mobile app and AI development in Dubai, <em>built for what’s next.</em></>} text="From your first app to your next chapter. We design, build and scale digital products for ambitious businesses in Dubai and beyond." />
         <div className="bento">
           {services.map((s, i) => (
             <a key={s.title} href={`/services/${serviceList[i].slug}/`} className={`bento-card bc-${i}`} data-spot data-reveal style={{ '--d': `${(i % 4) * 70}ms` }}>
@@ -175,10 +175,10 @@ function Services() {
 }
 
 const PLATFORMS = [
-  { t: 'iOS apps', d: 'Swift and SwiftUI apps built to Apple’s guidelines, polished down to the last pixel and ready for the App Store.', k: ['iPhone', 'iPad', 'Apple Watch'], kind: 'dash' },
-  { t: 'Android apps', d: 'Kotlin apps that run smoothly across thousands of Android devices and shine on Google Play.', k: ['Phones', 'Tablets', 'Wear OS'], kind: 'shop' },
-  { t: 'Cross-platform', d: 'Flutter and React Native for one codebase, both stores and a faster, leaner launch.', k: ['Flutter', 'React Native', 'MVPs'], kind: 'ride' },
-  { t: 'Web & dashboards', d: 'Fast websites, admin panels and web apps that power your mobile product end to end.', k: ['React', 'Next.js', 'Node.js'], kind: 'web' },
+  { t: 'iOS app development', d: 'Swift and SwiftUI apps built to Apple’s guidelines, polished down to the last pixel and ready for the App Store.', k: ['iPhone', 'iPad', 'Apple Watch'], kind: 'dash' },
+  { t: 'Android app development', d: 'Kotlin apps that run smoothly across thousands of Android devices and shine on Google Play.', k: ['Phones', 'Tablets', 'Wear OS'], kind: 'shop' },
+  { t: 'Cross-platform app development', d: 'Flutter and React Native for one codebase, both stores and a faster, leaner launch.', k: ['Flutter', 'React Native', 'MVPs'], kind: 'ride' },
+  { t: 'Web development & dashboards', d: 'Fast websites, admin panels and web apps that power your mobile product end to end.', k: ['React', 'Next.js', 'Node.js'], kind: 'web' },
 ];
 
 function Platforms() {
@@ -187,7 +187,7 @@ function Platforms() {
       <div className="pin-sticky">
         <div className="wrap pin-head">
           <p className="eyebrow">Built for every screen</p>
-          <h2>One partner for your app, your website <em>and everything in between.</em></h2>
+          <h2>One app development company in the UAE <em>for every screen.</em></h2>
         </div>
         <div className="pin-track">
           {PLATFORMS.map((p, i) => (
@@ -216,7 +216,7 @@ function Work() {
   return (
     <section className="section" id="work">
       <div className="wrap">
-        <Head kicker="Featured work" title={<>Apps that real people <em>use every day.</em></>} text="A few of the products we have designed, built and launched with our clients." />
+        <Head kicker="Featured work" title={<>Mobile apps built in Dubai that <em>real people use every day.</em></>} text="A few of the products we have designed, built and launched with our clients." />
         <div className="work-list">
           {work.map((w, i) => (
             <article key={w.name} className={`work-card hue-${w.hue}`} data-reveal data-tilt style={{ '--d': `${i * 90}ms` }}>
@@ -247,7 +247,7 @@ function Process() {
     <section className="section soft" id="process">
       <div className="wrap process-grid">
         <div className="process-intro">
-          <Head kicker="How we work" title={<>A clear path <em>from idea to launch.</em></>} text="Combining creativity, technical expertise and a process-driven approach, so you always know what happens next." />
+          <Head kicker="How we work" title={<>Our app development process, <em>from idea to launch.</em></>} text="Combining creativity, technical expertise and a process-driven approach, so you always know what happens next." />
           <a className="btn btn-primary" href="#contact" data-magnet data-reveal>Book a discovery call <Icon name="arrow" size={18} /></a>
         </div>
         <ol className="timeline" data-progress>
@@ -268,7 +268,7 @@ function Why() {
   return (
     <section className="section" id="why">
       <div className="wrap">
-        <Head center kicker="Why DeviceBee" title={<>A Dubai team you can meet, <em>trust and grow with.</em></>} />
+        <Head center kicker="Why DeviceBee" title={<>A Dubai app development team you can <em>meet, trust and grow with.</em></>} />
         <div className="why-grid">
           {reasons.map((r, i) => (
             <div key={r.title} className="why-card" data-spot data-reveal style={{ '--d': `${i * 80}ms` }}>

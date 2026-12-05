@@ -1,10 +1,13 @@
 import './globals.css';
-import { jsonld } from '../components/jsonld.js';
+import { Sora, Plus_Jakarta_Sans } from 'next/font/google';
+
+const sora = Sora({ subsets: ['latin'], weight: ['500','600','700','800'], display: 'swap', variable: '--f-sora' });
+const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], weight: ['400','500','600','700','800'], display: 'swap', variable: '--f-jak' });
 import { SITE_URL } from '../components/data.js';
 
 const title = 'Mobile App Development Company in Dubai, UAE | DeviceBee';
 const defaultTitle = title;
-const description = 'Mobile app development company in Dubai and Abu Dhabi. iOS, Android, Flutter, AI and web apps for UAE businesses. 700+ projects, 13+ years.';
+const description = 'DeviceBee is a mobile app development company in Dubai and Abu Dhabi. We build iOS, Android, Flutter and AI apps for businesses across the UAE. 700+ projects, 13+ years.';
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -12,7 +15,6 @@ export const metadata = {
   description,
   // Demo on a temporary domain: keep it out of search engines. Remove before going live.
   robots: { index: false, follow: false },
-  alternates: { canonical: '/' },
   icons: { icon: '/favicon.png', apple: '/favicon.png' },
   openGraph: {
     type: 'website',
@@ -29,14 +31,10 @@ export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${sora.variable} ${jakarta.variable}`} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" />
         <link rel="preload" as="image" href="/devicebee-logo.png" />
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonld) }} />
       </head>
       <body>
         <div id="root">{children}</div>

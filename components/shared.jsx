@@ -148,7 +148,7 @@ export function Footer() {
         </div>
         {footerCols.map((c) => (
           <div key={c.title} className="f-col">
-            <h3>{c.title}</h3>
+            <p className="f-title">{c.title}</p>
             <ul>{c.links.map(([l, h]) => <li key={l}><a href={h}>{l}</a></li>)}</ul>
           </div>
         ))}
@@ -163,7 +163,7 @@ export function Footer() {
   );
 }
 
-export function Faq({ items = faqs, kicker = 'FAQ', title = <>Questions clients <em>ask us.</em></> }) {
+export function Faq({ items = faqs, kicker = 'FAQ', title = <>Mobile app development in Dubai: <em>questions clients ask us.</em></> }) {
   return (
     <section className="section" id="faq">
       <div className="wrap faq-grid">
@@ -171,7 +171,7 @@ export function Faq({ items = faqs, kicker = 'FAQ', title = <>Questions clients 
         <div className="faq" data-reveal>
           {items.map((f, i) => (
             <details key={f.q} open={i === 0}>
-              <summary>{f.q}<span className="pm" aria-hidden="true" /></summary>
+              <summary><h3>{f.q}</h3><span className="pm" aria-hidden="true" /></summary>
               <p>{f.a}</p>
             </details>
           ))}
@@ -327,7 +327,7 @@ export function Header({ active = '' }) {
             <aside className="mega-feature">
               <span className="mf-orb" aria-hidden="true" />
               <p className="mf-kicker">Not sure where to start?</p>
-              <h3>Book a free 30-minute discovery call.</h3>
+              <p className="mf-title">Book a free 30-minute discovery call.</p>
               <p>Tell us your idea and get a clear plan, timeline and estimate.</p>
               <a className="btn btn-white btn-sm" href="#contact" tabIndex={mega === 'services' ? 0 : -1}>Talk to an expert <Icon name="arrow" size={16} /></a>
               <a className="mf-all" href="/services/" tabIndex={mega === 'services' ? 0 : -1}>All services <Icon name="arrow" size={14} /></a>
@@ -345,7 +345,7 @@ export function Header({ active = '' }) {
             <aside className="mega-feature">
               <span className="mf-orb" aria-hidden="true" />
               <p className="mf-kicker">700+ launches</p>
-              <h3>Apps used by millions across the UAE.</h3>
+              <p className="mf-title">Apps used by millions across the UAE.</p>
               <a className="btn btn-white btn-sm" href="/projects/" tabIndex={mega === 'projects' ? 0 : -1}>View all projects <Icon name="arrow" size={16} /></a>
             </aside>
           </div>
