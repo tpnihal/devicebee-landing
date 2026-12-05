@@ -398,6 +398,7 @@ details[open] .pm { background: var(--navy); } details[open] .pm::before, detail
 .giant { font-size: clamp(64px, 17vw, 250px); font-weight: 800; letter-spacing: -.06em; line-height: .9; margin-top: 60px; text-align: center; background: linear-gradient(180deg, #e3efff, #fff 85%); -webkit-background-clip: text; background-clip: text; color: transparent; user-select: none; }
 .f-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
 .f-bottom a { font-weight: 700; color: var(--navy); white-space: nowrap; }
+.f-credit { white-space: nowrap; }
 
 /* Responsive */
 @media (max-width: 1100px) {

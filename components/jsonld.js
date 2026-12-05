@@ -1,10 +1,4 @@
-import { renderToString } from 'react-dom/server';
-import App from './App.jsx';
 import { faqs, PHONE } from './data.js';
-
-export function render() {
-  return renderToString(<App />);
-}
 
 export const jsonld = {
   '@context': 'https://schema.org',

@@ -1,6 +1,6 @@
-# DeviceBee home page redesign
+# DeviceBee home page (Next.js)
 
-A redesign of the DeviceBee (devicebee.com) home page, built with Vite and React (Preact compat). The HTML is pre-rendered for SEO.
+The DeviceBee home page demo, built with Next.js (App Router) as a static export. Same design as the first React demo.
 
 ## Develop
 
@@ -11,6 +11,8 @@ A redesign of the DeviceBee (devicebee.com) home page, built with Vite and React
 
     npm run build
 
-The static site goes to `dist/`. The `build` branch holds the latest built files, ready for a static deploy on Hostinger.
+The static site goes to `out/`. The `build` branch holds the latest built files; Hostinger deploys that branch as a static site.
 
-The demo sets `noindex` (index.html, public/.htaccess, public/robots.txt). Remove it before going live.
+- Page content (services, work, stats, FAQ, footer links) lives in `components/data.js`.
+- Inner pages (About, Portfolio, Services ...) are `#` links for now.
+- The demo sets `noindex` (app/layout.jsx metadata, public/.htaccess, public/robots.txt). Remove it before going live.

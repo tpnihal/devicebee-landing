@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useRef, useState } from 'react';
 import Icon from './Icon.jsx';
 import {
@@ -383,7 +385,7 @@ function Work() {
           ))}
         </div>
         <div className="center-cta" data-reveal>
-          <a className="btn btn-outline" href={`${SITE}/profile/`} data-magnet>Explore full portfolio <Icon name="arrow" size={18} /></a>
+          <a className="btn btn-outline" href="#" data-magnet>Explore full portfolio <Icon name="arrow" size={18} /></a>
         </div>
       </div>
     </section>
@@ -447,7 +449,7 @@ function Insights() {
       <div className="wrap">
         <div className="head-row">
           <Head kicker="Latest insights" title={<>Guides for building <em>apps in the UAE.</em></>} />
-          <a className="link-more" href={`${SITE}/blogs/`} data-reveal>All articles <Icon name="arrow" size={16} /></a>
+          <a className="link-more" href="#" data-reveal>All articles <Icon name="arrow" size={16} /></a>
         </div>
         <div className="blog-row">
           {blogs.map((b, i) => (
@@ -569,6 +571,7 @@ function Footer() {
       <div className="wrap giant" aria-hidden="true">DeviceBee</div>
       <div className="wrap f-bottom">
         <p>© 2026 DeviceBee Technologies, a brand of Soft Device Apps Web Design, registered with the Dubai Department of Economy.</p>
+        <p className="f-credit">Designed by <a href="https://a1rank.com" target="_blank" rel="noopener">A1 Rank</a></p>
         <a href="#top">Back to top ↑</a>
       </div>
     </footer>

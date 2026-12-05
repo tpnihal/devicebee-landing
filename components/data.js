@@ -26,14 +26,14 @@ export const clients = [
 ];
 
 export const services = [
-  { icon: 'phone', title: 'Mobile App Development', text: 'Native iOS and Android apps, from first idea to the App Store and Google Play.', tags: ['iOS', 'Android', 'Swift', 'Kotlin'], href: `${SITE}/iphone-app-development-company-dubai/` },
-  { icon: 'layers', title: 'Cross-platform Apps', text: 'One codebase, both platforms. Faster launches and lower cost with Flutter and React Native.', tags: ['Flutter', 'React Native', 'MVPs'], href: `${SITE}/a-best-flutter-app-development-company/` },
-  { icon: 'globe', title: 'Web Development', text: 'Fast, secure websites and web platforms that turn visitors into customers.', tags: ['React', 'Next.js', 'WordPress'], href: `${SITE}/wordpress-development-company-in-dubai/` },
-  { icon: 'spark', title: 'AI & Automation', text: 'AI assistants, smart features and automated workflows built around your business.', tags: ['AI apps', 'Chatbots', 'Automation'], href: SITE },
-  { icon: 'pen', title: 'UI/UX & Product Design', text: 'Research, wireframes and polished interfaces that make every tap feel effortless.', tags: ['UX research', 'UI design', 'Prototyping'], href: SITE },
-  { icon: 'cart', title: 'E-commerce Solutions', text: 'Shopify stores, marketplaces and shopping apps with a smooth path to checkout.', tags: ['Shopify', 'Marketplaces', 'Payments'], href: `${SITE}/e-commerce-apps-development-in-dubai/` },
-  { icon: 'grid', title: 'Enterprise Software', text: 'Portals, CRMs and integrations that connect your teams, customers and operations.', tags: ['CRM', 'Portals', 'UAE Pass'], href: SITE },
-  { icon: 'cloud', title: 'Cloud & DevOps', text: 'Reliable deployments, scalable infrastructure and ongoing care after launch.', tags: ['AWS', 'CI/CD', 'Support'], href: SITE },
+  { icon: 'phone', title: 'Mobile App Development', text: 'Native iOS and Android apps, from first idea to the App Store and Google Play.', tags: ['iOS', 'Android', 'Swift', 'Kotlin'], href: '#' },
+  { icon: 'layers', title: 'Cross-platform Apps', text: 'One codebase, both platforms. Faster launches and lower cost with Flutter and React Native.', tags: ['Flutter', 'React Native', 'MVPs'], href: '#' },
+  { icon: 'globe', title: 'Web Development', text: 'Fast, secure websites and web platforms that turn visitors into customers.', tags: ['React', 'Next.js', 'WordPress'], href: '#' },
+  { icon: 'spark', title: 'AI & Automation', text: 'AI assistants, smart features and automated workflows built around your business.', tags: ['AI apps', 'Chatbots', 'Automation'], href: '#' },
+  { icon: 'pen', title: 'UI/UX & Product Design', text: 'Research, wireframes and polished interfaces that make every tap feel effortless.', tags: ['UX research', 'UI design', 'Prototyping'], href: '#' },
+  { icon: 'cart', title: 'E-commerce Solutions', text: 'Shopify stores, marketplaces and shopping apps with a smooth path to checkout.', tags: ['Shopify', 'Marketplaces', 'Payments'], href: '#' },
+  { icon: 'grid', title: 'Enterprise Software', text: 'Portals, CRMs and integrations that connect your teams, customers and operations.', tags: ['CRM', 'Portals', 'UAE Pass'], href: '#' },
+  { icon: 'cloud', title: 'Cloud & DevOps', text: 'Reliable deployments, scalable infrastructure and ongoing care after launch.', tags: ['AWS', 'CI/CD', 'Support'], href: '#' },
 ];
 
 export const work = [
@@ -71,15 +71,15 @@ export const faqs = [
 ];
 
 export const blogs = [
-  { tag: 'MVP', title: 'MVP Development in Dubai: Cost, Timeline & Essential Features', date: 'November 27, 2026', read: '7 min read', href: `${SITE}/blogs/` },
-  { tag: 'Abu Dhabi', title: 'Taxi App Development Company in Abu Dhabi', date: 'October 6, 2026', read: '7 min read', href: `${SITE}/blogs/` },
-  { tag: 'AI', title: 'AI App Development in Abu Dhabi: Use Cases, Features, Cost & Process', date: 'October 5, 2026', read: '7 min read', href: `${SITE}/blogs/` },
+  { tag: 'MVP', title: 'MVP Development in Dubai: Cost, Timeline & Essential Features', date: 'November 27, 2026', read: '7 min read', href: '#' },
+  { tag: 'Abu Dhabi', title: 'Taxi App Development Company in Abu Dhabi', date: 'October 6, 2026', read: '7 min read', href: '#' },
+  { tag: 'AI', title: 'AI App Development in Abu Dhabi: Use Cases, Features, Cost & Process', date: 'October 5, 2026', read: '7 min read', href: '#' },
 ];
 
 export const footerCols = [
-  { title: 'Company', links: [['About Us', `${SITE}/about-us/`], ['Portfolio', `${SITE}/profile/`], ['Blog', `${SITE}/blogs/`], ['Contact Us', `${SITE}/contact-us/`], ['Sitemap', `${SITE}/sitemap/`]] },
-  { title: 'Services', links: [['iPhone App Development', `${SITE}/iphone-app-development-company-dubai/`], ['Android App Development', `${SITE}/android-app-development-dubai/`], ['Flutter Apps', `${SITE}/a-best-flutter-app-development-company/`], ['Shopify', `${SITE}/shopify-development-company-in-dubai/`], ['WordPress', `${SITE}/wordpress-development-company-in-dubai/`]] },
-  { title: 'Solutions', links: [['E-commerce Apps', `${SITE}/e-commerce-apps-development-in-dubai/`], ['Food Ordering App', `${SITE}/on-demand-food-ordering-app/`], ['Gojek Clone App', `${SITE}/gojek-clone-app-development-solutions/`], ['Apps in Abu Dhabi', `${SITE}/mobile-app-development-company-in-abudhabi/`]] },
+  { title: 'Company', links: [['About Us', '#'], ['Portfolio', '#'], ['Blog', '#'], ['Contact Us', '#'], ['Sitemap', '#']] },
+  { title: 'Services', links: [['iPhone App Development', '#'], ['Android App Development', '#'], ['Flutter Apps', '#'], ['Shopify', '#'], ['WordPress', '#']] },
+  { title: 'Solutions', links: [['E-commerce Apps', '#'], ['Food Ordering App', '#'], ['Gojek Clone App', '#'], ['Apps in Abu Dhabi', '#']] },
 ];
 
 export const socials = [
