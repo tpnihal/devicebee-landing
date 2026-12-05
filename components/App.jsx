@@ -222,15 +222,13 @@ function Work() {
             <article key={w.name} className={`work-card hue-${w.hue}`} data-reveal data-tilt style={{ '--d': `${i * 90}ms` }}>
               <div className="work-art" aria-hidden="true">
                 <span className="glow" />
-                <img className="work-img" src={w.image} alt="" width="480" height="500" loading="lazy" decoding="async" />
+                <Phone kind={['dash', 'shop', 'ride'][i]} className="ph-work" />
               </div>
               <div className="work-body">
                 <p className="w-tag">{w.tag}</p>
                 <h3>{w.name}</h3>
                 <p>{w.text}</p>
-                {w.stats
-                  ? <dl>{w.stats.map(([v, l]) => <div key={l}><dt>{l}</dt><dd>{v}</dd></div>)}</dl>
-                  : <ul className="tags">{w.platforms.map((t) => <li key={t}>{t}</li>)}</ul>}
+                <dl>{w.stats.map(([v, l]) => <div key={l}><dt>{l}</dt><dd>{v}</dd></div>)}</dl>
                 <p className="stores"><span>App Store</span><span>Google Play</span></p>
               </div>
             </article>
