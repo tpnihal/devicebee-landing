@@ -1,7 +1,7 @@
-:HL["/_next/static/chunks/1viysv4kg-q6e.css","style"]
+:HL["/_next/static/chunks/42jccx-7ycxoz.css","style"]
 :HL["https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap","style"]
 :HL["/devicebee-logo.png","image"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"ai-automation","s":[]},"h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"services","h":262208,"c":"$Q2"}]]
-0:{"b":"DCRiTRH1LoWdDnhE-wCj4","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
+0:{"b":"Vv_WjFHiPkSw4A0iuUtQf","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
