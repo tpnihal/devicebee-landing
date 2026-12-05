@@ -136,29 +136,38 @@ add_action( 'template_redirect', function () {
 }, 1 );
 
 /**
- * Portfolio on hold: until the portfolio and project pages are designed, visitors (not editors/admins) get
- * "#" instead of every link to /portfolio/... and /project/..., and a direct visit goes back to the home page.
- * To switch it off, return an empty array here (or use the dbc_held_paths filter).
+ * Home only: while the inner pages are being designed, visitors (not editors/admins, and that includes people
+ * with a preview link) see just the home page. Every link to another page of this site becomes "#"
+ * (contact links go to the home page's contact section) and a direct visit to an inner URL returns to the home page.
+ * To open the whole site again, return false here (or use the dbc_home_only filter).
  */
-function dbc_held_paths() {
-	return apply_filters( 'dbc_held_paths', array( 'portfolio', 'project' ) );
+function dbc_home_only() {
+	return (bool) apply_filters( 'dbc_home_only', true );
+}
+
+function dbc_home_only_links( $html ) {
+	$home = preg_quote( untrailingslashit( home_url() ), '~' );
+	$out  = preg_replace_callback(
+		'~(<a\b[^>]*?\shref=)(["\'])(?:' . $home . ')?/(?!/)([^"\'?#][^"\']*)\2~i',
+		function ( $m ) {
+			if ( preg_match( '~^wp-(?:content|includes|admin|login)~i', $m[3] ) ) {
+				return $m[0];
+			}
+			return $m[1] . $m[2] . ( 0 === strpos( $m[3], 'contact-us' ) ? '#contact' : '#' ) . $m[2];
+		},
+		$html
+	);
+	return null === $out ? $html : $out;
 }
 
 add_action( 'template_redirect', function () {
-	$held = dbc_held_paths();
-	if ( ! $held || current_user_can( 'edit_pages' ) || is_feed() ) {
+	if ( ! dbc_home_only() || current_user_can( 'edit_pages' ) || is_feed() || is_robots() ) {
 		return;
 	}
-	$alt  = implode( '|', array_map( 'preg_quote', $held ) );
-	$path = trim( (string) wp_parse_url( home_url( add_query_arg( array() ) ), PHP_URL_PATH ), '/' );
-	if ( preg_match( '~^(?:' . $alt . ')(?:/|$)~', $path ) ) {
+	if ( ! is_front_page() ) {
 		nocache_headers();
-		wp_safe_redirect( home_url( '/#work' ), 302 );
+		wp_safe_redirect( home_url( '/' ), 302 );
 		exit;
 	}
-	$home = preg_quote( untrailingslashit( home_url() ), '~' );
-	ob_start( function ( $html ) use ( $home, $alt ) {
-		$out = preg_replace( '~href=(["\'])(?:' . $home . ')?/(?:' . $alt . ')(?:/[^"\']*)?\1~i', 'href=$1#$1', $html );
-		return null === $out ? $html : $out;
-	} );
+	ob_start( 'dbc_home_only_links' );
 }, 2 );
