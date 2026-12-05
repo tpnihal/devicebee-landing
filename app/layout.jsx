@@ -1,23 +1,25 @@
 import './globals.css';
 import { jsonld } from '../components/jsonld.js';
+import { SITE_URL } from '../components/data.js';
 
 const title = 'Mobile App Development Company in Dubai, UAE | DeviceBee';
-const description = 'DeviceBee is a Dubai-based mobile app and web development company. We design and build iOS, Android, Flutter, AI and web apps for UAE businesses. 700+ projects, 13+ years.';
+const defaultTitle = title;
+const description = 'Mobile app development company in Dubai and Abu Dhabi. iOS, Android, Flutter, AI and web apps for UAE businesses. 700+ projects, 13+ years.';
 
 export const metadata = {
-  metadataBase: new URL('https://www.devicebee.com'),
-  title,
+  metadataBase: new URL(SITE_URL),
+  title: { default: defaultTitle, template: '%s' },
   description,
   // Demo on a temporary domain: keep it out of search engines. Remove before going live.
   robots: { index: false, follow: false },
-  alternates: { canonical: 'https://www.devicebee.com/' },
+  alternates: { canonical: '/' },
   icons: { icon: '/favicon.png', apple: '/favicon.png' },
   openGraph: {
     type: 'website',
     siteName: 'DeviceBee',
     title,
     description: 'iOS, Android, cross-platform and web apps built by a local Dubai team. 700+ projects delivered for 150+ clients.',
-    url: 'https://www.devicebee.com/',
+    url: '/',
     images: ['/devicebee-logo.png'],
   },
   twitter: { card: 'summary_large_image' },

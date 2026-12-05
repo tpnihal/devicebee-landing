@@ -2,95 +2,14 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Icon from './Icon.jsx';
+import { Shell, Phone, Head, Faq, Contact } from './shared.jsx';
+import { serviceList } from './content.js';
 import {
   PHONE, PHONE_LINK, WHATSAPP, SITE, nav, stats, clients, services, work, process,
   industries, reasons, faqs, blogs, footerCols, socials,
 } from './data.js';
 
 const ROTATE = ['iOS apps', 'Android apps', 'web platforms', 'AI products'];
-
-/* ---------- motion hooks (all no-ops on the server) ---------- */
-function useReveal() {
-  useEffect(() => {
-    const els = document.querySelectorAll('[data-reveal]');
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.1 });
-    els.forEach((el) => io.observe(el));
-    document.documentElement.classList.add('ready');
-    return () => io.disconnect();
-  }, []);
-}
-
-function useScrollVars() {
-  useEffect(() => {
-    const root = document.documentElement;
-    let raf = 0;
-    const pins = [...document.querySelectorAll('[data-pin]')];
-    const lines = [...document.querySelectorAll('[data-progress]')];
-    const update = () => {
-      raf = 0;
-      const y = window.scrollY;
-      const max = root.scrollHeight - window.innerHeight;
-      root.style.setProperty('--scroll', (y / Math.max(1, max)).toFixed(4));
-      root.style.setProperty('--y', `${y}px`);
-      const vh = window.innerHeight;
-      pins.forEach((el) => {
-        const r = el.getBoundingClientRect();
-        const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh)));
-        el.style.setProperty('--p', p.toFixed(4));
-      });
-      lines.forEach((el) => {
-        const r = el.getBoundingClientRect();
-        const p = Math.min(1, Math.max(0, (vh * 0.7 - r.top) / r.height));
-        el.style.setProperty('--p', p.toFixed(4));
-      });
-    };
-    const on = () => { if (!raf) raf = requestAnimationFrame(update); };
-    update();
-    window.addEventListener('scroll', on, { passive: true });
-    window.addEventListener('resize', on);
-    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); cancelAnimationFrame(raf); };
-  }, []);
-}
-
-function usePointerFx() {
-  useEffect(() => {
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const onMove = (e) => {
-      const card = e.target.closest?.('[data-spot]');
-      if (card) {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-        card.style.setProperty('--my', `${e.clientY - r.top}px`);
-      }
-      if (reduce) return;
-      const tilt = e.target.closest?.('[data-tilt]');
-      if (tilt) {
-        const r = tilt.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        tilt.style.setProperty('--rx', `${(-y * 8).toFixed(2)}deg`);
-        tilt.style.setProperty('--ry', `${(x * 10).toFixed(2)}deg`);
-      }
-      const mag = e.target.closest?.('[data-magnet]');
-      if (mag) {
-        const r = mag.getBoundingClientRect();
-        mag.style.setProperty('--tx', `${((e.clientX - r.left - r.width / 2) * 0.25).toFixed(1)}px`);
-        mag.style.setProperty('--ty', `${((e.clientY - r.top - r.height / 2) * 0.35).toFixed(1)}px`);
-      }
-    };
-    const onLeave = (e) => {
-      const el = e.target;
-      if (el.matches?.('[data-tilt]')) { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); }
-      if (el.matches?.('[data-magnet]')) { el.style.setProperty('--tx', '0px'); el.style.setProperty('--ty', '0px'); }
-    };
-    document.addEventListener('pointermove', onMove, { passive: true });
-    document.addEventListener('pointerout', onLeave, true);
-    return () => { document.removeEventListener('pointermove', onMove); document.removeEventListener('pointerout', onLeave, true); };
-  }, []);
-}
 
 function Counter({ value, suffix, decimals = 0 }) {
   const ref = useRef(null);
@@ -134,92 +53,6 @@ function RotatingWord() {
 }
 
 /* ---------- UI pieces ---------- */
-function Header() {
-  const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 24);
-    on();
-    window.addEventListener('scroll', on, { passive: true });
-    return () => window.removeEventListener('scroll', on);
-  }, []);
-  useEffect(() => { document.body.style.overflow = open ? 'hidden' : ''; }, [open]);
-  return (
-    <>
-      <div className="progress" aria-hidden="true" />
-      <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
-        <div className="header-pill">
-          <a href="#top" className="brand" aria-label="DeviceBee home">
-            <img src="/devicebee-logo.png" alt="DeviceBee" width="140" height="37" />
-          </a>
-          <nav className="main-nav" aria-label="Main">
-            {nav.map((n) => <a key={n.href} href={n.href}>{n.label}</a>)}
-          </nav>
-          <a className="btn btn-primary btn-sm header-cta" href="#contact" data-magnet>Start a project</a>
-          <button className="menu-btn" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}>
-            <span /><span />
-          </button>
-        </div>
-      </header>
-      <div className={`sheet${open ? ' open' : ''}`} onClick={() => setOpen(false)}>
-        <nav className="sheet-inner" aria-label="Mobile" onClick={(e) => e.stopPropagation()}>
-          {nav.map((n, i) => (
-            <a key={n.href} href={n.href} style={{ '--i': i }} onClick={() => setOpen(false)}>{n.label}<Icon name="arrow" size={20} /></a>
-          ))}
-          <a className="btn btn-primary btn-block" href="#contact" onClick={() => setOpen(false)}>Start a project</a>
-          <a className="sheet-phone" href={PHONE_LINK}>{PHONE}</a>
-        </nav>
-      </div>
-      <nav className="tabbar" aria-label="Quick links">
-        <a href="#top"><Icon name="grid" size={22} /><span>Home</span></a>
-        <a href="#services"><Icon name="layers" size={22} /><span>Services</span></a>
-        <a href="#work"><Icon name="phone" size={22} /><span>Work</span></a>
-        <a href={WHATSAPP}><Icon name="heart" size={22} /><span>Chat</span></a>
-        <a href="#contact" className="tab-cta"><Icon name="arrow" size={22} /><span>Quote</span></a>
-      </nav>
-    </>
-  );
-}
-
-function AppScreen({ kind }) {
-  if (kind === 'ride') {
-    return (
-      <div className="scr scr-ride">
-        <div className="map"><span className="pin a" /><span className="pin b" /><svg viewBox="0 0 200 200" className="route"><path d="M60 70 C 120 60, 90 140, 150 140" /></svg><span className="car" /></div>
-        <div className="sheet-card"><b>Driver arriving</b><small>2 min · Toyota Camry</small><div className="row"><span className="ava" /><i /><span className="cta">Track</span></div></div>
-      </div>
-    );
-  }
-  if (kind === 'shop') {
-    return (
-      <div className="scr scr-shop">
-        <div className="scr-head"><b>Discover</b><span className="ava" /></div>
-        <div className="banner"><small>New season</small><b>-30% today</b></div>
-        <div className="grid2">{[0, 1, 2, 3].map((k) => <div key={k} className={`prod p${k}`}><span /><i /><i className="s" /></div>)}</div>
-        <div className="cartbar"><span>2 items</span><b>AED 349</b></div>
-      </div>
-    );
-  }
-  return (
-    <div className="scr scr-dash">
-      <div className="scr-head"><b>Good morning</b><span className="ava" /></div>
-      <div className="dash-card"><small>Revenue this week</small><b>AED 84,290</b><svg viewBox="0 0 160 50"><path className="area" d="M0 44 L20 36 L40 39 L60 26 L80 30 L100 16 L120 20 L140 8 L160 10 L160 50 L0 50Z" /><path className="line" d="M0 44 L20 36 L40 39 L60 26 L80 30 L100 16 L120 20 L140 8 L160 10" /></svg></div>
-      <div className="chips"><span className="c1">Orders<b>1,284</b></span><span className="c2">Users<b>9.8k</b></span></div>
-      <div className="list"><span /><span /><span /></div>
-      <div className="tabs"><i className="on" /><i /><i /><i /></div>
-    </div>
-  );
-}
-
-function Phone({ kind, className = '' }) {
-  return (
-    <div className={`phone ${className}`} aria-hidden="true">
-      <div className="island" />
-      <div className="screen"><div className="status"><span>9:41</span><span className="sig" /></div><AppScreen kind={kind} /></div>
-    </div>
-  );
-}
-
 function Hero() {
   const words = ['We', 'design', '&', 'build'];
   return (
@@ -291,16 +124,6 @@ function Stats() {
   );
 }
 
-function Head({ kicker, title, text, center }) {
-  return (
-    <div className={`head${center ? ' center' : ''}`}>
-      <p className="eyebrow" data-reveal>{kicker}</p>
-      <h2 data-reveal style={{ '--d': '80ms' }}>{title}</h2>
-      {text && <p className="sub" data-reveal style={{ '--d': '160ms' }}>{text}</p>}
-    </div>
-  );
-}
-
 function Services() {
   return (
     <section className="section" id="services">
@@ -308,7 +131,7 @@ function Services() {
         <Head kicker="What we do" title={<>Digital products, <em>built for what’s next.</em></>} text="From your first app to your next chapter. We design, build and scale digital products for ambitious businesses in Dubai and beyond." />
         <div className="bento">
           {services.map((s, i) => (
-            <a key={s.title} href={s.href} className={`bento-card bc-${i}`} data-spot data-reveal style={{ '--d': `${(i % 4) * 70}ms` }}>
+            <a key={s.title} href={`/services/${serviceList[i].slug}/`} className={`bento-card bc-${i}`} data-spot data-reveal style={{ '--d': `${(i % 4) * 70}ms` }}>
               <span className="num">0{i + 1}</span>
               <span className="b-icon"><Icon name={s.icon} size={26} /></span>
               <h3>{s.title}</h3>
@@ -385,7 +208,7 @@ function Work() {
           ))}
         </div>
         <div className="center-cta" data-reveal>
-          <a className="btn btn-outline" href="#" data-magnet>Explore full portfolio <Icon name="arrow" size={18} /></a>
+          <a className="btn btn-outline" href="/projects/" data-magnet>Explore full portfolio <Icon name="arrow" size={18} /></a>
         </div>
       </div>
     </section>
@@ -468,138 +291,20 @@ function Insights() {
   );
 }
 
-function Faq() {
-  return (
-    <section className="section" id="faq">
-      <div className="wrap faq-grid">
-        <Head kicker="FAQ" title={<>Questions clients <em>ask us.</em></>} text="Still curious? Call or WhatsApp us and we will answer within one business day." />
-        <div className="faq" data-reveal>
-          {faqs.map((f, i) => (
-            <details key={f.q} open={i === 0}>
-              <summary>{f.q}<span className="pm" aria-hidden="true" /></summary>
-              <p>{f.a}</p>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-const NEEDS = ['iOS & Android app', 'Website / web app', 'AI solution', 'E-commerce', 'UI/UX design', 'Something else'];
-const BUDGETS = ['Under AED 25k', 'AED 25k–75k', 'AED 75k–200k', 'AED 200k+'];
-
-function Contact() {
-  const [step, setStep] = useState(0);
-  const [need, setNeed] = useState([]);
-  const [budget, setBudget] = useState('');
-  const toggle = (n) => setNeed((v) => (v.includes(n) ? v.filter((x) => x !== n) : [...v, n]));
-  return (
-    <section className="contact" id="contact">
-      <div className="contact-bg" aria-hidden="true"><span className="blob b1" /><span className="blob b2" /></div>
-      <div className="wrap contact-grid">
-        <div className="contact-copy">
-          <p className="eyebrow" data-reveal>Let’s build together</p>
-          <h2 data-reveal>Have an idea? <em>Let’s make it real.</em></h2>
-          <p className="sub" data-reveal>Launching an app, scaling your platform or bringing AI to your business? Tell us a little and we will reply within one business day with next steps and a free estimate.</p>
-          <ul className="c-list" data-reveal>
-            <li><span><Icon name="call" size={18} /></span><a href={PHONE_LINK}>{PHONE}</a></li>
-            <li><span><Icon name="heart" size={18} /></span><a href={WHATSAPP}>Chat on WhatsApp</a></li>
-            <li><span><Icon name="pin" size={18} /></span>Office 817, Building 5, Dubai Outsource City, Dubai</li>
-          </ul>
-        </div>
-        <form className="wizard" data-reveal onSubmit={(e) => { e.preventDefault(); setStep(3); }}>
-          <div className="w-steps" aria-hidden="true">{[0, 1, 2].map((k) => <span key={k} className={k <= step ? 'on' : ''} />)}</div>
-          {step === 0 && (
-            <div className="w-pane">
-              <h3>What can we build for you?</h3>
-              <p className="hint">Pick one or more</p>
-              <div className="pick">{NEEDS.map((n) => <button type="button" key={n} className={need.includes(n) ? 'sel' : ''} aria-pressed={need.includes(n)} onClick={() => toggle(n)}>{n}</button>)}</div>
-              <button type="button" className="btn btn-primary btn-block" disabled={!need.length} onClick={() => setStep(1)}>Continue <Icon name="arrow" size={18} /></button>
-            </div>
-          )}
-          {step === 1 && (
-            <div className="w-pane">
-              <h3>Your estimated budget</h3>
-              <p className="hint">A rough range helps us plan</p>
-              <div className="pick cols">{BUDGETS.map((b) => <button type="button" key={b} className={budget === b ? 'sel' : ''} aria-pressed={budget === b} onClick={() => setBudget(b)}>{b}</button>)}</div>
-              <div className="w-nav"><button type="button" className="btn btn-ghost" onClick={() => setStep(0)}>Back</button><button type="button" className="btn btn-primary" disabled={!budget} onClick={() => setStep(2)}>Continue <Icon name="arrow" size={18} /></button></div>
-            </div>
-          )}
-          {step === 2 && (
-            <div className="w-pane">
-              <h3>How do we reach you?</h3>
-              <div className="fields">
-                <label>Full name<input name="name" required autoComplete="name" /></label>
-                <label>Phone / WhatsApp<input name="phone" type="tel" required autoComplete="tel" /></label>
-                <label className="full">Email<input name="email" type="email" required autoComplete="email" /></label>
-                <label className="full">A few words about your idea<textarea name="message" rows="3" /></label>
-              </div>
-              <div className="w-nav"><button type="button" className="btn btn-ghost" onClick={() => setStep(1)}>Back</button><button className="btn btn-primary" type="submit">Send enquiry <Icon name="arrow" size={18} /></button></div>
-            </div>
-          )}
-          {step === 3 && (
-            <div className="w-pane done" role="status">
-              <span className="tick"><Icon name="shield" size={34} /></span>
-              <h3>Thank you!</h3>
-              <p>This is a design preview, so the form isn’t connected yet. On the live site your enquiry goes straight to the DeviceBee team.</p>
-              <button type="button" className="btn btn-ghost" onClick={() => { setStep(0); setNeed([]); setBudget(''); }}>Start again</button>
-            </div>
-          )}
-        </form>
-      </div>
-    </section>
-  );
-}
-
-function Footer() {
-  return (
-    <footer className="footer">
-      <div className="wrap footer-grid">
-        <div className="f-brand">
-          <img src="/devicebee-logo.png" alt="DeviceBee" width="150" height="40" loading="lazy" />
-          <p>Building digital experiences that connect brands with people in a dynamic world. Proudly based in Dubai, UAE.</p>
-          <ul className="socials">{socials.map(([n, h]) => <li key={n}><a href={h} target="_blank" rel="noopener">{n}</a></li>)}</ul>
-        </div>
-        {footerCols.map((c) => (
-          <div key={c.title} className="f-col">
-            <h3>{c.title}</h3>
-            <ul>{c.links.map(([l, h]) => <li key={l}><a href={h}>{l}</a></li>)}</ul>
-          </div>
-        ))}
-      </div>
-      <div className="wrap giant" aria-hidden="true">DeviceBee</div>
-      <div className="wrap f-bottom">
-        <p>© 2026 DeviceBee Technologies, a brand of Soft Device Apps Web Design, registered with the Dubai Department of Economy.</p>
-        <p className="f-credit">Designed by <a href="https://a1rank.com" target="_blank" rel="noopener">A1 Rank</a></p>
-        <a href="#top">Back to top ↑</a>
-      </div>
-    </footer>
-  );
-}
-
 export default function App() {
-  useReveal();
-  useScrollVars();
-  usePointerFx();
   return (
-    <>
-      <a className="skip" href="#main">Skip to content</a>
-      <Header />
-      <main id="main">
-        <Hero />
-        <Clients />
-        <Stats />
-        <Services />
-        <Platforms />
-        <Work />
-        <Process />
-        <Why />
-        <Insights />
-        <Faq />
-        <Contact />
-      </main>
-      <Footer />
-    </>
+    <Shell active="Home">
+      <Hero />
+      <Clients />
+      <Stats />
+      <Services />
+      <Platforms />
+      <Work />
+      <Process />
+      <Why />
+      <Insights />
+      <Faq />
+      <Contact />
+    </Shell>
   );
 }

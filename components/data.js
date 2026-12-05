@@ -2,6 +2,8 @@ export const PHONE = '+971 52 519 5366';
 export const PHONE_LINK = 'tel:+971525195366';
 export const WHATSAPP = 'https://wa.me/971525195366';
 export const SITE = 'https://www.devicebee.com';
+// Final public address of the new site (used for canonical URLs and schema).
+export const SITE_URL = 'https://deviceapps.ae';
 
 export const nav = [
   { label: 'Services', href: '#services' },
@@ -77,8 +79,8 @@ export const blogs = [
 ];
 
 export const footerCols = [
-  { title: 'Company', links: [['About Us', '#'], ['Portfolio', '#'], ['Blog', '#'], ['Contact Us', '#'], ['Sitemap', '#']] },
-  { title: 'Services', links: [['iPhone App Development', '#'], ['Android App Development', '#'], ['Flutter Apps', '#'], ['Shopify', '#'], ['WordPress', '#']] },
+  { title: 'Company', links: [['About Us', '/#why'], ['Projects', '/projects/'], ['Blog', '/#insights'], ['Contact Us', '/#contact'], ['Services', '/services/']] },
+  { title: 'Services', links: [['Mobile App Development', '/services/mobile-app-development/'], ['Cross-platform Apps', '/services/cross-platform-apps/'], ['Web Development', '/services/web-development/'], ['AI & Automation', '/services/ai-automation/'], ['UI/UX Design', '/services/ui-ux-design/']] },
   { title: 'Solutions', links: [['E-commerce Apps', '#'], ['Food Ordering App', '#'], ['Gojek Clone App', '#'], ['Apps in Abu Dhabi', '#']] },
 ];
 

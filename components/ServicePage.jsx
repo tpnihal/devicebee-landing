@@ -1,0 +1,153 @@
+'use client';
+
+import Icon from './Icon.jsx';
+import { Shell, Head, Faq, Contact, ProjectArt } from './shared.jsx';
+import { process } from './data.js';
+import { serviceList, serviceFaqs, projectList } from './content.js';
+
+const TINTS = ['t-sky', 't-ice', 't-mint', 't-rose', 't-lilac', 't-sand', 't-sky', 't-ice'];
+
+export function ServiceDetail({ slug }) {
+  const s = serviceList.find((x) => x.slug === slug);
+  const others = serviceList.filter((x) => x.slug !== slug).slice(0, 3);
+  return (
+    <Shell active="Services">
+      <section className="s-hero" data-glow>
+        <div className="wrap s-hero-in">
+          <nav className="crumbs" aria-label="Breadcrumb" data-reveal><a href="/">Home</a><span>/</span><a href="/services/">Services</a><span>/</span><b>{s.title}</b></nav>
+          <p className="eyebrow" data-reveal>{s.title} company in Dubai</p>
+          <h1 data-reveal style={{ '--d': '80ms' }}>{s.heading}</h1>
+          <p className="lead" data-reveal style={{ '--d': '160ms' }}>{s.lead}</p>
+          <div className="hero-actions" data-reveal style={{ '--d': '240ms' }}>
+            <a className="btn btn-primary" href="#contact" data-magnet>Get a free estimate <Icon name="arrow" size={18} /></a>
+            <a className="btn btn-glass" href="/projects/">See our projects</a>
+          </div>
+          <ul className="s-tags" data-reveal style={{ '--d': '320ms' }}>{s.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+        </div>
+      </section>
+
+      <section className="section s-high">
+        <div className="wrap">
+          <div className="hl-grid">
+            {s.highlights.map((h, i) => (
+              <article key={h.title} className="hl-card" data-spot data-reveal style={{ '--d': `${i * 90}ms` }}>
+                <span className="hl-icon"><Icon name={h.icon} size={34} /></span>
+                <h2>{h.title}</h2>
+                <p>{h.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section soft" data-glow>
+        <div className="wrap feat-grid">
+          <Head kicker="What we deliver" title={<>Everything you need, <em>under one roof.</em></>} text={`Our ${s.title} team in Dubai covers strategy, design, engineering, launch and support.`} />
+          <ul className="feat-list">
+            {s.features.map((f, i) => (
+              <li key={f} data-reveal style={{ '--d': `${i * 50}ms` }}><span className="fl-n">0{i + 1}</span>{f}<Icon name="arrow" size={18} /></li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
+          <Head center kicker="How we work" title={<>From idea to launch <em>in five clear steps.</em></>} />
+          <ol className="steps-row">
+            {process.map((p, i) => (
+              <li key={p.n} data-reveal style={{ '--d': `${i * 70}ms` }}>
+                <span className="sr-n">{p.n}</span>
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section soft">
+        <div className="wrap">
+          <Head center kicker="Technology" title={<>Tools we <em>build with.</em></>} />
+          <ul className="stack-chips" data-reveal>{s.stack.map((t) => <li key={t}>{t}</li>)}</ul>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
+          <div className="head-row">
+            <Head kicker="Recent work" title={<>Products we have <em>launched.</em></>} />
+            <a className="link-more" href="/projects/" data-reveal>All projects <Icon name="arrow" size={16} /></a>
+          </div>
+          <div className="rel-grid">
+            {projectList.slice(0, 3).map((p, i) => (
+              <a key={p.slug} href="/projects/" className="rel-card" data-reveal style={{ '--d': `${i * 80}ms` }}>
+                <span className="rel-art"><ProjectArt p={p} /></span>
+                <span className="rel-meta"><small>{p.tag}</small><b>{p.name}</b></span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <Faq items={serviceFaqs(s.title)} kicker="FAQ" title={<>{s.title}: <em>your questions.</em></>} />
+
+      <section className="section soft">
+        <div className="wrap">
+          <Head center kicker="Explore more" title={<>Other ways <em>we can help.</em></>} />
+          <div className="tint-grid">
+            {others.map((o, i) => (
+              <a key={o.slug} href={`/services/${o.slug}/`} className={`tint-card ${TINTS[(i + 2) % TINTS.length]}`} data-reveal style={{ '--d': `${i * 80}ms` }}>
+                <h3>{o.title}</h3>
+                <p>{o.short}</p>
+                <span className="tc-link">Explore {o.title} <Icon name="arrow" size={16} /></span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <Contact />
+    </Shell>
+  );
+}
+
+export function ServicesIndex() {
+  return (
+    <Shell active="Services">
+      <section className="s-hero center" data-glow>
+        <div className="wrap s-hero-in">
+          <p className="eyebrow" data-reveal>Our services</p>
+          <h1 data-reveal style={{ '--d': '80ms' }}>App development company in the UAE, <em>for what’s next.</em></h1>
+          <p className="lead" data-reveal style={{ '--d': '160ms' }}>Mobile apps, web platforms and AI solutions designed and built by one local team in Dubai, serving clients across Dubai, Abu Dhabi and the UAE.</p>
+        </div>
+      </section>
+      <section className="section">
+        <div className="wrap">
+          <div className="tint-grid">
+            {serviceList.map((s, i) => (
+              <a key={s.slug} href={`/services/${s.slug}/`} className={`tint-card ${TINTS[i]}`} data-reveal style={{ '--d': `${(i % 3) * 80}ms` }}>
+                <span className="tc-icon"><Icon name={s.icon} size={24} /></span>
+                <h2>{s.title}</h2>
+                <p>{s.short}</p>
+                <span className="tc-link">Explore {s.title} <Icon name="arrow" size={16} /></span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="section soft" data-glow>
+        <div className="wrap">
+          <Head center kicker="How we work" title={<>A clear path <em>from idea to launch.</em></>} />
+          <ol className="steps-row">
+            {process.map((p, i) => (
+              <li key={p.n} data-reveal style={{ '--d': `${i * 70}ms` }}><span className="sr-n">{p.n}</span><h3>{p.title}</h3><p>{p.text}</p></li>
+            ))}
+          </ol>
+        </div>
+      </section>
+      <Faq />
+      <Contact />
+    </Shell>
+  );
+}
