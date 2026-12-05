@@ -245,6 +245,8 @@ h1,h2,h3,h4{font-family:Outfit,system-ui,sans-serif;color:var(--ink)}
 .db-fbt,.db-fbt p{margin:0;color:var(--body)}
 .db-fc a{color:var(--ink)}
 .db-fbt a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}.db-fbt a:hover{color:var(--blue2)}
+.db-tabs button{flex:1 0 auto;padding:9px 11px;line-height:1.2;min-width:max-content}.db-tabs::-webkit-scrollbar{display:none}
+@media(max-width:760px){.db-tabs button{flex:0 0 auto;padding:9px 16px}}
 .db-wm{margin-top:28px;height:.74em;overflow:hidden;font-size:clamp(56px,17.2vw,258px);pointer-events:none;user-select:none;text-align:center}
 .db-wm .elementor-heading-title.elementor-size-default{font:500 1em/.9 Outfit,sans-serif;letter-spacing:-.045em;white-space:nowrap;color:transparent;background:linear-gradient(180deg,rgba(30,123,255,.2) 0%,rgba(39,39,128,.07) 55%,rgba(39,39,128,0) 92%);-webkit-background-clip:text;background-clip:text}
 .elementor .e-con.db-foot{padding-bottom:0}
