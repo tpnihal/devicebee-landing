@@ -82,6 +82,10 @@ function dbc_settings_page() {
 					<label><input type="checkbox" name="dbc_options[staging_lock]" value="1" <?php checked( $o['staging_lock'], 1 ); ?>> <?php esc_html_e( 'Only logged-in editors and admins can see the site. Visitors get a private "coming soon" page and search engines are told not to index.', 'devicebee' ); ?></label>
 				</td></tr>
 				<?php $field( 'preview_key', __( 'Preview key', 'devicebee' ), 'text', sprintf( __( 'Share this link to let someone (or Google PageSpeed) view the locked site for 24 hours: %s', 'devicebee' ), '<br><code>' . esc_html( $preview ) . '</code>' ) ); ?>
+				<tr><th scope="row"><?php esc_html_e( '1 hour client link', 'devicebee' ); ?></th><td>
+					<code id="dbc-pv-1h"><?php echo esc_html( dbc_timed_preview_link( HOUR_IN_SECONDS ) ); ?></code>
+					<p class="description"><?php echo esc_html( sprintf( __( 'Stops working at %s. Reload this page for a fresh 1 hour link. Changing the preview key cancels every link.', 'devicebee' ), wp_date( 'H:i', time() + HOUR_IN_SECONDS ) ) ); ?></p>
+				</td></tr>
 			</table>
 			<h2><?php esc_html_e( 'Header and footer', 'devicebee' ); ?></h2>
 			<p><?php esc_html_e( 'Pick the Elementor templates used as the site header and footer (Templates > Saved Templates).', 'devicebee' ); ?></p>

@@ -12,8 +12,25 @@ function dbc_preview_token() {
 	return hash_hmac( 'sha256', 'dbc-preview|' . dbc_opt( 'preview_key' ), wp_salt( 'auth' ) );
 }
 
+/** Timed preview pass: "EXPIRY-SIGNATURE". The link and its cookie both stop working at EXPIRY. */
+function dbc_timed_pass( $expires ) {
+	return (int) $expires . '-' . substr( hash_hmac( 'sha256', 'dbc-pv|' . (int) $expires . '|' . dbc_opt( 'preview_key' ), wp_salt( 'auth' ) ), 0, 32 );
+}
+
+function dbc_timed_pass_ok( $pass ) {
+	$expires = (int) $pass;
+	return $expires > time() && hash_equals( dbc_timed_pass( $expires ), (string) $pass );
+}
+
+function dbc_timed_preview_link( $seconds ) {
+	return add_query_arg( 'dbc_pv', dbc_timed_pass( time() + (int) $seconds ), home_url( '/' ) );
+}
+
 function dbc_can_view_staging() {
 	if ( current_user_can( 'edit_pages' ) ) {
+		return true;
+	}
+	if ( isset( $_COOKIE['dbc_pv'] ) && dbc_timed_pass_ok( (string) $_COOKIE['dbc_pv'] ) ) {
 		return true;
 	}
 	return isset( $_COOKIE['dbc_preview'] ) && hash_equals( dbc_preview_token(), (string) $_COOKIE['dbc_preview'] );
@@ -40,6 +57,16 @@ add_action( 'template_redirect', function () {
 		setcookie( 'dbc_preview', dbc_preview_token(), time() + DAY_IN_SECONDS, COOKIEPATH ? COOKIEPATH : '/', COOKIE_DOMAIN, is_ssl(), true );
 		$_COOKIE['dbc_preview'] = dbc_preview_token();
 		return;
+	}
+
+	// Timed link: ?dbc_pv=PASS works, with its cookie, only until the pass expires.
+	if ( isset( $_GET['dbc_pv'] ) ) { // phpcs:ignore
+		$pass = (string) wp_unslash( $_GET['dbc_pv'] ); // phpcs:ignore
+		if ( dbc_timed_pass_ok( $pass ) ) {
+			setcookie( 'dbc_pv', $pass, (int) $pass, COOKIEPATH ? COOKIEPATH : '/', COOKIE_DOMAIN, is_ssl(), true );
+			$_COOKIE['dbc_pv'] = $pass;
+			return;
+		}
 	}
 
 	if ( dbc_can_view_staging() ) {
