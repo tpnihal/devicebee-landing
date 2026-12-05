@@ -462,7 +462,7 @@ export function ProjectArt({ p, mini = false }) {
 }
 
 /* page shell: header, motion hooks, footer */
-export function Shell({ active, children }) {
+export function Shell({ active, service, children }) {
   useReveal();
   useScrollVars();
   usePointerFx();
@@ -474,6 +474,93 @@ export function Shell({ active, children }) {
       <Header active={active} />
       <main id="main">{children}</main>
       <Footer />
+      <QuoteModal service={service} />
     </>
+  );
+}
+
+/* ---------- contact popup: opens from every "#contact" link ---------- */
+const BUDGET_OPTS = ['Not sure yet', 'Under AED 25k', 'AED 25k–75k', 'AED 75k–200k', 'AED 200k+'];
+
+export function QuoteModal({ service = '' }) {
+  const ref = useRef(null);
+  const [picked, setPicked] = useState(service ? [service] : []);
+  const [sent, setSent] = useState(false);
+  useEffect(() => {
+    const dlg = ref.current;
+    const onClick = (e) => {
+      const a = e.target.closest?.('a[href="#contact"], a[href="/#contact"], [data-quote]');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      const svc = a.getAttribute('data-quote');
+      if (svc) setPicked((v) => (v.includes(svc) ? v : [...v, svc]));
+      setSent(false);
+      dlg.showModal();
+      document.documentElement.classList.add('modal-open');
+    };
+    const onClose = () => document.documentElement.classList.remove('modal-open');
+    const onBackdrop = (e) => { if (e.target === dlg) dlg.close(); };
+    document.addEventListener('click', onClick);
+    dlg.addEventListener('close', onClose);
+    dlg.addEventListener('click', onBackdrop);
+    return () => { document.removeEventListener('click', onClick); dlg.removeEventListener('close', onClose); dlg.removeEventListener('click', onBackdrop); };
+  }, []);
+  const toggle = (t) => setPicked((v) => (v.includes(t) ? v.filter((x) => x !== t) : [...v, t]));
+  const submit = (e) => { e.preventDefault(); setSent(true); };
+  return (
+    <dialog ref={ref} className="qm" aria-labelledby="qm-title">
+      <div className="qm-card">
+        <aside className="qm-side">
+          <span className="qm-orb" aria-hidden="true" />
+          <p className="mf-kicker">Free consultation</p>
+          <h2 id="qm-title">Let’s build your next app.</h2>
+          <p>Tell us a little about your project. A DeviceBee expert replies within one business day with next steps and a free estimate.</p>
+          <ul className="qm-points">
+            <li><Icon name="shield" size={18} />NDA on request, your idea stays yours</li>
+            <li><Icon name="clock" size={18} />Reply within one business day</li>
+            <li><Icon name="star" size={18} />4.9/5 on Google from UAE clients</li>
+          </ul>
+          <div className="qm-contact">
+            <a href={PHONE_LINK}><Icon name="call" size={16} />{PHONE}</a>
+            <a href={WHATSAPP}><Icon name="heart" size={16} />WhatsApp us</a>
+          </div>
+        </aside>
+        <div className="qm-main">
+          <button type="button" className="qm-x" aria-label="Close" onClick={() => ref.current.close()}><Icon name="close" size={20} /></button>
+          {sent ? (
+            <div className="qm-done" role="status">
+              <span className="tick"><Icon name="shield" size={34} /></span>
+              <h3>Thank you! We got your request.</h3>
+              <p>This is a design preview, so the form isn’t connected yet. On the live site your enquiry goes straight to the DeviceBee team.</p>
+              <button type="button" className="btn btn-primary" onClick={() => ref.current.close()}>Close</button>
+            </div>
+          ) : (
+            <form onSubmit={submit} className="qm-form">
+              <fieldset className="qm-svc">
+                <legend>Which services do you need? <small>Pick one or more</small></legend>
+                <div className="qm-chips">
+                  {[...serviceList.map((s) => s.title), 'Something else'].map((t) => (
+                    <label key={t} className={picked.includes(t) ? 'on' : ''}>
+                      <input type="checkbox" name="services" value={t} checked={picked.includes(t)} onChange={() => toggle(t)} />
+                      <span className="qm-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="m2.5 6.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
+                      {t}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+              <div className="qm-fields">
+                <label>Full name<input name="name" required autoComplete="name" placeholder="Your name" /></label>
+                <label>Phone / WhatsApp<input name="phone" type="tel" required autoComplete="tel" placeholder="+971 5X XXX XXXX" /></label>
+                <label>Email<input name="email" type="email" required autoComplete="email" placeholder="you@company.com" /></label>
+                <label>Budget<select name="budget" defaultValue="">{['', ...BUDGET_OPTS].map((b) => <option key={b} value={b} disabled={!b}>{b || 'Select a range'}</option>)}</select></label>
+                <label className="full">Tell us about your project<textarea name="message" rows="3" placeholder="A few lines about your idea, goals or timeline" /></label>
+              </div>
+              <button className="btn btn-primary btn-block" type="submit" disabled={!picked.length}>Send my request <Icon name="arrow" size={18} /></button>
+              <p className="qm-note">{picked.length ? 'By sending, you agree to be contacted about your project.' : 'Pick at least one service to continue.'}</p>
+            </form>
+          )}
+        </div>
+      </div>
+    </dialog>
   );
 }
