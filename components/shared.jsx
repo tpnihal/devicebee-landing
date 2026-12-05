@@ -449,14 +449,19 @@ export function Header({ active = '' }) {
 }
 
 /* placeholder art for projects until real images arrive */
-export function ProjectArt({ p, mini = false }) {
-  if (p.image) return <img src={p.image} alt="" loading="lazy" className="pa-img" />;
+export function ProjectArt({ p, mini = false, eager = false }) {
   return (
-    <span className={`pa hue-${p.hue}${mini ? ' pa-mini' : ''}`}>
+    <span className={`pa hue-${p.hue}${mini ? ' pa-mini' : ''}${p.image ? ' has-img' : ''}`}>
       <span className="pa-glow" />
       <span className="pa-grid" />
-      {!mini && <Phone kind={p.kind} className="pa-phone pa-back" />}
-      <Phone kind={p.kind === 'dash' ? 'shop' : 'dash'} className="pa-phone pa-front" />
+      {p.image ? (
+        <img src={p.image} alt={`${p.name} app screens`} loading={eager ? 'eager' : 'lazy'} decoding="async" className="pa-img" width="480" height="500" />
+      ) : (
+        <>
+          {!mini && <Phone kind={p.kind} className="pa-phone pa-back" />}
+          <Phone kind={p.kind === 'dash' ? 'shop' : 'dash'} className="pa-phone pa-front" />
+        </>
+      )}
     </span>
   );
 }

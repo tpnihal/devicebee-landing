@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Icon from './Icon.jsx';
 import { Shell, Phone, Head, Faq, Contact } from './shared.jsx';
-import { serviceList } from './content.js';
+import { serviceList, clientLogos } from './content.js';
 import {
   PHONE, PHONE_LINK, WHATSAPP, SITE, nav, stats, clients, services, work, process,
   industries, reasons, faqs, blogs, footerCols, socials,
@@ -95,30 +95,57 @@ function Hero() {
 }
 
 function Clients() {
-  const half = Math.ceil(clients.length / 2);
-  const rows = [clients.slice(0, half), clients.slice(half)];
+  const half = Math.ceil(clientLogos.length / 2);
+  const rows = [clientLogos.slice(0, half), clientLogos.slice(half)];
   return (
     <section className="clients" id="clients" aria-label="Trusted by">
       <p className="eyebrow center">Trusted by leading brands &amp; government entities in the UAE</p>
       {rows.map((r, k) => (
-        <div key={k} className={`marquee${k ? ' rev' : ''}`}>
-          <ul>{[...r, ...r].map((c, i) => <li key={i} aria-hidden={i >= r.length}>{c}</li>)}</ul>
+        <div key={k} className={`marquee logos${k ? ' rev' : ''}`}>
+          <ul>{[...r, ...r].map(([n, f, w], i) => (
+            <li key={i} aria-hidden={i >= r.length}><span className="logo-m" role="img" aria-label={n} style={{ '--src': `url(/logos/${f}.webp)`, '--ar': w / 64 }} /></li>
+          ))}</ul>
         </div>
       ))}
     </section>
   );
 }
 
+const TRUST = [
+  { icon: 'rocket', value: 700, suffix: '+', label: 'Projects delivered' },
+  { icon: 'users', value: 150, suffix: '+', label: 'Happy clients' },
+  { icon: 'badge', value: 13, suffix: '+', label: 'Years of experience' },
+  { icon: 'pin', big: 'UAE based', label: 'Local Dubai company' },
+  { brand: 'Google', stars: 5, label: '4.9/5 rating' },
+  { brand: 'Clutch', stars: 5, label: '4.7 rating' },
+  { icon: 'shield', big: 'UAE licensed', label: 'Registered business' },
+];
+
+function TrustItem({ t, live }) {
+  return (
+    <li className="tr-item" aria-hidden={!live}>
+      {t.brand ? (
+        <span className="tr-brand"><b>{t.brand}</b><span className="tr-stars">{'★'.repeat(t.stars)}</span></span>
+      ) : (
+        <span className="tr-icon"><Icon name={t.icon} size={26} /></span>
+      )}
+      <span className="tr-txt">
+        {!t.brand && <b>{t.big || (live ? <Counter value={t.value} suffix={t.suffix} /> : `${t.value}${t.suffix}`)}</b>}
+        <small>{t.label}</small>
+      </span>
+    </li>
+  );
+}
+
 function Stats() {
   return (
-    <section className="stats-band">
-      <div className="wrap stats">
-        {stats.map((s, i) => (
-          <div key={s.label} className="stat" data-reveal style={{ '--d': `${i * 90}ms` }}>
-            <b><Counter value={s.value} suffix={s.suffix} decimals={s.decimals} /></b>
-            <span>{s.label}</span>
-          </div>
-        ))}
+    <section className="trust-band" aria-label="DeviceBee in numbers">
+      <div className="trust-scroll">
+        <ul className="trust-track">
+          {TRUST.map((t) => <TrustItem key={t.label} t={t} live />)}
+          {TRUST.map((t) => <TrustItem key={`b-${t.label}`} t={t} />)}
+          {TRUST.map((t) => <TrustItem key={`c-${t.label}`} t={t} />)}
+        </ul>
       </div>
     </section>
   );
@@ -195,13 +222,15 @@ function Work() {
             <article key={w.name} className={`work-card hue-${w.hue}`} data-reveal data-tilt style={{ '--d': `${i * 90}ms` }}>
               <div className="work-art" aria-hidden="true">
                 <span className="glow" />
-                <Phone kind={['dash', 'shop', 'ride'][i]} className="ph-work" />
+                <img className="work-img" src={w.image} alt="" width="480" height="500" loading="lazy" decoding="async" />
               </div>
               <div className="work-body">
                 <p className="w-tag">{w.tag}</p>
                 <h3>{w.name}</h3>
                 <p>{w.text}</p>
-                <dl>{w.stats.map(([v, l]) => <div key={l}><dt>{l}</dt><dd>{v}</dd></div>)}</dl>
+                {w.stats
+                  ? <dl>{w.stats.map(([v, l]) => <div key={l}><dt>{l}</dt><dd>{v}</dd></div>)}</dl>
+                  : <ul className="tags">{w.platforms.map((t) => <li key={t}>{t}</li>)}</ul>}
                 <p className="stores"><span>App Store</span><span>Google Play</span></p>
               </div>
             </article>

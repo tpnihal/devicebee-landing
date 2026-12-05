@@ -39,9 +39,9 @@ export const services = [
 ];
 
 export const work = [
-  { tag: 'Legal Tech', name: 'Legal Platform', text: 'Connect instantly with experienced lawyers through secure video calls for any legal issue.', stats: [['1M+', 'Downloads'], ['4.8/5', 'Avg. rating'], ['$1M+', 'Funding']], hue: 'violet' },
-  { tag: 'Insure Tech', name: 'NGI Health', text: 'Claims management, telehealth, appointment booking, AI health tips and UAE Pass integration.', stats: [['100K+', 'Downloads'], ['4.5/5', 'Avg. rating'], ['$100M+', 'Funding']], hue: 'blue' },
-  { tag: 'Health Commerce', name: 'WeCares', text: 'Mobile and web platform to buy and book healthcare services across the UAE.', stats: [['10K+', 'Downloads'], ['4.8/5', 'Avg. rating'], ['$0.5M+', 'Funding']], hue: 'teal' },
+  { tag: 'Legal Tech', name: 'Legal Platform', text: 'Connect instantly with experienced lawyers through secure video calls for any legal issue.', stats: [['1M+', 'Downloads'], ['4.8/5', 'Avg. rating'], ['$1M+', 'Funding']], hue: 'violet', image: '/apps/legal.webp' },
+  { tag: 'Careers', name: 'Emirati Hub', text: 'A premium job platform for UAE nationals, with employer dashboards, alerts and one-tap applications.', platforms: ['iOS', 'Android', 'Web'], hue: 'blue', image: '/apps/emiratihub.webp' },
+  { tag: 'Government', name: 'Dubai Chamber', text: 'Certificates, legal and member services for the business community, all in one mobile app.', platforms: ['iOS', 'Android'], hue: 'teal', image: '/apps/chamber.webp' },
 ];
 
 export const process = [

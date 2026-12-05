@@ -26,14 +26,16 @@ export default function ProjectsPage() {
           {list.map((p, i) => (
             <article key={p.slug} className="stack-card" data-stack-card style={{ '--i': i }}>
               <div className={`stack-inner hue-${p.hue}`}>
-                <div className="stack-art"><ProjectArt p={p} /></div>
+                <div className="stack-art"><ProjectArt p={p} eager={i === 0} /></div>
                 <div className="stack-body">
                   <span className="stack-n">{String(i + 1).padStart(2, '0')}</span>
                   <div>
                     <p className="w-tag">{p.tag}</p>
                     <h2>{p.name}</h2>
                     <p>{p.text}</p>
-                    <dl>{p.stats.map(([v, l]) => <div key={l}><dt>{l}</dt><dd>{v}</dd></div>)}</dl>
+                    {p.stats
+                      ? <dl>{p.stats.map(([v, l]) => <div key={l}><dt>{l}</dt><dd>{v}</dd></div>)}</dl>
+                      : <ul className="tags stack-plat">{p.platforms.map((t) => <li key={t}>{t}</li>)}</ul>}
                     <span className="tc-link">View case study <Icon name="arrow" size={16} /></span>
                   </div>
                 </div>
