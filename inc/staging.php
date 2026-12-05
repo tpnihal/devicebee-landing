@@ -134,3 +134,31 @@ add_action( 'template_redirect', function () {
 		}
 	}
 }, 1 );
+
+/**
+ * Portfolio on hold: until the portfolio and project pages are designed, visitors (not editors/admins) get
+ * "#" instead of every link to /portfolio/... and /project/..., and a direct visit goes back to the home page.
+ * To switch it off, return an empty array here (or use the dbc_held_paths filter).
+ */
+function dbc_held_paths() {
+	return apply_filters( 'dbc_held_paths', array( 'portfolio', 'project' ) );
+}
+
+add_action( 'template_redirect', function () {
+	$held = dbc_held_paths();
+	if ( ! $held || current_user_can( 'edit_pages' ) || is_feed() ) {
+		return;
+	}
+	$alt  = implode( '|', array_map( 'preg_quote', $held ) );
+	$path = trim( (string) wp_parse_url( home_url( add_query_arg( array() ) ), PHP_URL_PATH ), '/' );
+	if ( preg_match( '~^(?:' . $alt . ')(?:/|$)~', $path ) ) {
+		nocache_headers();
+		wp_safe_redirect( home_url( '/#work' ), 302 );
+		exit;
+	}
+	$home = preg_quote( untrailingslashit( home_url() ), '~' );
+	ob_start( function ( $html ) use ( $home, $alt ) {
+		$out = preg_replace( '~href=(["\'])(?:' . $home . ')?/(?:' . $alt . ')(?:/[^"\']*)?\1~i', 'href=$1#$1', $html );
+		return null === $out ? $html : $out;
+	} );
+}, 2 );
