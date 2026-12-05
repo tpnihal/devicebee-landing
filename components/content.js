@@ -125,18 +125,12 @@ export const serviceFaqs = (title) => [
 ];
 
 export const projectList = [
-  { slug: 'legal-platform', name: 'Legal Platform', tag: 'Legal Tech', text: 'Connect instantly with experienced lawyers through secure video calls for any legal issue.', stats: [['1M+', 'Downloads'], ['4.8/5', 'Rating']], hue: 'violet', kind: 'dash', image: '/apps/legal.webp' },
-  { slug: 'emirati-hub', name: 'Emirati Hub', tag: 'Careers', text: 'A premium job platform for UAE nationals, with employer dashboards, alerts and one-tap applications.', platforms: ['iOS', 'Android', 'Web'], hue: 'navy', kind: 'dash', image: '/apps/emiratihub.webp' },
-  { slug: 'gear', name: 'Gear', tag: 'Car Rental', text: 'Book luxury and everyday cars across Dubai with live availability, maps and instant checkout.', platforms: ['iOS', 'Android'], hue: 'sand', kind: 'ride', image: '/apps/gear.webp' },
-  { slug: 'dubai-chamber', name: 'Dubai Chamber', tag: 'Government', text: 'Certificates, legal and member services for the business community, all in one mobile app.', platforms: ['iOS', 'Android'], hue: 'orange', kind: 'dash', image: '/apps/chamber.webp' },
-  { slug: 'wingstop', name: 'Wingstop', tag: 'Food Ordering', text: 'Ordering app with real-time tracking, loyalty rewards and quick reorder.', platforms: ['iOS', 'Android'], hue: 'teal', kind: 'shop', image: '/apps/wingstop.webp' },
-  { slug: 'chowking', name: 'Chowking', tag: 'Delivery', text: 'Customer ordering app plus a delivery management portal for branches and drivers.', platforms: ['iOS', 'Android', 'Web portal'], hue: 'pink', kind: 'shop', image: '/apps/chowking.webp' },
-  { slug: 'superstamp', name: 'SuperStamp', tag: 'Loyalty', text: 'Digital stamp cards and rewards for cafés and retail brands.', platforms: ['iOS', 'Android'], hue: 'blue', kind: 'ride', image: '/apps/superstamp.webp' },
-  { slug: 'mubadala', name: 'Mubadala', tag: 'Hospitality', text: 'Tablet and mobile ordering for an in-house café, with menus, orders and order history.', platforms: ['iPad', 'iOS'], hue: 'teal', kind: 'shop', image: '/apps/mubadala.webp' },
-  { slug: 'lg-sales', name: 'LG Sales Control', tag: 'Enterprise', text: 'Sales tracking, inventory and training app for LG retail promoters across the region.', platforms: ['iOS', 'Android'], hue: 'pink', kind: 'dash', image: '/apps/lgsoms.webp' },
-  { slug: 'bastah', name: 'Bastah', tag: 'E-commerce', text: 'A fashion marketplace with collections, sizes, wishlists and a fast checkout.', platforms: ['iOS', 'Android'], hue: 'sand', kind: 'shop', image: '/apps/bastah.webp' },
-  { slug: 'clickfood', name: 'ClickFood', tag: 'Food Delivery', text: 'Restaurant and grocery delivery with live order tracking and saved favourites.', platforms: ['iOS', 'Android'], hue: 'orange', kind: 'shop', image: '/apps/clickfood.webp' },
-  { slug: 'candy', name: 'Candy', tag: 'Retail', text: 'Product catalogue, promotions and training app for Candy home appliances.', platforms: ['iPad', 'iOS', 'Android'], hue: 'blue', kind: 'dash', image: '/apps/candy.webp' },
+  { slug: 'legal-platform', name: 'Legal Platform', tag: 'Legal Tech', text: 'Connect instantly with experienced lawyers through secure video calls for any legal issue.', stats: [['1M+', 'Downloads'], ['4.8/5', 'Rating']], hue: 'violet', kind: 'dash', image: null },
+  { slug: 'ngi-health', name: 'NGI Health', tag: 'Insure Tech', text: 'Claims, telehealth, appointment booking, AI health tips and UAE Pass in one app.', stats: [['100K+', 'Downloads'], ['4.5/5', 'Rating']], hue: 'blue', kind: 'shop', image: null },
+  { slug: 'wecares', name: 'WeCares', tag: 'Health Commerce', text: 'Mobile and web platform to buy and book healthcare services across the UAE.', stats: [['10K+', 'Downloads'], ['4.8/5', 'Rating']], hue: 'teal', kind: 'ride', image: null },
+  { slug: 'wingstop', name: 'Wingstop', tag: 'Food Ordering', text: 'Ordering app with real-time tracking, loyalty rewards and fast reorder.', stats: [['50K+', 'Orders'], ['4.7/5', 'Rating']], hue: 'orange', kind: 'shop', image: null },
+  { slug: 'emirati-hub', name: 'Emirati Hub', tag: 'Community', text: 'A community and events platform for Emirati professionals and creators.', stats: [['20K+', 'Members'], ['4.6/5', 'Rating']], hue: 'navy', kind: 'dash', image: null },
+  { slug: 'superstamp', name: 'SuperStamp', tag: 'Loyalty', text: 'Digital stamp cards and rewards for cafés and retail brands.', stats: [['300+', 'Merchants'], ['4.8/5', 'Rating']], hue: 'pink', kind: 'ride', image: null },
 ];
 
 export const clientLogos = [
