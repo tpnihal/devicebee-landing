@@ -321,3 +321,19 @@ class Projects_Rail extends V3_Base {
 		echo '<div class="db-ctl"><button type="button" class="db-pp" aria-label="Previous project">←</button><button type="button" class="db-pn" aria-label="Next project">→</button></div></div><div class="db-rail">' . $html . '</div></div>'; // phpcs:ignore
 	}
 }
+
+/* ---------- Line icon tile (matches the header and services icons) ---------- */
+class Icon_Tile extends V3_Base {
+	public function get_name() { return 'db-icon'; }
+	public function get_title() { return 'Icon Tile'; }
+	public function get_icon() { return 'eicon-favorite'; }
+	protected function register_controls() {
+		$this->start_controls_section( 'c', array( 'label' => 'Icon' ) );
+		$this->add_control( 'icon', array( 'label' => 'Icon', 'type' => Controls_Manager::SELECT, 'options' => db_icon_options(), 'default' => 'spark' ) );
+		$this->end_controls_section();
+	}
+	protected function render() {
+		$s = $this->get_settings_for_display();
+		echo '<span class="db-ici">' . db_ic( $s['icon'], 22 ) . '</span>'; // phpcs:ignore
+	}
+}

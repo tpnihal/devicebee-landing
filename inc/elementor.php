@@ -15,7 +15,7 @@ add_action( 'elementor/widgets/register', function ( $widgets ) {
 	require_once DBC_DIR . 'inc/widgets/class-contact-form.php';
 	require_once DBC_DIR . 'inc/widgets/class-marquee.php';
 	require_once DBC_DIR . 'inc/widgets/class-v3.php';
-	foreach ( array( 'Header', 'Showcase', 'Steps', 'Stats', 'Logos', 'Orbit', 'Services', 'Projects_Rail' ) as $c ) {
+	foreach ( array( 'Header', 'Showcase', 'Steps', 'Stats', 'Logos', 'Orbit', 'Services', 'Projects_Rail', 'Icon_Tile' ) as $c ) {
 		$class = '\\DeviceBee\\Widgets\\' . $c;
 		$widgets->register( new $class() );
 	}

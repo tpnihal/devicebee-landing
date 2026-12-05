@@ -22,6 +22,14 @@ function db_ic( $name, $size = 22 ) {
 		'plus'    => '<path d="M12 5v14M5 12h14"/>',
 		'menu'    => '<path d="M4 7h16M4 12h16M4 17h10"/>',
 		'chev'    => '<path d="m6 9 6 6 6-6"/>',
+		'layers'  => '<path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/>',
+		'lock'    => '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+		'chart'   => '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+		'bell'    => '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8zM10 20a2 2 0 0 0 4 0"/>',
+		'card'    => '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
+		'rocket'  => '<path d="M5 15c-1.5 1.200-2 5-2 5s3.800-.5 5-2M12 15l-3-3a13 13 0 0 1 11-9 13 13 0 0 1-9 11zM9 12H5l3-4h4M12 15v4l4-3v-4"/><circle cx="15" cy="9" r="1.500"/>',
+		'code'    => '<path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/>',
+		'users'   => '<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M18 14a7 7 0 0 1 4 7"/>',
 		'pin'     => '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
 	);
 	$d = isset( $p[ $name ] ) ? $p[ $name ] : $p['spark'];
@@ -30,7 +38,7 @@ function db_ic( $name, $size = 22 ) {
 }
 
 function db_icon_options() {
-	return array( 'apple' => 'Apple / iOS', 'android' => 'Android', 'flutter' => 'Flutter', 'react' => 'React', 'spark' => 'AI / spark', 'bolt' => 'Automation', 'pen' => 'Design', 'web' => 'Web', 'shield' => 'Support / security', 'phone' => 'Phone', 'pin' => 'Location' );
+	return array( 'apple' => 'Apple / iOS', 'android' => 'Android', 'flutter' => 'Flutter', 'react' => 'React', 'spark' => 'AI / spark', 'bolt' => 'Automation', 'pen' => 'Design', 'web' => 'Web', 'shield' => 'Support / security', 'phone' => 'Phone', 'layers' => 'Layers', 'lock' => 'Lock', 'chart' => 'Chart', 'bell' => 'Notifications', 'card' => 'Payments', 'rocket' => 'Launch', 'code' => 'Code', 'users' => 'People', 'pin' => 'Location' );
 }
 
 /** Pick an icon from a menu or service title. */

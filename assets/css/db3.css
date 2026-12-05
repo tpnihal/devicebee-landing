@@ -244,6 +244,10 @@ h1,h2,h3,h4{font-family:Outfit,system-ui,sans-serif;color:var(--ink)}
 .admin-bar #site-header.db-header{top:32px}
 .db-fbt,.db-fbt p{margin:0;color:var(--body)}
 .db-fc a{color:var(--ink)}
+.db-fbt a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}.db-fbt a:hover{color:var(--blue2)}
+.db-wm{margin-top:28px;height:.74em;overflow:hidden;font-size:clamp(56px,17.2vw,258px);pointer-events:none;user-select:none;text-align:center}
+.db-wm .elementor-heading-title.elementor-size-default{font:500 1em/.9 Outfit,sans-serif;letter-spacing:-.045em;white-space:nowrap;color:transparent;background:linear-gradient(180deg,rgba(30,123,255,.2) 0%,rgba(39,39,128,.07) 55%,rgba(39,39,128,0) 92%);-webkit-background-clip:text;background-clip:text}
+.elementor .e-con.db-foot{padding-bottom:0}
 .db-foot .elementor-icon-list-items{list-style:none;margin:0;padding:0}
 .db-ph{width:min(860px,100% - 40px);margin:clamp(40px,7vw,96px) auto clamp(64px,9vw,128px)}
 .db-ph h1{font:300 clamp(36px,5vw,64px)/1.06 Outfit,sans-serif;letter-spacing:-.025em;color:var(--ink);margin:0 0 20px}
@@ -283,6 +287,35 @@ h1,h2,h3,h4{font-family:Outfit,system-ui,sans-serif;color:var(--ink)}
 .db-fh{margin-bottom:10px!important}
 .elementor .e-con.db-fb{display:flex;flex-direction:row;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:40px;padding:20px 0 0;font-size:13.5px}
 @media(max-width:900px){.elementor .e-con.db-og{grid-template-columns:1fr}}
+/* ---------- service detail pages ---------- */
+.elementor .e-con.db-shero{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:48px;align-items:center}
+.db-crumb,.db-crumb p{font:400 13.5px Inter,sans-serif;color:var(--mute);margin:0}
+.db-crumb{margin-bottom:26px}.db-crumb a{color:var(--body)}.db-crumb a:hover{color:var(--blue2)}
+.elementor .db-h1s .elementor-heading-title.elementor-size-default{font-size:clamp(36px,4.4vw,62px)}
+.db-shero .db-lead{margin-top:22px;max-width:520px!important}
+.elementor .e-con.db-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:40px;border-top:1px solid var(--line)}
+.elementor .e-con.db-kpi{display:block;padding:18px 16px 0 0}
+.db-kv .elementor-heading-title.elementor-size-default{font:300 36px/1.1 Outfit,sans-serif;letter-spacing:-.02em;color:var(--ink);margin-bottom:4px}
+.db-kpi .db-txt{font-size:13.5px;line-height:1.4}
+.db-shero .db-bc{min-height:540px}
+.elementor .e-con.db-fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:#fff}
+.elementor .e-con.db-fcl{display:flex;flex-direction:column;padding:30px;gap:12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .35s}
+.db-fcl:hover{background:#f6faff}
+.db-fcl:nth-child(3n){border-right:0}.db-fcl:nth-last-child(-n+3){border-bottom:0}
+.db-ici{width:48px;height:48px;border-radius:14px;background:var(--tint);display:grid;place-items:center;color:var(--blue2);transition:transform .35s var(--ease),background .35s,color .35s}
+.db-fcl:hover .db-ici{transform:translateY(-4px) rotate(-4deg);background:var(--blue2);color:#fff}
+.elementor .e-con.db-why{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
+.db-why .db-lead{margin-top:18px}
+.elementor .e-con.db-wr{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 12px;padding:24px 0;border-top:1px solid var(--line)}
+.elementor .e-con.db-wr:last-child{border-bottom:1px solid var(--line)}
+.db-wr .db-num{grid-row:1/3}.db-wr .db-num .elementor-heading-title.elementor-size-default{font-size:34px;margin:0}
+.db-wr .db-st-h .elementor-heading-title.elementor-size-default{font:400 21px/1.25 Outfit,sans-serif;margin-bottom:2px}
+.elementor .e-con.db-tint{background:linear-gradient(180deg,#fff,#f3f7ff 55%,#fff)}
+.db-stack a{padding:7px 14px;border-radius:999px;border:1px solid var(--line);font-size:13.5px;color:var(--ink);background:#fff;text-decoration:none;transition:border-color .2s,color .2s}
+.db-stack a:hover{border-color:var(--blue);color:var(--blue2)}
+@media(max-width:1020px){.elementor .e-con.db-shero,.elementor .e-con.db-why{grid-template-columns:1fr;gap:28px}.elementor .e-con.db-fgrid{grid-template-columns:1fr 1fr}.db-fcl:nth-child(3n){border-right:1px solid var(--line)}.db-fcl:nth-child(2n){border-right:0}.db-fcl:nth-last-child(-n+3){border-bottom:1px solid var(--line)}.db-fcl:nth-last-child(-n+2){border-bottom:0}}
+@media(max-width:760px){.elementor .e-con.db-fgrid{grid-template-columns:1fr;border-radius:22px}.elementor .e-con.db-fcl{padding:20px;border-right:0!important;border-bottom:1px solid var(--line)!important;display:grid;grid-template-columns:42px minmax(0,1fr);gap:4px 14px}.elementor .e-con.db-fcl:last-child{border-bottom:0!important}.db-fcl>.elementor-widget-db-icon{grid-row:1/3}.db-ici{width:42px;height:42px;border-radius:12px}.db-kv .elementor-heading-title.elementor-size-default{font-size:28px}.db-shero .db-bc{min-height:460px}.elementor .e-con.db-wr{grid-template-columns:52px minmax(0,1fr)}}
+
 @media(max-width:800px){.elementor .e-con.db-head,.elementor .e-con.db-faqg,.elementor .e-con.db-cta{grid-template-columns:1fr;gap:14px}.elementor .e-con.db-faqg{gap:20px}}
 @media(max-width:1020px){.elementor .e-con.db-route{grid-template-columns:1fr;border-top:0}.db-route::before{display:none}.elementor .e-con.db-st{border-right:0;border-top:1px solid var(--line);padding:18px 0!important}.db-num .elementor-heading-title.elementor-size-default{font-size:34px;margin-bottom:8px}.elementor .e-con.db-loc{grid-template-columns:1fr}.db-cta>.db-sph{width:90%;right:-40%;opacity:.4}}
 
@@ -316,6 +349,7 @@ h1,h2,h3,h4{font-family:Outfit,system-ui,sans-serif;color:var(--ink)}
  .db-rail{margin:0 -14px;padding:16px 14px 20px;gap:12px}
  .db-pj{flex-basis:80%;scroll-snap-align:center}
  .db-wa{display:none}
+ .db-stack a{flex:none;white-space:nowrap}
  .elementor .e-con.db-sec{padding:52px 0}.elementor .e-con.db-sec.db-hero{padding-top:18px}.elementor .e-con.db-sec.db-pt0{padding-top:0}
  .elementor .e-con.db-inr{width:calc(100% - 28px)}
  .elementor .e-con.db-htop{grid-template-columns:1fr;gap:16px}
