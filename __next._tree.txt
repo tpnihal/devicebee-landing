@@ -2,4 +2,4 @@
 :HL["https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap","style"]
 :HL["/devicebee-logo.png","image"]
 1:[["children",{"s":"__PAGE__","h":128}]]
-0:{"b":"Vv_WjFHiPkSw4A0iuUtQf","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"GfahRtgxxQ9zskQ_Qe-4S","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
