@@ -79,7 +79,7 @@ export const blogs = [
 ];
 
 export const footerCols = [
-  { title: 'Company', links: [['About Us', '/#why'], ['Projects', '/projects/'], ['Blog', '/#insights'], ['Contact Us', '/#contact'], ['Services', '/services/']] },
+  { title: 'Company', links: [['About Us', '/#why'], ['Projects', '/projects/'], ['Blog', '/#insights'], ['Contact Us', '#contact'], ['Services', '/services/']] },
   { title: 'Services', links: [['Mobile App Development', '/services/mobile-app-development/'], ['Cross-platform Apps', '/services/cross-platform-apps/'], ['Web Development', '/services/web-development/'], ['AI & Automation', '/services/ai-automation/'], ['UI/UX Design', '/services/ui-ux-design/']] },
   { title: 'Solutions', links: [['E-commerce Apps', '#'], ['Food Ordering App', '#'], ['Gojek Clone App', '#'], ['Apps in Abu Dhabi', '#']] },
 ];

@@ -19,7 +19,7 @@ export function ServiceDetail({ slug }) {
   const s = serviceList.find((x) => x.slug === slug);
   const others = serviceList.filter((x) => x.slug !== slug).slice(0, 3);
   return (
-    <Shell active="Services" service={s.title}>
+    <Shell active="Services">
       <section className="s-hero" data-glow>
         <div className="wrap s-hero-in">
           <nav className="crumbs" aria-label="Breadcrumb" data-reveal><a href="/">Home</a><span>/</span><a href="/services/">Services</a><span>/</span><b>{s.title}</b></nav>
@@ -116,7 +116,7 @@ export function ServiceDetail({ slug }) {
         </div>
       </section>
 
-      <Contact />
+      <Contact service={s.title} />
     </Shell>
   );
 }

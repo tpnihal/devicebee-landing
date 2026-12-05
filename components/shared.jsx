@@ -181,72 +181,6 @@ export function Faq({ items = faqs, kicker = 'FAQ', title = <>Questions clients 
   );
 }
 
-const NEEDS = ['iOS & Android app', 'Website / web app', 'AI solution', 'E-commerce', 'UI/UX design', 'Something else'];
-const BUDGETS = ['Under AED 25k', 'AED 25k–75k', 'AED 75k–200k', 'AED 200k+'];
-
-export function Contact() {
-  const [step, setStep] = useState(0);
-  const [need, setNeed] = useState([]);
-  const [budget, setBudget] = useState('');
-  const toggle = (n) => setNeed((v) => (v.includes(n) ? v.filter((x) => x !== n) : [...v, n]));
-  return (
-    <section className="contact" id="contact">
-      <div className="contact-bg" aria-hidden="true"><span className="blob b1" /><span className="blob b2" /></div>
-      <div className="wrap contact-grid">
-        <div className="contact-copy">
-          <p className="eyebrow" data-reveal>Let’s build together</p>
-          <h2 data-reveal>Have an idea? <em>Let’s make it real.</em></h2>
-          <p className="sub" data-reveal>Launching an app, scaling your platform or bringing AI to your business? Tell us a little and we will reply within one business day with next steps and a free estimate.</p>
-          <ul className="c-list" data-reveal>
-            <li><span><Icon name="call" size={18} /></span><a href={PHONE_LINK}>{PHONE}</a></li>
-            <li><span><Icon name="heart" size={18} /></span><a href={WHATSAPP}>Chat on WhatsApp</a></li>
-            <li><span><Icon name="pin" size={18} /></span>Office 817, Building 5, Dubai Outsource City, Dubai</li>
-          </ul>
-        </div>
-        <form className="wizard" data-reveal onSubmit={(e) => { e.preventDefault(); setStep(3); }}>
-          <div className="w-steps" aria-hidden="true">{[0, 1, 2].map((k) => <span key={k} className={k <= step ? 'on' : ''} />)}</div>
-          {step === 0 && (
-            <div className="w-pane">
-              <h3>What can we build for you?</h3>
-              <p className="hint">Pick one or more</p>
-              <div className="pick">{NEEDS.map((n) => <button type="button" key={n} className={need.includes(n) ? 'sel' : ''} aria-pressed={need.includes(n)} onClick={() => toggle(n)}>{n}</button>)}</div>
-              <button type="button" className="btn btn-primary btn-block" disabled={!need.length} onClick={() => setStep(1)}>Continue <Icon name="arrow" size={18} /></button>
-            </div>
-          )}
-          {step === 1 && (
-            <div className="w-pane">
-              <h3>Your estimated budget</h3>
-              <p className="hint">A rough range helps us plan</p>
-              <div className="pick cols">{BUDGETS.map((b) => <button type="button" key={b} className={budget === b ? 'sel' : ''} aria-pressed={budget === b} onClick={() => setBudget(b)}>{b}</button>)}</div>
-              <div className="w-nav"><button type="button" className="btn btn-ghost" onClick={() => setStep(0)}>Back</button><button type="button" className="btn btn-primary" disabled={!budget} onClick={() => setStep(2)}>Continue <Icon name="arrow" size={18} /></button></div>
-            </div>
-          )}
-          {step === 2 && (
-            <div className="w-pane">
-              <h3>How do we reach you?</h3>
-              <div className="fields">
-                <label>Full name<input name="name" required autoComplete="name" /></label>
-                <label>Phone / WhatsApp<input name="phone" type="tel" required autoComplete="tel" /></label>
-                <label className="full">Email<input name="email" type="email" required autoComplete="email" /></label>
-                <label className="full">A few words about your idea<textarea name="message" rows="3" /></label>
-              </div>
-              <div className="w-nav"><button type="button" className="btn btn-ghost" onClick={() => setStep(1)}>Back</button><button className="btn btn-primary" type="submit">Send enquiry <Icon name="arrow" size={18} /></button></div>
-            </div>
-          )}
-          {step === 3 && (
-            <div className="w-pane done" role="status">
-              <span className="tick"><Icon name="shield" size={34} /></span>
-              <h3>Thank you!</h3>
-              <p>This is a design preview, so the form isn’t connected yet. On the live site your enquiry goes straight to the DeviceBee team.</p>
-              <button type="button" className="btn btn-ghost" onClick={() => { setStep(0); setNeed([]); setBudget(''); }}>Start again</button>
-            </div>
-          )}
-        </form>
-      </div>
-    </section>
-  );
-}
-
 /* ---------- glow that follows the pointer, only while moving / scrolling ---------- */
 export function useGlow() {
   useEffect(() => {
@@ -328,7 +262,7 @@ const MENU = [
   { label: 'About', href: '/#why' },
   { label: 'Projects', href: '/projects/', mega: 'projects' },
   { label: 'Blog', href: '/#insights' },
-  { label: 'Contact', href: '/#contact' },
+  { label: 'Contact', href: '#contact' },
 ];
 
 export function Header({ active = '' }) {
@@ -374,7 +308,7 @@ export function Header({ active = '' }) {
               </a>
             ))}
           </nav>
-          <a className="btn btn-primary btn-sm header-cta" href="/#contact" data-magnet>Start a project</a>
+          <a className="btn btn-primary btn-sm header-cta" href="#contact" data-magnet>Start a project</a>
           <button className="menu-btn" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}>
             <span /><span />
           </button>
@@ -395,7 +329,7 @@ export function Header({ active = '' }) {
               <p className="mf-kicker">Not sure where to start?</p>
               <h3>Book a free 30-minute discovery call.</h3>
               <p>Tell us your idea and get a clear plan, timeline and estimate.</p>
-              <a className="btn btn-white btn-sm" href="/#contact" tabIndex={mega === 'services' ? 0 : -1}>Talk to an expert <Icon name="arrow" size={16} /></a>
+              <a className="btn btn-white btn-sm" href="#contact" tabIndex={mega === 'services' ? 0 : -1}>Talk to an expert <Icon name="arrow" size={16} /></a>
               <a className="mf-all" href="/services/" tabIndex={mega === 'services' ? 0 : -1}>All services <Icon name="arrow" size={14} /></a>
             </aside>
           </div>
@@ -433,7 +367,7 @@ export function Header({ active = '' }) {
           ) : (
             <a key={m.label} href={m.href} style={{ '--i': i }} onClick={() => setOpen(false)}>{m.label}<Icon name="arrow" size={20} /></a>
           )))}
-          <a className="btn btn-primary btn-block" href="/#contact" onClick={() => setOpen(false)}>Start a project</a>
+          <a className="btn btn-primary btn-block" href="#contact" onClick={() => setOpen(false)}>Start a project</a>
           <a className="sheet-phone" href={PHONE_LINK}>{PHONE}</a>
         </nav>
       </div>
@@ -442,7 +376,7 @@ export function Header({ active = '' }) {
         <a href="/services/"><Icon name="layers" size={22} /><span>Services</span></a>
         <a href="/projects/"><Icon name="phone" size={22} /><span>Projects</span></a>
         <a href={WHATSAPP}><Icon name="heart" size={22} /><span>Chat</span></a>
-        <a href="/#contact" className="tab-cta"><Icon name="arrow" size={22} /><span>Quote</span></a>
+        <a href="#contact" className="tab-cta"><Icon name="arrow" size={22} /><span>Quote</span></a>
       </nav>
     </>
   );
@@ -467,7 +401,7 @@ export function ProjectArt({ p, mini = false, eager = false }) {
 }
 
 /* page shell: header, motion hooks, footer */
-export function Shell({ active, service, children }) {
+export function Shell({ active, children }) {
   useReveal();
   useScrollVars();
   usePointerFx();
@@ -479,93 +413,74 @@ export function Shell({ active, service, children }) {
       <Header active={active} />
       <main id="main">{children}</main>
       <Footer />
-      <QuoteModal service={service} />
     </>
   );
 }
 
-/* ---------- contact popup: opens from every "#contact" link ---------- */
+/* ---------- inline contact section (every "Contact / Start a project" button scrolls here) ---------- */
 const BUDGET_OPTS = ['Not sure yet', 'Under AED 25k', 'AED 25k–75k', 'AED 75k–200k', 'AED 200k+'];
 
-export function QuoteModal({ service = '' }) {
-  const ref = useRef(null);
+export function Contact({ service = '' }) {
   const [picked, setPicked] = useState(service ? [service] : []);
   const [sent, setSent] = useState(false);
-  useEffect(() => {
-    const dlg = ref.current;
-    const onClick = (e) => {
-      const a = e.target.closest?.('a[href="#contact"], a[href="/#contact"], [data-quote]');
-      if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
-      e.preventDefault();
-      const svc = a.getAttribute('data-quote');
-      if (svc) setPicked((v) => (v.includes(svc) ? v : [...v, svc]));
-      setSent(false);
-      dlg.showModal();
-      document.documentElement.classList.add('modal-open');
-    };
-    const onClose = () => document.documentElement.classList.remove('modal-open');
-    const onBackdrop = (e) => { if (e.target === dlg) dlg.close(); };
-    document.addEventListener('click', onClick);
-    dlg.addEventListener('close', onClose);
-    dlg.addEventListener('click', onBackdrop);
-    return () => { document.removeEventListener('click', onClick); dlg.removeEventListener('close', onClose); dlg.removeEventListener('click', onBackdrop); };
-  }, []);
   const toggle = (t) => setPicked((v) => (v.includes(t) ? v.filter((x) => x !== t) : [...v, t]));
-  const submit = (e) => { e.preventDefault(); setSent(true); };
   return (
-    <dialog ref={ref} className="qm" aria-labelledby="qm-title">
-      <div className="qm-card">
-        <aside className="qm-side">
-          <span className="qm-orb" aria-hidden="true" />
-          <p className="mf-kicker">Free consultation</p>
-          <h2 id="qm-title">Let’s build your next app.</h2>
-          <p>Tell us a little about your project. A DeviceBee expert replies within one business day with next steps and a free estimate.</p>
-          <ul className="qm-points">
-            <li><Icon name="shield" size={18} />NDA on request, your idea stays yours</li>
-            <li><Icon name="clock" size={18} />Reply within one business day</li>
-            <li><Icon name="star" size={18} />4.9/5 on Google from UAE clients</li>
-          </ul>
-          <div className="qm-contact">
-            <a href={PHONE_LINK}><Icon name="call" size={16} />{PHONE}</a>
-            <a href={WHATSAPP}><Icon name="heart" size={16} />WhatsApp us</a>
-          </div>
-        </aside>
-        <div className="qm-main">
-          <button type="button" className="qm-x" aria-label="Close" onClick={() => ref.current.close()}><Icon name="close" size={20} /></button>
-          {sent ? (
-            <div className="qm-done" role="status">
-              <span className="tick"><Icon name="shield" size={34} /></span>
-              <h3>Thank you! We got your request.</h3>
-              <p>This is a design preview, so the form isn’t connected yet. On the live site your enquiry goes straight to the DeviceBee team.</p>
-              <button type="button" className="btn btn-primary" onClick={() => ref.current.close()}>Close</button>
+    <section className="contact qs" id="contact" aria-labelledby="qs-title">
+      <div className="contact-bg" aria-hidden="true"><span className="blob b1" /><span className="blob b2" /></div>
+      <div className="wrap">
+        <div className="qs-card" data-reveal>
+          <aside className="qs-side">
+            <span className="qs-orb" aria-hidden="true" />
+            <p className="mf-kicker">Free consultation</p>
+            <h2 id="qs-title">Let’s build your next app.</h2>
+            <p>Tell us a little about your project. A DeviceBee expert replies within one business day with next steps and a free estimate.</p>
+            <ul className="qs-points">
+              <li><Icon name="shield" size={18} />NDA on request, your idea stays yours</li>
+              <li><Icon name="clock" size={18} />Reply within one business day</li>
+              <li><Icon name="star" size={18} />4.9/5 on Google from UAE clients</li>
+            </ul>
+            <div className="qs-contact">
+              <a href={PHONE_LINK}><Icon name="call" size={16} />{PHONE}</a>
+              <a href={WHATSAPP}><Icon name="heart" size={16} />WhatsApp us</a>
+              <span><Icon name="pin" size={16} />Office 817, Building 5, Dubai Outsource City</span>
             </div>
-          ) : (
-            <form onSubmit={submit} className="qm-form">
-              <fieldset className="qm-svc">
-                <legend>Which services do you need? <small>Pick one or more</small></legend>
-                <div className="qm-chips">
-                  {[...serviceList.map((s) => s.title), 'Something else'].map((t) => (
-                    <label key={t} className={picked.includes(t) ? 'on' : ''}>
-                      <input type="checkbox" name="services" value={t} checked={picked.includes(t)} onChange={() => toggle(t)} />
-                      <span className="qm-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="m2.5 6.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
-                      {t}
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-              <div className="qm-fields">
-                <label>Full name<input name="name" required autoComplete="name" placeholder="Your name" /></label>
-                <label>Phone / WhatsApp<input name="phone" type="tel" required autoComplete="tel" placeholder="+971 5X XXX XXXX" /></label>
-                <label>Email<input name="email" type="email" required autoComplete="email" placeholder="you@company.com" /></label>
-                <label>Budget<select name="budget" defaultValue="">{['', ...BUDGET_OPTS].map((b) => <option key={b} value={b} disabled={!b}>{b || 'Select a range'}</option>)}</select></label>
-                <label className="full">Tell us about your project<textarea name="message" rows="3" placeholder="A few lines about your idea, goals or timeline" /></label>
+          </aside>
+          <div className="qs-main">
+            {sent ? (
+              <div className="qs-done" role="status">
+                <span className="tick"><Icon name="shield" size={34} /></span>
+                <h3>Thank you! We got your request.</h3>
+                <p>This is a design preview, so the form isn’t connected yet. On the live site your enquiry goes straight to the DeviceBee team.</p>
+                <button type="button" className="btn btn-primary" onClick={() => { setSent(false); setPicked(service ? [service] : []); }}>Send another</button>
               </div>
-              <button className="btn btn-primary btn-block" type="submit" disabled={!picked.length}>Send my request <Icon name="arrow" size={18} /></button>
-              <p className="qm-note">{picked.length ? 'By sending, you agree to be contacted about your project.' : 'Pick at least one service to continue.'}</p>
-            </form>
-          )}
+            ) : (
+              <form onSubmit={(e) => { e.preventDefault(); setSent(true); }} className="qs-form">
+                <fieldset className="qs-svc">
+                  <legend>Which services do you need? <small>Pick one or more</small></legend>
+                  <div className="qs-chips">
+                    {[...serviceList.map((s) => s.title), 'Something else'].map((t) => (
+                      <label key={t} className={picked.includes(t) ? 'on' : ''}>
+                        <input type="checkbox" name="services" value={t} checked={picked.includes(t)} onChange={() => toggle(t)} />
+                        <span className="qs-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="m2.5 6.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
+                        {t}
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+                <div className="qs-fields">
+                  <label>Full name<input name="name" required autoComplete="name" placeholder="Your name" /></label>
+                  <label>Phone / WhatsApp<input name="phone" type="tel" required autoComplete="tel" placeholder="+971 5X XXX XXXX" /></label>
+                  <label>Email<input name="email" type="email" required autoComplete="email" placeholder="you@company.com" /></label>
+                  <label>Budget<select name="budget" defaultValue="">{['', ...BUDGET_OPTS].map((b) => <option key={b} value={b} disabled={!b}>{b || 'Select a range'}</option>)}</select></label>
+                  <label className="full">Tell us about your project<textarea name="message" rows="3" placeholder="A few lines about your idea, goals or timeline" /></label>
+                </div>
+                <button className="btn btn-primary btn-block" type="submit" disabled={!picked.length}>Send my request <Icon name="arrow" size={18} /></button>
+                <p className="qs-note">{picked.length ? 'By sending, you agree to be contacted about your project.' : 'Pick at least one service to continue.'}</p>
+              </form>
+            )}
+          </div>
         </div>
       </div>
-    </dialog>
+    </section>
   );
 }
