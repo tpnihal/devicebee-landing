@@ -4,6 +4,14 @@ import Icon from './Icon.jsx';
 import { Shell, Head, Faq, Contact, ProjectArt } from './shared.jsx';
 import { process } from './data.js';
 import { serviceList, serviceFaqs, projectList } from './content.js';
+import { techPaths, techFallback } from './techIcons.js';
+
+function TechMark({ name }) {
+  const d = techPaths[name];
+  return d
+    ? <svg className="tech-mark" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d={d} fill="url(#tech-grad)" /></svg>
+    : <span className="tech-mark tm-fb" aria-hidden="true"><Icon name={techFallback[name] || 'grid'} size={20} /></span>;
+}
 
 const TINTS = ['t-sky', 't-ice', 't-mint', 't-rose', 't-lilac', 't-sand', 't-sky', 't-ice'];
 
@@ -69,7 +77,8 @@ export function ServiceDetail({ slug }) {
       <section className="section soft">
         <div className="wrap">
           <Head center kicker="Technology" title={<>Tools we <em>build with.</em></>} />
-          <ul className="stack-chips" data-reveal>{s.stack.map((t) => <li key={t}>{t}</li>)}</ul>
+          <svg width="0" height="0" className="tech-defs" aria-hidden="true" focusable="false"><defs><linearGradient id="tech-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#2b9be6" /><stop offset=".55" stopColor="#1e7bff" /><stop offset="1" stopColor="#272780" /></linearGradient></defs></svg>
+          <ul className="stack-chips" data-reveal>{s.stack.map((t) => <li key={t}><TechMark name={t} />{t}</li>)}</ul>
         </div>
       </section>
 
