@@ -1,4 +1,4 @@
-:HL["/_next/static/chunks/1t3ivttaxqny7.css","style"]
+:HL["/_next/static/chunks/15xuybbsio9cq.css","style"]
 :HL["/_next/static/chunks/1vmm5cms6z667.css","style"]
 :HL["/_next/static/media/bc8ed407dc77c57a-s.p.1hey5yyym6mz_.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
@@ -6,4 +6,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"ai-app-development-abu-dhabi","s":[]},"h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"blog","h":262240,"c":"$Q2"}]]
-0:{"b":"AYK-_M4JiqgmaNdJcDjhs","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"shiVXhzKr3C8vICaLp6Ee","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
