@@ -520,14 +520,14 @@ export default function App() {
       <Clients />
       <Stats />
       <Services />
-      <Platforms />
       <Work />
+      <Platforms />
       <Solutions />
       <Process />
       <Industries />
-      <Insights />
       <WhyBento />
       <Faq />
+      <Insights />
       <Connect />
       </div>
     </Shell>
