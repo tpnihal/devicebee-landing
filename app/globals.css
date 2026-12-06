@@ -1551,7 +1551,7 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
 @media (max-width: 700px) {
   .bento, .work-list, .blog-row, .wy-grid {
     display: flex; flex-wrap: nowrap; gap: 12px; max-width: none;
-    overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+    overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y;
     margin-inline: -16px; padding: 6px 16px 18px; scroll-padding-inline: 16px; scrollbar-width: none; overscroll-behavior-x: contain;
   }
   .bento::-webkit-scrollbar, .work-list::-webkit-scrollbar, .blog-row::-webkit-scrollbar, .wy-grid::-webkit-scrollbar { display: none; }
@@ -1560,6 +1560,12 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
   .bento > .bc-0 { flex-basis: 88%; }
   .work-list { perspective: none; }
   /* tiny swipe hint under each slider */
-  .bento::after, .work-list::after, .blog-row::after, .wy-grid::after { content: ''; flex: 0 0 4px; }
 }
 @media (max-width: 700px) { .bento { align-items: flex-start; } }
+/* Mobile services slider: two cards stacked per swipe, no empty space under short cards */
+@media (max-width: 700px) {
+  .bento { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-template-rows: auto auto; grid-auto-columns: 84%; align-items: stretch; gap: 12px; }
+  .bento > * { flex: none; }
+  .bento > .bc-0 { grid-row: span 2; grid-column: auto; } .bento > .bc-3 { grid-column: auto; }
+  .bento > .bc-0 { padding-bottom: 300px; }
+}
