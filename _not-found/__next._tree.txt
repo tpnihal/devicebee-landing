@@ -1,5 +1,5 @@
-:HL["/_next/static/chunks/1zjev467fhunf.css","style"]
+:HL["/_next/static/chunks/3mzp7zq4rky7d.css","style"]
 :HL["/devicebee-logo.png","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"V_w2o3-q-vkMaI4o6C84W","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"RsoToEtsi-LudrLosJB2Q","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
