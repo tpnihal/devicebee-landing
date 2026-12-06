@@ -432,9 +432,13 @@ function Solutions() {
 
 const RAIL = [['#top', 'Home'], ['#clients', 'Trusted by'], ['#services', 'What we do'], ['.pin-wrap', 'Platforms'], ['#work', 'Our work'], ['#solutions', 'Solutions'], ['#process', 'How we work'], ['#industries', 'Industries'], ['#why', 'Why DeviceBee'], ['#insights', 'Insights'], ['#faq', 'FAQ'], ['.cta-band', 'Let’s talk']];
 
+const RAIL_COLORS = [[39, 39, 128], [43, 155, 230], [255, 255, 255], [30, 123, 255]];
+const mixc = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+
 function SectionRail() {
   const [label, setLabel] = useState('Home');
   const [show, setShow] = useState(false);
+  const rail = useRef(null);
   useEffect(() => {
     const els = RAIL.map(([q, n]) => [document.querySelector(q), n]).filter(([e]) => e);
     let raf = 0;
@@ -445,6 +449,16 @@ function SectionRail() {
       for (const [e, n] of els) { const r = e.getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) { cur = n; break; } }
       if (cur) setLabel(cur);
       setShow(window.scrollY > 240);
+      const el = rail.current;
+      if (el) {
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const f = (window.scrollY / max) * RAIL_COLORS.length * 2.2;
+        const i = Math.floor(f) % RAIL_COLORS.length;
+        const c = mixc(RAIL_COLORS[i], RAIL_COLORS[(i + 1) % RAIL_COLORS.length], f - Math.floor(f));
+        const lum = (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255;
+        el.style.setProperty('--rc', c.join(','));
+        el.style.setProperty('--rt', lum > 0.62 ? '#272780' : '#fff');
+      }
     };
     const on = () => { if (!raf) raf = requestAnimationFrame(upd); };
     upd();
@@ -453,7 +467,7 @@ function SectionRail() {
     return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); cancelAnimationFrame(raf); };
   }, []);
   return (
-    <div className={`sec-rail${show ? ' on' : ''}`} aria-hidden="true">
+    <div ref={rail} className={`sec-rail${show ? ' on' : ''}`} aria-hidden="true">
       <span key={label} className="sr-label">{label}</span>
     </div>
   );
