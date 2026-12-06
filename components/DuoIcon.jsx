@@ -15,6 +15,9 @@ const art = {
   rocket: <><path d="M25 4c8 1.5 15 9 16 19l-9 9-14-14 7-14Z" fill={N} /><circle cx="30" cy="17" r="4" fill="#fff" /><path d="M16 21 8 24l-3 8 9-2M27 32l-3 8-8 3 2-9" fill={S} /><path d="M8 40c-2 0-3-1-3-3 2-.5 4 0 5 1.5" fill="none" stroke={S} strokeWidth="3" strokeLinecap="round" /></>,
   shield: <><path d="M24 4 8 10v12c0 10 6.5 17.5 16 22 9.5-4.5 16-12 16-22V10L24 4Z" fill={N} /><path d="m16 24 6 6 11-12" fill="none" stroke={S} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" /></>,
   clock: <><circle cx="24" cy="24" r="19" fill={N} /><path d="M24 11v13l9 5.5" fill="none" stroke="#fff" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" /><path d="M42 6l-4.5 4.5M6 6l4.5 4.5" stroke={S} strokeWidth="4" strokeLinecap="round" /></>,
+  search: <><circle cx="21" cy="21" r="14" fill={N} /><circle cx="21" cy="21" r="8" fill="#fff" /><path d="M31.5 31.5 42 42" stroke={S} strokeWidth="6" strokeLinecap="round" /><path d="M17 21h8M21 17v8" stroke={S} strokeWidth="3" strokeLinecap="round" /></>,
+  code: <><rect x="4" y="7" width="40" height="34" rx="7" fill={N} /><path d="m19 18-7 6 7 6M29 18l7 6-7 6" fill="none" stroke="#fff" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" /><path d="M26 15 22 33" stroke={S} strokeWidth="3.6" strokeLinecap="round" /></>,
+  chart: <><rect x="5" y="26" width="9" height="16" rx="3" fill={N} /><rect x="19.5" y="17" width="9" height="25" rx="3" fill={N} /><rect x="34" y="8" width="9" height="34" rx="3" fill={S} /><path d="m6 18 12-8 9 4 14-9" fill="none" stroke={S} strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" /></>,
   chat: <><path d="M9 6h30a5 5 0 0 1 5 5v17a5 5 0 0 1-5 5H24l-9 8v-8H9a5 5 0 0 1-5-5V11a5 5 0 0 1 5-5Z" fill={N} /><circle cx="15" cy="20" r="2.8" fill={S} /><circle cx="24" cy="20" r="2.8" fill="#fff" /><circle cx="33" cy="20" r="2.8" fill={S} /></>,
 };
 

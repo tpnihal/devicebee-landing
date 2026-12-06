@@ -1190,3 +1190,25 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
 .sol-feats li span { width: 46px; height: 46px; background: linear-gradient(145deg, #fff, #e6f2ff); border: 1px solid #d3e6fb; border-radius: 14px; }
 .sol-tools svg.duo { color: initial; }
 .sol-tools li:hover svg { transform: translateY(-4px) scale(1.08); }
+
+/* How we work: sticky left heading that fills with colour on scroll, line-divided rows on the right */
+.proc .process-grid { grid-template-columns: .95fr 1.05fr; gap: 90px; }
+.proc-h { font-family: var(--display); font-weight: 700; letter-spacing: -.04em; line-height: 1.04; font-size: clamp(36px, 4.4vw, 62px); }
+.proc-h .fw { --a: clamp(0, calc(var(--p, 0) * (var(--n) + 3) - var(--i)), 1); color: color-mix(in srgb, var(--navy) calc(var(--a) * 100%), #c3cbe0); transition: color .15s linear; }
+.proc-h .fw.hl { color: color-mix(in srgb, var(--blue) calc(var(--a) * 100%), #c3cbe0); }
+.proc-list { counter-reset: none; }
+.proc-list li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 26px; align-items: start; padding: 38px 0; border-bottom: 1px solid #d3deef; transition: transform .4s var(--ease); }
+.proc-list li:first-child { padding-top: 6px; }
+.proc-list li:last-child { border-bottom: 0; }
+.proc-list .pl-ic { display: block; transition: transform .45s var(--ease); }
+.proc-list li:hover .pl-ic { transform: translateY(-5px) rotate(-5deg) scale(1.06); }
+.proc-list .pl-n { display: block; font-family: var(--display); font-size: 14px; font-weight: 700; letter-spacing: .08em; color: var(--sky); margin-bottom: 6px; }
+.proc-list h3 { font-family: var(--display); font-size: clamp(24px, 2.3vw, 32px); letter-spacing: -.03em; color: var(--ink); margin-bottom: 10px; }
+.proc-list p { font-size: 17px; line-height: 1.65; max-width: 520px; }
+@media (max-width: 900px) {
+  .proc .process-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .proc-list li { grid-template-columns: 54px minmax(0, 1fr); gap: 16px; padding: 24px 0; }
+  .proc-list li:first-child { padding-top: 16px; }
+  .proc-list .pl-ic svg { width: 40px; height: 40px; }
+  .proc-list p { font-size: 15px; }
+}

@@ -244,20 +244,29 @@ function Work() {
   );
 }
 
+const PROC_ICONS = ['search', 'pen', 'code', 'rocket', 'chart'];
+const PROC_HEAD = [['Our', 0], ['app', 0], ['development', 0], ['process,', 0], ['from', 1], ['idea', 1], ['to', 1], ['launch.', 1]];
+
 function Process() {
+  const n = PROC_HEAD.length;
   return (
-    <section className="section soft" id="process">
-      <div className="wrap process-grid">
+    <section className="section soft proc" id="process">
+      <div className="wrap process-grid" data-progress>
         <div className="process-intro">
-          <Head kicker="How we work" title={<>Our app development process, <em>from idea to launch.</em></>} text="Combining creativity, technical expertise and a process-driven approach, so you always know what happens next." />
+          <div className="head">
+            <p className="eyebrow" data-reveal>How we work</p>
+            <h2 className="proc-h" aria-label="Our app development process, from idea to launch.">
+              {PROC_HEAD.map(([w, hl], i) => <span key={w} className={`fw${hl ? ' hl' : ''}`} style={{ '--i': i, '--n': n }} aria-hidden="true">{w} </span>)}
+            </h2>
+            <p className="sub" data-reveal style={{ '--d': '160ms' }}>Combining creativity, technical expertise and a process-driven approach, so you always know what happens next.</p>
+          </div>
           <a className="btn btn-primary" href="#contact" data-magnet data-reveal>Book a discovery call <Icon name="arrow" size={18} /></a>
         </div>
-        <ol className="timeline" data-progress>
-          <span className="t-line" aria-hidden="true"><span /></span>
+        <ol className="proc-list">
           {process.map((p, i) => (
             <li key={p.n} data-reveal style={{ '--d': `${i * 60}ms` }}>
-              <span className="t-dot">{p.n}</span>
-              <div><h3>{p.title}</h3><p>{p.text}</p></div>
+              <span className="pl-ic"><DuoIcon name={PROC_ICONS[i]} size={46} /></span>
+              <div><span className="pl-n">{p.n}</span><h3>{p.title}</h3><p>{p.text}</p></div>
             </li>
           ))}
         </ol>
