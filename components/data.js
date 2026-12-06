@@ -81,7 +81,7 @@ export const blogs = [
 export const footerCols = [
   { title: 'Company', links: [['About Us', '/about/'], ['Projects', '/projects/'], ['Blog', '/blog/'], ['Contact Us', '/contact/'], ['Services', '/services/']] },
   { title: 'Services', links: [['Mobile App Development', '/services/mobile-app-development/'], ['Cross-platform Apps', '/services/cross-platform-apps/'], ['Web Development', '/services/web-development/'], ['AI & Automation', '/services/ai-automation/'], ['UI/UX Design', '/services/ui-ux-design/']] },
-  { title: 'Solutions', links: [['Industries We Serve', '/#industries'], ['App Development in the UAE', '/services/app-development-company-uae/'], ['Apps in Abu Dhabi', '/services/mobile-app-development-abu-dhabi/'], ['AI Development in Dubai', '/services/ai-development-company-dubai/']] },
+  { title: 'Solutions', links: [['Industries We Serve', '/#industries'], ['Healthcare Apps', '/services/mobile-app-development/'], ['Finance & Fintech Apps', '/services/enterprise-software/'], ['Restaurant Apps', '/services/ecommerce-solutions/'], ['eCommerce Apps', '/services/ecommerce-solutions/'], ['Logistics Apps', '/services/cloud-devops/'], ['Real Estate Apps', '/services/web-development/'], ['App Development in the UAE', '/services/app-development-company-uae/'], ['Apps in Abu Dhabi', '/services/mobile-app-development-abu-dhabi/'], ['AI Development in Dubai', '/services/ai-development-company-dubai/']] },
 ];
 
 export const socials = [
