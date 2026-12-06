@@ -34,7 +34,7 @@ function Hero() {
   const words = ['We', 'design', '&', 'build'];
   return (
     <section className="hero" id="top">
-      <div className="hero-bg" aria-hidden="true"><span className="blob b1" /><span className="blob b2" /><span className="blob b3" /><span className="dots" /></div>
+      <div className="hero-bg" aria-hidden="true"><span className="blob b1" /><span className="blob b2" /><span className="blob b3" /><span className="dots" /><span className="hero-mark" /></div>
       <div className="wrap hero-grid">
         <div className="hero-copy">
           <h1 className="hero-title">
