@@ -1546,3 +1546,20 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
   .cf-btn { height: 52px; min-width: 52px; padding: 0 9px; }
   .cf-btn img { width: 28px; height: 28px; }
 }
+
+/* ===== Mobile: swipe sliders instead of long vertical lists ===== */
+@media (max-width: 700px) {
+  .bento, .work-list, .blog-row, .wy-grid {
+    display: flex; flex-wrap: nowrap; gap: 12px; max-width: none;
+    overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+    margin-inline: -16px; padding: 6px 16px 18px; scroll-padding-inline: 16px; scrollbar-width: none; overscroll-behavior-x: contain;
+  }
+  .bento::-webkit-scrollbar, .work-list::-webkit-scrollbar, .blog-row::-webkit-scrollbar, .wy-grid::-webkit-scrollbar { display: none; }
+  .bento > *, .work-list > *, .blog-row > *, .wy-grid > * { flex: 0 0 84%; min-width: 0; scroll-snap-align: start; opacity: 1 !important; transform: none; }
+  .wy-grid > .wy-card, .wy-grid > .wy-card.wide { grid-column: auto; }
+  .bento > .bc-0 { flex-basis: 88%; }
+  .work-list { perspective: none; }
+  /* tiny swipe hint under each slider */
+  .bento::after, .work-list::after, .blog-row::after, .wy-grid::after { content: ''; flex: 0 0 4px; }
+}
+@media (max-width: 700px) { .bento { align-items: flex-start; } }
