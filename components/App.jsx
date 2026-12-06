@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Icon from './Icon.jsx';
 import { Shell, Phone, Head, Faq, Connect, WhyRail } from './shared.jsx';
 import { serviceList, clientLogos } from './content.js';
+import { techPaths } from './techIcons.js';
 import {
   PHONE, PHONE_LINK, WHATSAPP, SITE, nav, stats, clients, services, work, process,
   industries, reasons, faqs, blogs, footerCols, socials,
@@ -310,6 +311,74 @@ function Insights() {
   );
 }
 
+const SOL = [
+  { id: 'mobile', tab: 'Mobile Apps', sub: 'iOS, Android & cross-platform', icon: 'phone', href: '/services/mobile-app-development/',
+    title: 'Mobile app development company in Dubai',
+    text: 'Native iOS and Android apps and fast cross-platform builds for startups, enterprises and government entities across Dubai, Abu Dhabi and the UAE.',
+    feats: [['rocket', 'Launch on App Store & Google Play'], ['shield', 'Secure, scalable architecture'], ['clock', 'Support and updates after launch']],
+    tools: [['Swift', 'Swift & SwiftUI'], ['Kotlin', 'Kotlin & Compose'], ['Flutter', 'Flutter'], ['React Native', 'React Native'], ['Firebase', 'Firebase']] },
+  { id: 'ai', tab: 'AI & Automation', sub: 'Assistants, agents & workflows', icon: 'spark', href: '/services/ai-automation/',
+    title: 'AI development company in Dubai',
+    text: 'AI assistants, chatbots and automated workflows built around your data, so your team saves time and your customers get faster answers.',
+    feats: [['spark', 'Custom AI features inside your app'], ['chat', 'Chatbots and AI agents'], ['layers', 'Workflows connected to your tools']],
+    tools: [['LLMs', 'LLMs'], ['RAG', 'RAG & Search'], ['Python', 'Python'], ['n8n', 'n8n Automation'], ['Chatbots', 'AI Chatbots', 'chat']] },
+  { id: 'web', tab: 'Web & Enterprise', sub: 'Portals, CRMs & platforms', icon: 'globe', href: '/services/web-development/',
+    title: 'App development company in the UAE',
+    text: 'Fast websites, customer portals and enterprise software with UAE Pass, payments and integrations, built for security and scale.',
+    feats: [['globe', 'SEO-friendly, fast websites'], ['grid', 'CRMs, portals and dashboards'], ['shield', 'Role-based access and audit trails']],
+    tools: [['Next.js', 'Next.js'], ['React', 'React'], ['Node.js', 'Node.js'], ['PostgreSQL', 'PostgreSQL'], ['.NET', '.NET']] },
+  { id: 'startup', tab: 'Startups & MVP', sub: 'Idea to first customers', icon: 'rocket', href: '/services/ui-ux-design/',
+    title: 'MVP and product design for startups',
+    text: 'From wireframes to a working MVP in weeks. We design, build and launch the first version so you can test your idea with real users.',
+    feats: [['pen', 'UI/UX design and prototypes'], ['rocket', 'MVP launched in weeks'], ['cloud', 'Cloud setup that grows with you']],
+    tools: [['Figma', 'Figma'], ['Supabase', 'Supabase'], ['Stripe', 'Stripe'], ['Docker', 'Docker'], ['Vercel', 'Vercel']] },
+];
+
+function SolMark({ n, fb }) {
+  const d = techPaths[n];
+  return d
+    ? <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false"><path d={d} fill="url(#sol-grad)" /></svg>
+    : <Icon name={fb || 'spark'} size={28} />;
+}
+
+function Solutions() {
+  const [a, setA] = useState(0);
+  const cur = SOL[a];
+  return (
+    <section className="section sol" id="solutions" aria-label="Solutions and tools">
+      <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: 'absolute' }}><defs><linearGradient id="sol-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#2b9be6" /><stop offset=".55" stopColor="#1e7bff" /><stop offset="1" stopColor="#272780" /></linearGradient></defs></svg>
+      <div className="wrap">
+        <Head center kicker="Solutions" title={<>Full-spectrum app &amp; AI solutions, <em>built for the UAE.</em></>} text="Pick what you need. Every solution comes with the tools and team to take it from idea to launch." />
+        <div className="sol-grid">
+          <div className="sol-tabs" role="tablist" aria-label="Solutions">
+            {SOL.map((x, i) => (
+              <button key={x.id} role="tab" id={`sol-t-${x.id}`} aria-selected={a === i} aria-controls="sol-panel" className={`sol-tab${a === i ? ' on' : ''}`} onClick={() => setA(i)}>
+                <span className="sol-ti"><Icon name={x.icon} size={22} /></span>
+                <span><b>{x.tab}</b><small>{x.sub}</small></span>
+              </button>
+            ))}
+          </div>
+          <div className="sol-panel" id="sol-panel" role="tabpanel" aria-labelledby={`sol-t-${cur.id}`} key={cur.id}>
+            <div className="sol-top">
+              <div>
+                <h3>{cur.title}</h3>
+                <p>{cur.text}</p>
+              </div>
+              <a className="sol-go" href={cur.href} aria-label={`Learn more: ${cur.title}`}><Icon name="arrow" size={22} /></a>
+            </div>
+            <ul className="sol-feats">
+              {cur.feats.map(([ic, t]) => <li key={t}><span><Icon name={ic} size={20} /></span>{t}</li>)}
+            </ul>
+            <ul className="sol-tools">
+              {cur.tools.map(([n, label, fb]) => <li key={label}><SolMark n={n} fb={fb} /><span>{label}</span></li>)}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function App() {
   return (
     <Shell active="Home">
@@ -320,6 +389,7 @@ export default function App() {
       <Services />
       <Platforms />
       <Work />
+      <Solutions />
       <Process />
       <Why />
       <Insights />
