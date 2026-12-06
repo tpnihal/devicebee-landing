@@ -1110,3 +1110,7 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
 .home .clients { background: linear-gradient(180deg, #eef6ff 0%, #e9f4ff 100%); padding-top: 64px; }
 .home .trust-band { border-top: 0; }
 .home .hero-bg { -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%); mask-image: linear-gradient(180deg, #000 72%, transparent 100%); }
+
+/* CTA band: soft blue glow around the card so it melts into the page */
+.cta-band { background: linear-gradient(180deg, #fff 0%, #eef6ff 45%, #f4f9ff 100%) !important; }
+.cta-card { box-shadow: 0 0 140px 30px rgba(43,155,230,.28), 0 40px 120px -40px rgba(39,39,128,.35) !important; }
