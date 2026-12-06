@@ -311,7 +311,7 @@ em { font-style: normal; background: var(--grad); -webkit-background-clip: text;
 .why-card { --mx: 50%; --my: 50%; position: relative; padding: 30px 26px; border-radius: var(--r); background: #fff; border: 1px solid var(--line); overflow: hidden; isolation: isolate; transition: transform .5s var(--ease), box-shadow .5s; }
 .why-card::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(360px circle at var(--mx) var(--my), rgba(43,155,230,.14), transparent 45%); opacity: 0; transition: opacity .4s; }
 .why-card:hover { transform: translateY(-6px); box-shadow: var(--sh-lg); } .why-card:hover::before { opacity: 1; }
-.why-card h3 { font-size: 19px; margin: 20px 0 8px; } .why-card p { font-size: 15px; }
+.why-card h3, .why-card h2 { font-size: 19px; margin: 20px 0 8px; line-height: 1.25; } .why-card p { font-size: 15px; }
 .trust-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 18px; border-radius: var(--r); background: linear-gradient(135deg, var(--navy), #1e3fd0 60%, var(--sky)); color: #dbe7ff; overflow: hidden; }
 .trust-row div { padding: 28px; display: grid; gap: 2px; }
 .trust-row div + div { border-left: 1px solid rgba(255,255,255,.15); }
