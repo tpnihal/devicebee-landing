@@ -13,24 +13,6 @@ function TechMark({ name }) {
     : <span className="tech-mark tm-fb" aria-hidden="true"><Icon name={techFallback[name] || 'grid'} size={20} /></span>;
 }
 
-const SLOTS = [[17, 22, 'lg'], [80, 20, 'md'], [49, 9, 'sm'], [12, 66, 'md'], [86, 62, 'lg'], [32, 84, 'md'], [68, 86, 'sm'], [34, 42, 'sm'], [66, 40, 'md']];
-
-function ToolCloud({ items }) {
-  const list = items.slice(0, SLOTS.length);
-  return (
-    <div className="tcloud" data-reveal>
-      <span className="tc-orb" aria-hidden="true"><i /><i /><img src="/favicon.png" alt="" width="44" height="44" /></span>
-      <ul>
-        {list.map((n, i) => (
-          <li key={n} className={`tp-${SLOTS[i][2]}`} style={{ '--x': `${SLOTS[i][0]}%`, '--y': `${SLOTS[i][1]}%`, '--f': `${5 + (i % 4)}s`, '--fd': `${-i * 0.9}s` }}>
-            <TechMark name={n} />{n}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
 const TINTS = ['t-sky', 't-ice', 't-mint', 't-rose', 't-lilac', 't-sand', 't-sky', 't-ice'];
 
 export function ServiceDetail({ slug }) {
@@ -121,7 +103,7 @@ export function ServiceDetail({ slug }) {
         <div className="wrap">
           <Head center kicker="Technology" title={<>Tools we <em>build with.</em></>} />
           <svg width="0" height="0" className="tech-defs" aria-hidden="true" focusable="false"><defs><linearGradient id="tech-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#2b9be6" /><stop offset=".55" stopColor="#1e7bff" /><stop offset="1" stopColor="#272780" /></linearGradient></defs></svg>
-          <ToolCloud items={s.stack} />
+          <ul className="stack-chips" data-reveal>{s.stack.map((t) => <li key={t}><TechMark name={t} />{t}</li>)}</ul>
         </div>
       </section>
 
