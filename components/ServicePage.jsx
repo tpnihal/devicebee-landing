@@ -152,7 +152,7 @@ export function ServicesIndex() {
       <section className="s-hero center" data-glow>
         <div className="wrap s-hero-in">
           <p className="eyebrow" data-reveal>Our services</p>
-          <h1 data-reveal style={{ '--d': '80ms' }}>App development company in the UAE, <em>for what’s next.</em></h1>
+          <h1 data-reveal style={{ '--d': '80ms' }}>Mobile, web &amp; AI services in Dubai, <em>for what’s next.</em></h1>
           <p className="lead" data-reveal style={{ '--d': '160ms' }}>Mobile apps, web platforms and AI solutions designed and built by one local team in Dubai, serving clients across Dubai, Abu Dhabi and the UAE.</p>
         </div>
       </section>
@@ -170,17 +170,6 @@ export function ServicesIndex() {
           </div>
         </div>
       </section>
-      <section className="section soft" data-glow>
-        <div className="wrap">
-          <Head center kicker="How we work" title={<>A clear path <em>from idea to launch.</em></>} />
-          <ol className="steps-row" data-progress data-steps>
-            {process.map((p, i) => (
-              <li key={p.n} data-reveal style={{ '--d': `${i * 70}ms` }}><span className="sr-n">{p.n}</span><h3>{p.title}</h3><p>{p.text}</p></li>
-            ))}
-          </ol>
-        </div>
-      </section>
-      <Faq />
       <Connect />
     </Shell>
   );
