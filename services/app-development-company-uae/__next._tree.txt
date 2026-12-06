@@ -1,8 +1,8 @@
-:HL["/_next/static/chunks/23nylmwhiktgh.css","style"]
+:HL["/_next/static/chunks/1x4w7a7hztr41.css","style"]
 :HL["/_next/static/media/bc8ed407dc77c57a-s.p.1hey5yyym6mz_.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/devicebee-logo.png","image"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"app-development-company-uae","s":[]},"h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"services","h":262240,"c":"$Q2"}]]
-0:{"b":"cJl7GR9llE7C1cXMaSF1g","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"FXqRhULRi76foFVIMhaqP","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
