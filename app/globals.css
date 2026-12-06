@@ -1183,8 +1183,6 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
 .home .trust-band::before, .home .trust-band::after { width: min(70px, 6vw); }
 
 /* custom two-tone icons */
-.home .b-icon { width: 64px; height: 64px; border-radius: 20px; background: linear-gradient(145deg, #fff, #e6f2ff); border: 1px solid #d3e6fb; box-shadow: 0 14px 26px -14px rgba(39,39,128,.45); }
-.home .bento-card:hover .b-icon { transform: translateY(-3px) rotate(-4deg); }
 .duo { display: block; }
 .sol-ti { background: linear-gradient(145deg, #fff, #e6f2ff); border: 1px solid #d3e6fb; width: 50px; height: 50px; }
 .sol-tab.on .sol-ti { background: #fff; border-color: #9fd2ff; box-shadow: 0 12px 24px -12px rgba(30,123,255,.7); }

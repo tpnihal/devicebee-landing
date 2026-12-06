@@ -162,7 +162,7 @@ function Services() {
           {services.map((s, i) => (
             <a key={s.title} href={`/services/${serviceList[i].slug}/`} className={`bento-card bc-${i}`} data-spot data-reveal style={{ '--d': `${(i % 4) * 70}ms` }}>
               <span className="num">0{i + 1}</span>
-              <span className="b-icon"><DuoIcon name={s.icon} size={40} /></span>
+              <span className="b-icon"><Icon name={s.icon} size={26} /></span>
               <h3>{s.title}</h3>
               <p>{s.text}</p>
               <ul className="tags">{s.tags.map((t) => <li key={t}>{t}</li>)}</ul>
