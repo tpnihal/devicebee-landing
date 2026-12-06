@@ -2,7 +2,13 @@
 AuthType Basic
 AuthName "DeviceBee demo (private)"
 AuthUserFile /home/u118062073/domains/avid-palevioletred-hare-32.hostingersite.com/public_html/.htpasswd
-Require valid-user
+# Client preview: only the Home page (and its assets) is open. Every other page needs the password.
+SetEnvIf Request_URI "^/(index\.html|index\.txt)?$" open_ok
+SetEnvIf Request_URI "^/(_next/|logos/|__next\.|favicon\.png|devicebee-logo|robots\.txt)" open_ok
+<RequireAny>
+  Require env open_ok
+  Require valid-user
+</RequireAny>
 <FilesMatch "^\.ht">
   Require all denied
 </FilesMatch>
