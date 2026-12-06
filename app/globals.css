@@ -831,3 +831,34 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
 .blog-body h2 { font-size: 19px; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; }
 @media (max-width: 800px) { .about-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .contact-cards { grid-template-columns: minmax(0, 1fr); } }
 .js .s-hero + .section [data-reveal]:is(.blog-card, .contact-cards li) { opacity: 1; transform: none; transition: none; animation: heroIn .9s var(--ease) both; animation-delay: var(--d, 0ms); }
+/* Mobile: compact two-column cards */
+@media (max-width: 640px) {
+  .trust-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trust-row div { padding: 18px 16px; }
+  .trust-row div + div { border-left: 0; }
+  .trust-row div:nth-child(even) { border-left: 1px solid rgba(255,255,255,.15); }
+  .trust-row div:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.15); }
+  .trust-row b { font-size: 26px; }
+  .why-grid, .hl-grid, .tint-grid, .steps-row, .rel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .steps-row { margin-top: 28px; }
+  .steps-row li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .why-card { padding: 18px 14px; border-radius: 18px; }
+  .why-card .b-icon { width: 40px; height: 40px; border-radius: 12px; }
+  .why-card .b-icon svg { width: 20px; height: 20px; }
+  .why-card h3, .why-card h2 { font-size: 15.5px; margin: 12px 0 6px; line-height: 1.25; }
+  .why-card p { font-size: 13px; line-height: 1.5; }
+  .steps-row li { padding: 18px 14px; border-radius: 18px; }
+  .steps-row .sr-n { width: 36px; height: 36px; font-size: 13px; margin-bottom: 10px; }
+  .steps-row h3 { font-size: 16px; margin: 10px 0 6px; }
+  .steps-row p { font-size: 13px; line-height: 1.5; }
+  .hl-card { padding: 22px 14px; border-radius: 18px; }
+  .hl-card .hl-icon { width: 52px; height: 52px; border-radius: 16px; margin-bottom: 14px; }
+  .hl-card .hl-icon svg { width: 26px; height: 26px; }
+  .hl-card h2 { font-size: 16px; margin-bottom: 6px; }
+  .hl-card p { font-size: 13px; line-height: 1.5; }
+  .tint-card { padding: 20px 16px; gap: 8px; border-radius: 18px; }
+  .tint-card h2, .tint-card h3 { font-size: 17px; }
+  .tint-card p { font-size: 13px; line-height: 1.5; }
+  .tint-card .tc-link { font-size: 12.5px; }
+  .rel-meta b { font-size: 15px; }
+}
