@@ -370,13 +370,20 @@ function SolMark({ n, fb }) {
 function Solutions() {
   const [a, setA] = useState(0);
   const cur = SOL[a];
+  const tabsRef = useRef(null);
+  useEffect(() => {
+    const box = tabsRef.current;
+    const el = box && box.children[a];
+    if (!el || box.scrollWidth <= box.clientWidth + 2) return;
+    box.scrollTo({ left: el.offsetLeft - (box.clientWidth - el.offsetWidth) * 0.38, behavior: 'smooth' });
+  }, [a]);
   return (
     <section className="section sol" id="solutions" aria-label="Solutions and tools">
       <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: 'absolute' }}><defs><linearGradient id="sol-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#2b9be6" /><stop offset=".55" stopColor="#1e7bff" /><stop offset="1" stopColor="#272780" /></linearGradient></defs></svg>
       <div className="wrap">
         <Head center kicker="Solutions" title={<>Full-spectrum app &amp; AI solutions, <em>built for the UAE.</em></>} text="Pick what you need. Every solution comes with the tools and team to take it from idea to launch." />
         <div className="sol-grid">
-          <div className="sol-tabs" role="tablist" aria-label="Solutions">
+          <div className="sol-tabs" role="tablist" aria-label="Solutions" ref={tabsRef}>
             {SOL.map((x, i) => (
               <button key={x.id} role="tab" id={`sol-t-${x.id}`} aria-selected={a === i} aria-controls="sol-panel" className={`sol-tab${a === i ? ' on' : ''}`} onClick={() => setA(i)}>
                 <span className="sol-ti"><DuoIcon name={x.icon} size={30} /></span>
