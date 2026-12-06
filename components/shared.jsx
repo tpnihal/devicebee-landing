@@ -40,6 +40,10 @@ export function useScrollVars() {
         const r = el.getBoundingClientRect();
         const p = Math.min(1, Math.max(0, (vh * 0.7 - r.top) / r.height));
         el.style.setProperty('--p', p.toFixed(4));
+        if (el.hasAttribute('data-steps')) {
+          const li = el.querySelectorAll(':scope > li');
+          li.forEach((n, i) => { n.classList.toggle('on', p >= (i + 0.25) / li.length); n.classList.toggle('seg', p >= (i + 1.25) / li.length); });
+        }
       });
     };
     const on = () => { if (!raf) raf = requestAnimationFrame(update); };

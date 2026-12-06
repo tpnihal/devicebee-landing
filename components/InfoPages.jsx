@@ -46,7 +46,7 @@ export function AboutPage() {
       <section className="section">
         <div className="wrap">
           <Head center kicker="How we work" title={<>A clear path <em>from idea to launch.</em></>} />
-          <ol className="steps-row">
+          <ol className="steps-row" data-progress data-steps>
             {process.map((p, i) => (
               <li key={p.n} data-reveal style={{ '--d': `${i * 70}ms` }}><span className="sr-n">{p.n}</span><h3>{p.title}</h3><p>{p.text}</p></li>
             ))}

@@ -17,6 +17,7 @@ const TINTS = ['t-sky', 't-ice', 't-mint', 't-rose', 't-lilac', 't-sand', 't-sky
 
 export function ServiceDetail({ slug }) {
   const s = allServices.find((x) => x.slug === slug);
+  const si = Math.max(0, serviceList.findIndex((x) => x.slug === slug));
   const others = serviceList.filter((x) => x.slug !== slug).slice(0, 3);
   return (
     <Shell active="Services">
@@ -47,6 +48,31 @@ export function ServiceDetail({ slug }) {
         </div>
       </section>
 
+      <section className="section spot-sec">
+        <div className="wrap">
+          <Head kicker="In practice" title={<>See how we deliver <em>{s.title.toLowerCase()}.</em></>} />
+          {[0, 1].map((k) => {
+            const pr = projectList[(si + k) % projectList.length];
+            const feats = s.features.slice(k * 3, k * 3 + 3);
+            return (
+              <div key={k} className={`spot${k ? ' rev' : ''}`}>
+                <figure className="spot-media" data-reveal>
+                  <ProjectArt p={pr} />
+                  <figcaption><b>{pr.name}</b><span>{pr.tag}</span></figcaption>
+                </figure>
+                <div className="spot-box" data-reveal style={{ '--d': '120ms' }}>
+                  <span className="spot-n">0{k + 1}</span>
+                  <h3>{k ? 'Built to scale with your business' : 'Designed around your users'}</h3>
+                  <p>{k ? s.highlights[1].text : s.highlights[0].text} {k ? 'Our Dubai team stays with you after launch.' : 'Every screen is tested with real people before development.'}</p>
+                  <ul className="spot-list">{feats.map((f) => <li key={f}><Icon name="shield" size={16} />{f}</li>)}</ul>
+                  <a className="link-more" href="#contact">Get a free estimate <Icon name="arrow" size={16} /></a>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
       <section className="section soft" data-glow>
         <div className="wrap feat-grid">
           <Head kicker="What we deliver" title={<>Everything you need, <em>under one roof.</em></>} text={`Our ${s.title} team in Dubai covers strategy, design, engineering, launch and support.`} />
@@ -61,7 +87,7 @@ export function ServiceDetail({ slug }) {
       <section className="section">
         <div className="wrap">
           <Head center kicker="How we work" title={<>From idea to launch <em>in five clear steps.</em></>} />
-          <ol className="steps-row">
+          <ol className="steps-row" data-progress data-steps>
             {process.map((p, i) => (
               <li key={p.n} data-reveal style={{ '--d': `${i * 70}ms` }}>
                 <span className="sr-n">{p.n}</span>
@@ -147,7 +173,7 @@ export function ServicesIndex() {
       <section className="section soft" data-glow>
         <div className="wrap">
           <Head center kicker="How we work" title={<>A clear path <em>from idea to launch.</em></>} />
-          <ol className="steps-row">
+          <ol className="steps-row" data-progress data-steps>
             {process.map((p, i) => (
               <li key={p.n} data-reveal style={{ '--d': `${i * 70}ms` }}><span className="sr-n">{p.n}</span><h3>{p.title}</h3><p>{p.text}</p></li>
             ))}
