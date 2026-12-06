@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Icon from './Icon.jsx';
-import { Shell, Phone, Head, Faq, Contact } from './shared.jsx';
+import { Shell, Phone, Head, Faq, Connect } from './shared.jsx';
 import { serviceList, clientLogos } from './content.js';
 import {
   PHONE, PHONE_LINK, WHATSAPP, SITE, nav, stats, clients, services, work, process,
@@ -331,7 +331,7 @@ export default function App() {
       <Why />
       <Insights />
       <Faq />
-      <Contact />
+      <Connect />
     </Shell>
   );
 }

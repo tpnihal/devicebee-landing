@@ -1,7 +1,7 @@
 'use client';
 
 import Icon from './Icon.jsx';
-import { Shell, Head, Faq, Contact, ProjectArt } from './shared.jsx';
+import { Shell, Head, Faq, Connect, ProjectArt } from './shared.jsx';
 import { process } from './data.js';
 import { serviceList, allServices, projectList } from './content.js';
 import { techPaths, techFallback } from './techIcons.js';
@@ -115,7 +115,7 @@ export function ServiceDetail({ slug }) {
         </div>
       </section>
 
-      <Contact service={s.contact || s.title} />
+      <Connect />
     </Shell>
   );
 }
@@ -155,7 +155,7 @@ export function ServicesIndex() {
         </div>
       </section>
       <Faq />
-      <Contact />
+      <Connect />
     </Shell>
   );
 }

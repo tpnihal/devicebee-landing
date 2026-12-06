@@ -420,6 +420,34 @@ export function Shell({ active, children }) {
 /* ---------- inline contact section (every "Contact / Start a project" button scrolls here) ---------- */
 const BUDGET_OPTS = ['Not sure yet', 'Under AED 25k', 'AED 25k–75k', 'AED 75k–200k', 'AED 200k+'];
 
+export function Connect() {
+  const [asked, setAsked] = useState(false);
+  return (
+    <section className="cta-band" id="contact" aria-labelledby="cta-title">
+      <div className="wrap">
+        <div className="cta-card" data-reveal>
+          <span className="cta-grid" aria-hidden="true" />
+          <h2 id="cta-title"><span>Let’s put your app</span><span className="outline">idea to work.</span></h2>
+          <p className="cta-lead">Tell us your goal. We’ll map the first steps, a clear timeline and a free estimate for your business in Dubai and the UAE.</p>
+          <div className="cta-actions">
+            <a className="btn btn-white" href={PHONE_LINK}><Icon name="call" size={18} /> Book a free call</a>
+            <a className="btn btn-navy" href={WHATSAPP} rel="noopener"><Icon name="chat" size={18} /> Chat on WhatsApp</a>
+            <a className="btn btn-ghost-w" href="/contact/">Send project details <Icon name="arrow" size={16} /></a>
+          </div>
+          <form className="cta-news" onSubmit={(e) => { e.preventDefault(); setAsked(true); }}>
+            <label htmlFor="cta-email">Get app and AI insights for the UAE</label>
+            <div>
+              <input id="cta-email" type="email" required placeholder="you@company.com" autoComplete="email" />
+              <button type="submit">Subscribe</button>
+            </div>
+            {asked && <small role="status">Newsletter signup opens soon. Thank you for your interest.</small>}
+          </form>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function Contact({ service = '' }) {
   const [picked, setPicked] = useState(service ? [service] : []);
   const [sent, setSent] = useState(false);

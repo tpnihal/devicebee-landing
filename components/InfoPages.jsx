@@ -1,7 +1,7 @@
 'use client';
 
 import Icon from './Icon.jsx';
-import { Shell, Head, Faq, Contact } from './shared.jsx';
+import { Shell, Head, Faq, Contact, Connect } from './shared.jsx';
 import { stats, reasons, industries, process, PHONE, PHONE_LINK, WHATSAPP } from './data.js';
 import { posts } from './blogData.js';
 
@@ -59,7 +59,7 @@ export function AboutPage() {
           <ul className="stack-chips" data-reveal>{industries.map((n) => <li key={n}>{n}</li>)}</ul>
         </div>
       </section>
-      <Contact />
+      <Connect />
     </Shell>
   );
 }
@@ -104,7 +104,7 @@ export function BlogIndex() {
           </div>
         </div>
       </section>
-      <Contact />
+      <Connect />
     </Shell>
   );
 }
@@ -141,7 +141,7 @@ export function BlogPost({ slug }) {
           </div>
         </div>
       </section>
-      <Contact />
+      <Connect />
     </Shell>
   );
 }

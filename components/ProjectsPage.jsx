@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Icon from './Icon.jsx';
-import { Shell, Contact, ProjectArt } from './shared.jsx';
+import { Shell, Connect, ProjectArt } from './shared.jsx';
 import { projectList } from './content.js';
 
 export default function ProjectsPage() {
@@ -44,7 +44,7 @@ export default function ProjectsPage() {
           ))}
         </div>
       </section>
-      <Contact />
+      <Connect />
     </Shell>
   );
 }
