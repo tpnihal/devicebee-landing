@@ -293,12 +293,12 @@ function Why() {
 }
 
 const IND = [
-  { t: 'Healthcare', ic: 'shield', tags: ['Appointment Booking', 'Telemedicine', 'Patient Records', 'AI Analytics'] },
-  { t: 'Finance', ic: 'chart', tags: ['Digital Wallets', 'Payments & Banking', 'Fraud Alerts', 'Dashboards'] },
-  { t: 'Restaurant', ic: 'cart', tags: ['Online Ordering', 'Table Reservations', 'Loyalty Programs', 'Menu Management'] },
-  { t: 'eCommerce', ic: 'grid', tags: ['Online Storefronts', 'Marketplaces', 'Inventory Sync', 'Secure Checkout'] },
-  { t: 'Logistics', ic: 'rocket', tags: ['Fleet Tracking', 'Delivery Apps', 'Route Optimization', 'Driver Apps'] },
-  { t: 'Real Estate', ic: 'globe', tags: ['Property Listings', 'Virtual Tours', 'CRM & Leads', 'Tenant Portals'] },
+  { t: 'Healthcare', href: '/services/mobile-app-development/', ic: 'shield', tags: ['Appointment Booking', 'Telemedicine', 'Patient Records', 'AI Analytics'] },
+  { t: 'Finance', href: '/services/enterprise-software/', ic: 'chart', tags: ['Digital Wallets', 'Payments & Banking', 'Fraud Alerts', 'Dashboards'] },
+  { t: 'Restaurant', href: '/services/ecommerce-solutions/', ic: 'cart', tags: ['Online Ordering', 'Table Reservations', 'Loyalty Programs', 'Menu Management'] },
+  { t: 'eCommerce', href: '/services/ecommerce-solutions/', ic: 'grid', tags: ['Online Storefronts', 'Marketplaces', 'Inventory Sync', 'Secure Checkout'] },
+  { t: 'Logistics', href: '/services/cloud-devops/', ic: 'rocket', tags: ['Fleet Tracking', 'Delivery Apps', 'Route Optimization', 'Driver Apps'] },
+  { t: 'Real Estate', href: '/services/web-development/', ic: 'globe', tags: ['Property Listings', 'Virtual Tours', 'CRM & Leads', 'Tenant Portals'] },
 ];
 
 function Industries() {
@@ -322,7 +322,7 @@ function Industries() {
           {IND.map((x, i) => (
             <li key={x.t} className={`ind-card ic-${i % 3}`}>
               <span className="ind-art" aria-hidden="true"><DuoIcon name={x.ic} size={200} /></span>
-              <div className="ind-top"><h3>{x.t}</h3><a href="#contact" className="ind-go" aria-label={`Start a ${x.t} project`}><Icon name="arrow" size={18} /></a></div>
+              <div className="ind-top"><h3><a href={x.href} title={`${x.t} app development`}>{x.t}</a></h3><a href="#contact" className="ind-go" aria-label={`Start a ${x.t} project`}><Icon name="arrow" size={18} /></a></div>
               <ul className="ind-tags">{x.tags.map((t) => <li key={t}>{t}</li>)}</ul>
             </li>
           ))}

@@ -1371,3 +1371,5 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
   .sol-tabs { background: linear-gradient(135deg, #14144f, #272780); border: 0; }
   .sol-tab b { color: rgba(255,255,255,.8); } .sol-tab.on { background: rgba(255,255,255,.18); } .sol-tab.on b { color: #fff; }
 }
+.ind-top h3 a { color: inherit; background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size .35s var(--ease); }
+.ind-top h3 a:hover, .ind-top h3 a:focus-visible { background-size: 100% 2px; }
