@@ -1105,11 +1105,20 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
 /* large screens: scale whole UI so content is ~1400px wide (1240 * 1.13) */
 @media (min-width: 1440px) { html { zoom: 1.13; } }
 
-/* hero -> clients -> trust band: one continuous soft blue gradient */
-.home .hero { background: linear-gradient(180deg, #f4f9ff 0%, #fff 45%, #eef6ff 100%); }
-.home .clients { background: linear-gradient(180deg, #eef6ff 0%, #e9f4ff 100%); padding-top: 64px; }
-.home .trust-band { border-top: 0; }
-.home .hero-bg { -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%); mask-image: linear-gradient(180deg, #000 72%, transparent 100%); }
+/* hero -> clients -> trust band: melts into the dark navy of the CTA block */
+.home .hero { padding-bottom: 120px; background: linear-gradient(180deg, #f4f9ff 0%, #fff 38%, #f4f9ff 58%, #1b1b66 100%); }
+.home .clients { background: linear-gradient(180deg, #1b1b66 0%, #272780 55%, #1e3fa8 100%); padding-top: 56px; }
+.home .clients .eyebrow { color: #cfe6ff; }
+.home .marquee.logos li { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.16); }
+.home .logo-m { background: #fff; opacity: .92; }
+.home .trust-band { border-top: 0; border-bottom: 1px solid rgba(255,255,255,.18); background: linear-gradient(90deg, #1e3fa8, #2459cc 50%, #1e3fa8); }
+.home .trust-band::before { background: linear-gradient(90deg, #1e3fa8, transparent); }
+.home .trust-band::after { background: linear-gradient(-90deg, #1e3fa8, transparent); }
+.home .tr-item { border-right-color: rgba(255,255,255,.18); }
+.home .tr-txt b, .home .tr-brand b { color: #fff; }
+.home .tr-txt small { color: rgba(255,255,255,.78); }
+.home .tr-stars { color: #8fd3ff; }
+.home .hero-bg { -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 85%); mask-image: linear-gradient(180deg, #000 55%, transparent 85%); }
 
 /* CTA band: soft blue glow around the card so it melts into the page */
 .cta-band { background: linear-gradient(180deg, #fff 0%, #eef6ff 45%, #f4f9ff 100%) !important; }
