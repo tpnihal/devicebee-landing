@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Icon from './Icon.jsx';
 import DuoIcon from './DuoIcon.jsx';
-import { Shell, Phone, Head, Faq, Connect, WhyRail } from './shared.jsx';
+import { Shell, Phone, Head, Faq, Connect, WhyRail, Counter } from './shared.jsx';
 import { serviceList, clientLogos } from './content.js';
 import { techPaths } from './techIcons.js';
 import {
@@ -12,31 +12,6 @@ import {
 } from './data.js';
 
 const ROTATE = ['iOS apps', 'Android apps', 'web platforms', 'AI products'];
-
-function Counter({ value, suffix, decimals = 0 }) {
-  const ref = useRef(null);
-  const [n, setN] = useState(value);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let raf;
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      io.disconnect();
-      const t0 = performance.now();
-      const tick = (t) => {
-        const p = Math.min(1, (t - t0) / 1600);
-        setN(value * (1 - Math.pow(1 - p, 4)));
-        if (p < 1) raf = requestAnimationFrame(tick);
-      };
-      setN(0);
-      raf = requestAnimationFrame(tick);
-    }, { threshold: 0.6 });
-    io.observe(el);
-    return () => { io.disconnect(); cancelAnimationFrame(raf); };
-  }, [value]);
-  return <span ref={ref}>{n.toFixed(decimals)}{suffix}</span>;
-}
 
 function RotatingWord() {
   const [i, setI] = useState(0);

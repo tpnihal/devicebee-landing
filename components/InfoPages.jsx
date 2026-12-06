@@ -1,7 +1,7 @@
 'use client';
 
 import Icon from './Icon.jsx';
-import { Shell, Head, Faq, Contact, Connect, WhyRail } from './shared.jsx';
+import { Shell, Head, Faq, Contact, Connect, WhyRail, Counter } from './shared.jsx';
 import { stats, reasons, industries, process, PHONE, PHONE_LINK, WHATSAPP } from './data.js';
 import { posts } from './blogData.js';
 
@@ -24,12 +24,12 @@ export function AboutPage() {
         lead="DeviceBee is a licensed UAE app development company with 13+ years of experience. We design and build mobile, web and AI products for startups, enterprises and government in Dubai, Abu Dhabi and across the UAE." />
       <section className="section">
         <div className="wrap">
-          <div className="ab-stats">
+          <div className="ab-stats" data-reveal>
             <h2 className="ab-h">Building apps <span>for 150+ UAE</span> businesses, <span>since 2013</span></h2>
-            <div className="ab-big"><b>700+</b><p><i><Icon name="rocket" size={18} /></i>Apps and digital products delivered</p></div>
+            <div className="ab-big"><b><Counter value={700} suffix="+" /></b><p><i><Icon name="rocket" size={18} /></i>Apps and digital products delivered</p></div>
             <ul className="ab-row">
-              {[['users', '150+', 'Happy clients across the UAE'], ['clock', '13+', 'Years in the UAE'], ['star', '4.9/5', 'Rated on Google'], ['badge', '4.7/5', 'Rated on Clutch']].map(([ic, v, l]) => (
-                <li key={v}><b>{v}</b><p><i><Icon name={ic} size={18} /></i>{l}</p></li>
+              {[['users', 150, '+', 0, 'Happy clients across the UAE'], ['clock', 13, '+', 0, 'Years in the UAE'], ['star', 4.9, '/5', 1, 'Rated on Google'], ['badge', 4.7, '/5', 1, 'Rated on Clutch']].map(([ic, v, sf, d, l]) => (
+                <li key={l}><b><Counter value={v} suffix={sf} decimals={d} /></b><p><i><Icon name={ic} size={18} /></i>{l}</p></li>
               ))}
             </ul>
           </div>
