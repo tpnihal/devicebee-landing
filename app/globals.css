@@ -1106,7 +1106,9 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
 @media (min-width: 1440px) { html { zoom: 1.13; } }
 
 /* hero -> clients -> trust band: melts into the dark navy of the CTA block */
-.home .clients { background: linear-gradient(180deg, #fff 0, #1b1b66 110px, #272780 55%, #1e3fa8 100%); padding-top: 120px; }
+.home .clients { position: relative; isolation: isolate; background: none; padding-top: 120px; }
+.home .clients::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, #1b1b66 0, #272780 55%, #1e3fa8 100%); -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 140px); mask-image: linear-gradient(180deg, transparent 0, #000 140px); opacity: min(1, calc(var(--p, 0) * 1.7)); }
+@media (prefers-reduced-motion: reduce) { .home .clients::before { opacity: 1; } }
 .home .clients .eyebrow { color: #cfe6ff; }
 .home .marquee.logos li { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.16); }
 .home .logo-m { background: #fff; opacity: .92; }
