@@ -429,11 +429,11 @@ export function Connect() {
           <span className="cta-grid" aria-hidden="true" />
           <h2 id="cta-title"><span>Let’s put your app</span><span className="outline">idea to work.</span></h2>
           <p className="cta-lead">Tell us your goal. We’ll map the first steps, a clear timeline and a free estimate for your business in Dubai and the UAE.</p>
-          <div className="cta-actions">
-            <a className="btn btn-white" href={PHONE_LINK}><Icon name="call" size={18} /> Book a free call</a>
-            <a className="btn btn-navy" href={WHATSAPP} rel="noopener"><Icon name="chat" size={18} /> Chat on WhatsApp</a>
-            <a className="btn btn-ghost-w" href="/contact/">Send project details <Icon name="arrow" size={16} /></a>
-          </div>
+          <ul className="cta-links">
+            <li><a href={PHONE_LINK}>Book a free call <Icon name="arrow" size={15} /></a></li>
+            <li><a href={WHATSAPP} rel="noopener">Chat on WhatsApp <Icon name="arrow" size={15} /></a></li>
+            <li><a href="/contact/">Send project details <Icon name="arrow" size={15} /></a></li>
+          </ul>
           <form className="cta-news" onSubmit={(e) => { e.preventDefault(); setAsked(true); }}>
             <label htmlFor="cta-email">Get app and AI insights for the UAE</label>
             <div>
