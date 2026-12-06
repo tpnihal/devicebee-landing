@@ -903,7 +903,7 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
   .f-brand p { font-size: 13.5px; line-height: 1.55; max-width: none; }
   .socials { margin-top: 14px; gap: 6px; }
   .socials a { font-size: 12px; padding: 6px 12px; }
-  .f-col:last-of-type { grid-column: 1 / -1; }
+  .f-col:last-of-type { grid-column: auto; }
   .f-title { font-size: 14px; margin-bottom: 10px; }
   .f-col ul { gap: 9px; font-size: 13.5px; }
   .giant { font-size: 17vw; margin-top: 26px; }
@@ -1568,4 +1568,12 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
   .bento > * { flex: none; }
   .bento > .bc-0 { grid-row: span 2; grid-column: auto; } .bento > .bc-3 { grid-column: auto; }
   .bento > .bc-0 { padding-bottom: 300px; }
+}
+
+/* Footer on phones: brand full width, then link columns two by two */
+@media (max-width: 700px) {
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 18px; }
+  .footer-grid > :first-child { grid-column: 1 / -1; }
+  .footer-grid a { font-size: 14.5px; }
+  .footer-grid li { margin-bottom: 0; }
 }
