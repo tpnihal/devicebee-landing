@@ -25,7 +25,7 @@ export function AboutPage() {
       <section className="section">
         <div className="wrap">
           <ul className="about-stats">
-            {stats.map((s) => <li key={s.label}><b>{s.value}{s.suffix}</b><span>{s.label}</span></li>)}
+            {stats.map((s, i) => <li key={s.label}><span className="as-i"><Icon name={['rocket', 'users', 'clock', 'star'][i]} size={20} /></span><b>{s.value}{s.suffix}</b><span>{s.label}</span></li>)}
           </ul>
         </div>
       </section>
