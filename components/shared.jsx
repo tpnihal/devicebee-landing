@@ -429,12 +429,24 @@ export function Shell({ active, children }) {
   usePointerFx();
   useGlow();
   useStack();
+  const [quote, setQuote] = useState(false);
+  useEffect(() => {
+    const on = (e) => {
+      const a = e.target.closest && e.target.closest('a[href="#contact"]');
+      if (!a || document.querySelector('section.qs#contact')) return;
+      e.preventDefault();
+      setQuote(true);
+    };
+    document.addEventListener('click', on);
+    return () => document.removeEventListener('click', on);
+  }, []);
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
       <Header active={active} />
       <main id="main">{children}</main>
       <Footer />
+      <QuoteModal open={quote} onClose={() => setQuote(false)} />
     </>
   );
 }
@@ -474,15 +486,12 @@ export function Connect() {
   );
 }
 
-export function Contact({ service = '' }) {
+export function QuoteForm({ service = '', modal = false }) {
   const [picked, setPicked] = useState(service ? [service] : []);
   const [sent, setSent] = useState(false);
   const toggle = (t) => setPicked((v) => (v.includes(t) ? v.filter((x) => x !== t) : [...v, t]));
   return (
-    <section className="contact qs" id="contact" aria-labelledby="qs-title">
-      <div className="contact-bg" aria-hidden="true"><span className="blob b1" /><span className="blob b2" /></div>
-      <div className="wrap">
-        <div className="qs-card" data-reveal>
+        <div className={`qs-card${modal ? ' in-modal' : ''}`} {...(modal ? {} : { 'data-reveal': true })}>
           <aside className="qs-side">
             <span className="qs-orb" aria-hidden="true" />
             <p className="mf-kicker">Free consultation</p>
@@ -534,7 +543,37 @@ export function Contact({ service = '' }) {
             )}
           </div>
         </div>
+  );
+}
+
+export function Contact({ service = '' }) {
+  return (
+    <section className="contact qs" id="contact" aria-labelledby="qs-title">
+      <div className="contact-bg" aria-hidden="true"><span className="blob b1" /><span className="blob b2" /></div>
+      <div className="wrap">
+        <QuoteForm service={service} />
       </div>
     </section>
   );
 }
+
+export function QuoteModal({ open, onClose }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const d = ref.current;
+    if (!d) return;
+    if (open && !d.open) d.showModal();
+    if (!open && d.open) d.close();
+  }, [open]);
+  return (
+    <dialog ref={ref} className="qs-modal" aria-label="Start a project" onClose={onClose} onClick={(e) => { if (e.target === ref.current) onClose(); }}>
+      {open && (
+        <div className="qm-inner">
+          <button type="button" className="qm-x" onClick={onClose} aria-label="Close"><Icon name="close" size={20} /></button>
+          <QuoteForm modal />
+        </div>
+      )}
+    </dialog>
+  );
+}
+

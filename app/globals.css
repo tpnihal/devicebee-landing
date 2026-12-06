@@ -1099,3 +1099,19 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
   .why-rail:not(:hover):not(:focus-within) .wr-item:first-child .wr-tx h2, .why-rail:not(:hover):not(:focus-within) .wr-item:first-child .wr-tx h3 { color: var(--ink); }
 }
 @media (prefers-reduced-motion: reduce) { .wr-item, .wr-ic, .wr-tx p { transition: none; } }
+/* Start a project popup */
+.qs-modal { width: min(1040px, 94vw); max-height: 92vh; padding: 0; border: 0; border-radius: 32px; background: transparent; overflow: visible; color: inherit; margin: auto; }
+.qs-modal::backdrop { background: rgba(13,17,64,.55); backdrop-filter: blur(6px); }
+.qs-modal[open] { animation: qmIn .45s var(--ease); }
+@keyframes qmIn { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: none; } }
+.qm-inner { position: relative; max-height: 92vh; overflow: auto; border-radius: 32px; }
+.qm-x { position: absolute; top: 14px; right: 14px; z-index: 5; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 0; background: #eef5ff; color: var(--navy); cursor: pointer; transition: background .2s, transform .3s var(--ease); }
+.qm-x:hover { background: var(--navy); color: #fff; transform: rotate(90deg); }
+.qs-card.in-modal { box-shadow: none; border: 0; }
+@media (max-width: 640px) {
+  .qs-modal { width: 96vw; max-height: 94vh; border-radius: 24px; }
+  .qm-inner { max-height: 94vh; border-radius: 24px; }
+  .qs-card.in-modal .qs-side { display: none; }
+  .qs-card.in-modal .qs-main { padding-top: 54px; }
+}
+@media (prefers-reduced-motion: reduce) { .qs-modal[open] { animation: none; } }
