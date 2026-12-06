@@ -427,8 +427,11 @@ export function Connect() {
       <div className="wrap">
         <div className="cta-card" data-reveal>
           <span className="cta-grid" aria-hidden="true" />
+          <div className="cta-left">
           <h2 id="cta-title"><span>Let’s put your app</span><span className="outline">idea to work.</span></h2>
           <p className="cta-lead">Tell us your goal. We’ll map the first steps, a clear timeline and a free estimate for your business in Dubai and the UAE.</p>
+          </div>
+          <div className="cta-right">
           <ul className="cta-links">
             <li><a href={PHONE_LINK}>Book a free call <Icon name="arrow" size={15} /></a></li>
             <li><a href={WHATSAPP} rel="noopener">Chat on WhatsApp <Icon name="arrow" size={15} /></a></li>
@@ -442,6 +445,7 @@ export function Connect() {
             </div>
             {asked && <small role="status">Newsletter signup opens soon. Thank you for your interest.</small>}
           </form>
+          </div>
         </div>
       </div>
     </section>

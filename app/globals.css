@@ -960,3 +960,11 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
   .cta-links a { font-size: 14px; }
   .cta-news { margin-top: 16px; padding-top: 14px; }
 }
+@media (min-width: 900px) {
+  .cta-card { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+  .cta-card h2 { font-size: clamp(40px, 4.6vw, 68px); }
+  .cta-right { padding: 28px 30px; border-radius: 24px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); backdrop-filter: blur(8px); }
+  .cta-right .cta-links { flex-direction: column; margin-top: 0; gap: 14px; }
+  .cta-right .cta-links a { display: flex; justify-content: space-between; width: 100%; font-size: 17px; padding: 0 0 12px; }
+  .cta-right .cta-news { max-width: none; margin-top: 4px; padding-top: 0; border-top: 0; }
+}
