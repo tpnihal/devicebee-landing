@@ -3,6 +3,7 @@
 import Icon from './Icon.jsx';
 import { Shell, Head, Faq, Contact, Connect, WhyRail, Counter } from './shared.jsx';
 import { stats, reasons, industries, process, PHONE, PHONE_LINK, WHATSAPP } from './data.js';
+import AboutValues from './AboutValues.jsx';
 import { posts } from './blogData.js';
 
 function Hero({ crumb, kw, title, lead, center }) {
@@ -44,16 +45,7 @@ export function AboutPage() {
           </div>
         </div>
       </section>
-      <section className="section">
-        <div className="wrap">
-          <Head center kicker="What we stand for" title={<>How we <em>treat every project.</em></>} />
-          <ul className="about-values">
-            <li><h3>Clear scope</h3><p>Fixed milestones and written estimates, so you know what you pay for and when it ships.</p></li>
-            <li><h3>Local and accountable</h3><p>One team in Dubai, reachable by phone or WhatsApp, in your time zone.</p></li>
-            <li><h3>You own everything</h3><p>Source code, designs and accounts are handed over to you at launch.</p></li>
-          </ul>
-        </div>
-      </section>
+      <AboutValues />
       <Connect />
     </Shell>
   );
