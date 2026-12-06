@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Icon from './Icon.jsx';
+import DuoIcon from './DuoIcon.jsx';
 import { Shell, Phone, Head, Faq, Connect, WhyRail } from './shared.jsx';
 import { serviceList, clientLogos } from './content.js';
 import { techPaths } from './techIcons.js';
@@ -161,7 +162,7 @@ function Services() {
           {services.map((s, i) => (
             <a key={s.title} href={`/services/${serviceList[i].slug}/`} className={`bento-card bc-${i}`} data-spot data-reveal style={{ '--d': `${(i % 4) * 70}ms` }}>
               <span className="num">0{i + 1}</span>
-              <span className="b-icon"><Icon name={s.icon} size={26} /></span>
+              <span className="b-icon"><DuoIcon name={s.icon} size={40} /></span>
               <h3>{s.title}</h3>
               <p>{s.text}</p>
               <ul className="tags">{s.tags.map((t) => <li key={t}>{t}</li>)}</ul>
@@ -338,7 +339,7 @@ function SolMark({ n, fb }) {
   const d = techPaths[n];
   return d
     ? <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false"><path d={d} fill="url(#sol-grad)" /></svg>
-    : <Icon name={fb || 'spark'} size={28} />;
+    : <DuoIcon name={fb || 'spark'} size={34} />;
 }
 
 function Solutions() {
@@ -353,7 +354,7 @@ function Solutions() {
           <div className="sol-tabs" role="tablist" aria-label="Solutions">
             {SOL.map((x, i) => (
               <button key={x.id} role="tab" id={`sol-t-${x.id}`} aria-selected={a === i} aria-controls="sol-panel" className={`sol-tab${a === i ? ' on' : ''}`} onClick={() => setA(i)}>
-                <span className="sol-ti"><Icon name={x.icon} size={22} /></span>
+                <span className="sol-ti"><DuoIcon name={x.icon} size={30} /></span>
                 <span><b>{x.tab}</b><small>{x.sub}</small></span>
               </button>
             ))}
@@ -367,7 +368,7 @@ function Solutions() {
               <a className="sol-go" href={cur.href} aria-label={`Learn more: ${cur.title}`}><Icon name="arrow" size={22} /></a>
             </div>
             <ul className="sol-feats">
-              {cur.feats.map(([ic, t]) => <li key={t}><span><Icon name={ic} size={20} /></span>{t}</li>)}
+              {cur.feats.map(([ic, t]) => <li key={t}><span><DuoIcon name={ic} size={26} /></span>{t}</li>)}
             </ul>
             <ul className="sol-tools">
               {cur.tools.map(([n, label, fb]) => <li key={label}><SolMark n={n} fb={fb} /><span>{label}</span></li>)}
