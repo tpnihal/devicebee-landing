@@ -1123,3 +1123,6 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
 /* CTA band: soft blue glow around the card so it melts into the page */
 .cta-band { background: linear-gradient(180deg, #fff 0%, #eef6ff 45%, #f4f9ff 100%) !important; }
 .cta-card { box-shadow: 0 0 140px 30px rgba(43,155,230,.28), 0 40px 120px -40px rgba(39,39,128,.35) !important; }
+.home .marquee.logos li:nth-child(even) .logo-m { background: #a9d8ff; }
+.home .logo-m { opacity: 1; }
+.home .tr-item:nth-child(even) .tr-txt small { color: #a9d8ff; }
