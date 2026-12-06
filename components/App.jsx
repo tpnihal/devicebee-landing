@@ -430,7 +430,7 @@ function Solutions() {
   );
 }
 
-const RAIL = [['#top', 'Home'], ['#clients', 'Trusted by'], ['#services', 'What we do'], ['.pin-wrap', 'Platforms'], ['#work', 'Our work'], ['#solutions', 'Solutions'], ['#process', 'How we work'], ['#why', 'Why DeviceBee'], ['#industries', 'Industries'], ['#insights', 'Insights'], ['#faq', 'FAQ'], ['.cta-band', 'Let’s talk']];
+const RAIL = [['#top', 'Home'], ['#clients', 'Trusted by'], ['#services', 'What we do'], ['.pin-wrap', 'Platforms'], ['#work', 'Our work'], ['#solutions', 'Solutions'], ['#process', 'How we work'], ['#industries', 'Industries'], ['#why', 'Why DeviceBee'], ['#insights', 'Insights'], ['#faq', 'FAQ'], ['.cta-band', 'Let’s talk']];
 
 function SectionRail() {
   const [label, setLabel] = useState('Home');
@@ -472,8 +472,8 @@ export default function App() {
       <Work />
       <Solutions />
       <Process />
-      <Why />
       <Industries />
+      <Why />
       <Insights />
       <Faq />
       <Connect />
