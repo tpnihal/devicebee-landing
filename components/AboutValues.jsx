@@ -8,7 +8,6 @@ function ScopeArt() {
     <svg viewBox="0 0 480 360" role="img" aria-labelledby="av1t av1d" className="av-svg">
       <title id="av1t">Clear scope: a written estimate with fixed milestones</title>
       <desc id="av1d">A project document with a checklist above a timeline of four milestones leading to a launch flag.</desc>
-      <rect x="20" y="20" width="440" height="320" rx="36" fill={I} />
       <rect x="70" y="46" width="190" height="200" rx="18" fill="#fff" stroke="#cfe1fb" strokeWidth="2" />
       <rect x="92" y="68" width="70" height="10" rx="5" fill={N} />
       {[100, 140, 180].map((y, i) => (
@@ -40,8 +39,7 @@ function LocalArt() {
     <svg viewBox="0 0 480 360" role="img" aria-labelledby="av2t av2d" className="av-svg">
       <title id="av2t">Local and accountable: a Dubai-based team reachable by phone and WhatsApp</title>
       <desc id="av2d">The Dubai skyline with a map pin, a phone call and a chat bubble.</desc>
-      <rect x="20" y="20" width="440" height="320" rx="36" fill={I} />
-      <circle cx="350" cy="96" r="38" fill="#fff" />
+      <circle cx="350" cy="96" r="38" fill="#cfe6ff" />
       <g fill={N}>
         <rect x="60" y="238" width="44" height="70" rx="5" />
         <rect x="112" y="204" width="40" height="104" rx="5" />
@@ -81,7 +79,6 @@ function OwnArt() {
     <svg viewBox="0 0 480 360" role="img" aria-labelledby="av3t av3d" className="av-svg">
       <title id="av3t">You own everything: source code, designs and accounts handed over at launch</title>
       <desc id="av3d">A laptop showing code with a folder of designs and a golden key being handed over.</desc>
-      <rect x="20" y="20" width="440" height="320" rx="36" fill={I} />
       <rect x="92" y="62" width="250" height="168" rx="16" fill={N} />
       <rect x="106" y="76" width="222" height="140" rx="8" fill="#14144f" />
       <path d="m142 126-26 20 26 20M292 126l26 20-26 20" fill="none" stroke="#fff" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
@@ -99,16 +96,16 @@ function OwnArt() {
         <rect x="40" y="17" width="96" height="10" rx="5" fill="#ffc94d" />
         <rect x="104" y="27" width="10" height="16" rx="4" fill="#ffc94d" /><rect x="122" y="27" width="10" height="12" rx="4" fill="#ffc94d" />
       </g>
-      <circle cx="414" cy="86" r="30" fill="#fff" />
+      <circle cx="414" cy="86" r="30" fill="#fff" stroke="#cfe1fb" strokeWidth="2" />
       <path d="m400 87 10 10 18-20" fill="none" stroke={S} strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
 const ROWS = [
-  { Art: ScopeArt, n: '01', t: 'Clear scope', d: 'Fixed milestones and written estimates, so you know what you pay for and when it ships.', pts: ['Written estimate before we start', 'Fixed milestones and dates', 'Demo every two weeks'] },
-  { Art: LocalArt, n: '02', t: 'Local and accountable', d: 'One team in Dubai, reachable by phone or WhatsApp, in your time zone.', pts: ['Licensed UAE company', 'Office in Dubai Outsource City', 'Phone and WhatsApp access'] },
-  { Art: OwnArt, n: '03', t: 'You own everything', d: 'Source code, designs and accounts are handed over to you at launch.', pts: ['Full source code', 'Design files', 'App Store and Google Play accounts'] },
+  { Art: ScopeArt, n: '01', t: 'Clear scope', d: 'Fixed milestones and written estimates, so you know what you pay for and when it ships.', pts: ['Written estimate before we start', 'Fixed milestones and dates', 'Demo every two weeks'], chips: ['Written estimate', 'On-time launch'], img: ['1522071820081-009f0129c71c', 'Project team planning milestones around a table with laptops'] },
+  { Art: LocalArt, n: '02', t: 'Local and accountable', d: 'One team in Dubai, reachable by phone or WhatsApp, in your time zone.', pts: ['Licensed UAE company', 'Office in Dubai Outsource City', 'Phone and WhatsApp access'], chips: ['Dubai, UAE', 'Same time zone'], img: ['1512453979798-5ea266f8880c', 'Dubai skyline with Burj Khalifa at sunset, home of the DeviceBee team'] },
+  { Art: OwnArt, n: '03', t: 'You own everything', d: 'Source code, designs and accounts are handed over to you at launch.', pts: ['Full source code', 'Design files', 'App Store and Google Play accounts'], chips: ['100% yours', 'Handed over at launch'], img: ['1555066931-4365d14bab8c', 'Laptop showing source code that is handed over to the client at launch'] },
 ];
 
 export default function AboutValues() {
@@ -116,19 +113,27 @@ export default function AboutValues() {
     <section className="section av" aria-labelledby="av-h">
       <div className="wrap">
         <Head center kicker="What we stand for" title={<span id="av-h">How we <em>treat every project.</em></span>} />
-        <div className="av-list">
-          {ROWS.map(({ Art, n, t, d, pts }, i) => (
+        <div className="av-list"><span className="av-spine" aria-hidden="true" />
+          {ROWS.map(({ Art, n, t, d, pts, chips, img }, i) => (
             <article key={t} className={`av-row${i % 2 ? ' flip' : ''}`}>
               <div className="av-tx" data-reveal>
-                <span className="av-n">{n}</span>
+                <span className="av-n" aria-hidden="true">{n}</span>
                 <h3>{t}</h3>
                 <p>{d}</p>
                 <ul>{pts.map((p) => <li key={p}>{p}</li>)}</ul>
               </div>
-              <div className="av-art" data-reveal style={{ '--d': '100ms' }}><Art /></div>
+              <div className="av-art" data-reveal style={{ '--d': '100ms' }}>
+                <span className="av-ring" aria-hidden="true" />
+                <img className="av-photo" src={`https://images.unsplash.com/photo-${img[0]}?auto=format&fit=crop&w=900&q=70`} width="900" height="640" alt={img[1]} loading="lazy" decoding="async" />
+                <div className="av-ill"><Art /></div>
+                <span className="av-chip c1">{chips[0]}</span>
+                <span className="av-chip c2">{chips[1]}</span>
+              </div>
+              <span className="av-node" aria-hidden="true">{n}</span>
             </article>
           ))}
         </div>
+        <p className="av-credit">Sample photos by Unsplash contributors, free to use under the Unsplash License.</p>
       </div>
     </section>
   );
