@@ -18,6 +18,8 @@ const art = {
   search: <><circle cx="21" cy="21" r="14" fill={N} /><circle cx="21" cy="21" r="8" fill="#fff" /><path d="M31.5 31.5 42 42" stroke={S} strokeWidth="6" strokeLinecap="round" /><path d="M17 21h8M21 17v8" stroke={S} strokeWidth="3" strokeLinecap="round" /></>,
   code: <><rect x="4" y="7" width="40" height="34" rx="7" fill={N} /><path d="m19 18-7 6 7 6M29 18l7 6-7 6" fill="none" stroke="#fff" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" /><path d="M26 15 22 33" stroke={S} strokeWidth="3.6" strokeLinecap="round" /></>,
   chart: <><rect x="5" y="26" width="9" height="16" rx="3" fill={N} /><rect x="19.5" y="17" width="9" height="25" rx="3" fill={N} /><rect x="34" y="8" width="9" height="34" rx="3" fill={S} /><path d="m6 18 12-8 9 4 14-9" fill="none" stroke={S} strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" /></>,
+  pin: <><path d="M24 3C14.6 3 8 9.8 8 18.5 8 30 24 45 24 45s16-15 16-26.5C40 9.8 33.4 3 24 3Z" fill={N} /><circle cx="24" cy="18.5" r="7.5" fill="#fff" /><circle cx="24" cy="18.5" r="3.6" fill={S} /></>,
+  heart: <><path d="M24 43S5 32 5 17.5A9.5 9.5 0 0 1 24 13a9.5 9.5 0 0 1 19 4.5C43 32 24 43 24 43Z" fill={N} /><path d="M12 19.5c0-3 2.2-5.2 5-5.2" stroke={S} strokeWidth="3.4" strokeLinecap="round" fill="none" /><path d="M14 28l6 5M24 36l-1-1" stroke={S} strokeWidth="3" strokeLinecap="round" /></>,
   chat: <><path d="M9 6h30a5 5 0 0 1 5 5v17a5 5 0 0 1-5 5H24l-9 8v-8H9a5 5 0 0 1-5-5V11a5 5 0 0 1 5-5Z" fill={N} /><circle cx="15" cy="20" r="2.8" fill={S} /><circle cx="24" cy="20" r="2.8" fill="#fff" /><circle cx="33" cy="20" r="2.8" fill={S} /></>,
 };
 

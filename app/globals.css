@@ -1255,3 +1255,72 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
 .sec-rail { background: linear-gradient(180deg, rgba(var(--rc, 39,39,128), 0) 0%, rgba(var(--rc, 39,39,128), .94) 28%, rgba(var(--rc, 39,39,128), .94) 72%, rgba(var(--rc, 39,39,128), 0) 100%); }
 .sr-label { color: var(--rt, #fff); }
 .sec-rail { box-shadow: -6px 0 24px -12px rgba(39,39,128,.35); }
+
+/* Why choose us bento */
+.wb-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 12px; }
+.wb-card { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 300px; padding: 30px; border-radius: 30px; overflow: hidden; isolation: isolate; transition: transform .5s var(--ease), box-shadow .5s; }
+.wb-card.wide { grid-column: span 2; }
+.wb-card:hover { transform: translateY(-6px); }
+.wb-card h3 { font-family: var(--display); font-size: clamp(24px, 2.3vw, 34px); letter-spacing: -.035em; line-height: 1.1; max-width: 16ch; }
+.wb-card p { margin-top: 10px; max-width: 42ch; font-size: 16px; line-height: 1.6; }
+.wb-ic { position: absolute; top: 28px; left: 30px; display: grid; place-items: center; width: 72px; height: 72px; border-radius: 22px; background: #fff; box-shadow: 0 16px 30px -14px rgba(13,17,64,.45); transition: transform .5s var(--ease); }
+.wb-card:hover .wb-ic { transform: rotate(-6deg) scale(1.06); }
+.wb-go { position: absolute; top: 28px; right: 28px; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid currentColor; transition: background .3s, color .3s, transform .3s; }
+.wb-card:hover .wb-go { transform: rotate(45deg); }
+.wb-card.dk { color: #fff; background: radial-gradient(520px 300px at 90% 0%, rgba(43,155,230,.55), transparent 65%), linear-gradient(150deg, #1b1b66, #272780 55%, #1e5fd0); }
+.wb-card.dk::after { content: ''; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(255,255,255,.17) 1.2px, transparent 1.6px); background-size: 26px 26px; -webkit-mask-image: linear-gradient(160deg, transparent 25%, #000); mask-image: linear-gradient(160deg, transparent 25%, #000); }
+.wb-card.dk h3 { color: #fff; } .wb-card.dk p { color: rgba(255,255,255,.85); }
+.wb-card.lt { color: var(--navy); background: linear-gradient(150deg, #dcecff, #eef6ff 70%, #cfe5ff); border: 1px solid #cfe1fb; }
+.wb-card.lt h3 { color: var(--navy); } .wb-card.lt p { color: #4d5878; }
+@media (max-width: 900px) { .wb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wb-card { min-height: 240px; padding: 22px; } .wb-ic { top: 20px; left: 22px; width: 60px; height: 60px; } .wb-go { top: 22px; right: 20px; } }
+@media (max-width: 600px) { .wb-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; } .wb-card.wide { grid-column: auto; } .wb-card { min-height: 220px; border-radius: 24px; } .wb-card p { font-size: 14.5px; } }
+
+/* Why DeviceBee: dark showcase panel with a phone at the centre and reasons orbiting around it */
+.wd-panel { position: relative; isolation: isolate; overflow: hidden; border-radius: 40px; padding: clamp(32px, 5vw, 72px) clamp(20px, 4vw, 64px) 0; color: #fff; background: radial-gradient(800px 420px at 85% -10%, rgba(43,155,230,.5), transparent 62%), radial-gradient(700px 400px at 5% 90%, rgba(30,123,255,.35), transparent 65%), linear-gradient(140deg, #14144f, #272780 55%, #1e4fc0 120%); }
+.wd-bg { position: absolute; inset: 0; z-index: -1; opacity: .5; background-image: radial-gradient(rgba(255,255,255,.16) 1.2px, transparent 1.6px); background-size: 28px 28px; -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 55%, #000, transparent 75%); mask-image: radial-gradient(ellipse 70% 60% at 50% 55%, #000, transparent 75%); }
+.wd-head { text-align: center; max-width: 920px; margin: 0 auto; }
+.wd-head .eyebrow { color: #8fd3ff; justify-content: center; }
+.wd-head h2 { color: #fff; font-size: clamp(32px, 4vw, 54px); margin-top: 8px; }
+.wd-head h2 em { background: linear-gradient(90deg, #8fd3ff, #fff); -webkit-background-clip: text; background-clip: text; color: transparent; font-style: normal; }
+.wd-head .sub { color: rgba(255,255,255,.82); margin: 16px auto 0; }
+.wd-stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 340px minmax(0, 1fr); gap: 30px; align-items: center; margin-top: 30px; }
+.wd-col { display: grid; gap: 70px; }
+.wd-col li { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 18px; align-items: start; }
+.wd-r li { }
+.wd-ic { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 20px; background: #fff; box-shadow: 0 16px 30px -14px rgba(0,0,0,.55); transition: transform .5s var(--ease); }
+.wd-col li:hover .wd-ic { transform: translateY(-4px) rotate(-6deg); }
+.wd-col h3 { font-family: var(--display); font-size: clamp(20px, 1.9vw, 26px); letter-spacing: -.03em; color: #fff; margin-bottom: 8px; }
+.wd-col p { color: rgba(255,255,255,.8); font-size: 15.5px; line-height: 1.6; max-width: 34ch; }
+.wd-link { position: absolute; top: 31px; height: 1px; width: 70px; background: linear-gradient(90deg, rgba(143,211,255,.9), transparent); }
+.wd-l .wd-link { right: -76px; transform-origin: left; }
+.wd-r .wd-link { left: -76px; background: linear-gradient(-90deg, rgba(143,211,255,.9), transparent); }
+.wd-link::after { content: ''; position: absolute; top: -3px; width: 7px; height: 7px; border-radius: 50%; background: #8fd3ff; box-shadow: 0 0 12px #8fd3ff; }
+.wd-l .wd-link::after { left: 0; } .wd-r .wd-link::after { right: 0; }
+.wd-r li { grid-template-columns: 64px minmax(0, 1fr); }
+.wd-core { position: relative; height: 520px; display: grid; place-items: center; }
+.wd-orbit { position: absolute; left: 50%; top: 50%; border-radius: 50%; border: 1.5px dashed rgba(143,211,255,.4); translate: -50% -50%; animation: wdSpin 40s linear infinite; }
+.wd-orbit.o1 { width: 300px; height: 300px; } .wd-orbit.o2 { width: 420px; height: 420px; animation-duration: 60s; animation-direction: reverse; border-color: rgba(143,211,255,.28); } .wd-orbit.o3 { width: 540px; height: 540px; animation-duration: 90s; border-color: rgba(143,211,255,.16); }
+.wd-orbit i { position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; border-radius: 50%; background: #8fd3ff; box-shadow: 0 0 16px 3px rgba(143,211,255,.8); }
+@keyframes wdSpin { to { rotate: 360deg; } }
+.wd-core::before { content: ''; position: absolute; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(circle, rgba(43,155,230,.55), transparent 68%); filter: blur(10px); }
+.wd-ph { position: relative !important; width: 240px; transform: rotate(-4deg); box-shadow: 0 40px 80px -20px rgba(0,0,0,.6), inset 0 0 0 1.5px rgba(255,255,255,.2), inset 0 0 0 4px #0b0d2a; }
+.wd-chip { position: absolute; z-index: 3; animation: none; }
+.wd-chip.c1 { left: -26px; bottom: 90px; } .wd-chip.c2 { right: -24px; top: 80px; }
+.wd-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 40px calc(clamp(20px, 4vw, 64px) * -1) 0; border-top: 1px solid rgba(255,255,255,.16); background: rgba(8,8,50,.35); }
+.wd-stats li { display: flex; align-items: baseline; justify-content: center; gap: 12px; padding: 24px 12px; }
+.wd-stats li + li { border-left: 1px solid rgba(255,255,255,.14); }
+.wd-stats b { font-family: var(--display); font-size: clamp(26px, 3vw, 40px); letter-spacing: -.04em; color: #fff; }
+.wd-stats span { color: #bfe2ff; font-size: 14px; font-weight: 600; }
+@media (max-width: 1100px) { .wd-stage { grid-template-columns: minmax(0, 1fr) 280px minmax(0, 1fr); gap: 20px; } .wd-link { display: none; } .wd-orbit.o3 { display: none; } .wd-ph { width: 210px; } .wd-core { height: 460px; } }
+@media (max-width: 860px) {
+  .wd-panel { border-radius: 28px; }
+  .wd-stage { grid-template-columns: minmax(0, 1fr); }
+  .wd-core { order: -1; height: 360px; } .wd-orbit.o1 { width: 220px; height: 220px; } .wd-orbit.o2 { width: 320px; height: 320px; } .wd-ph { width: 170px; border-radius: 34px; padding: 8px; }
+  .wd-chip.c1 { left: 4px; bottom: 40px; } .wd-chip.c2 { right: 4px; top: 40px; }
+  .wd-col { gap: 26px; } .wd-l { margin-top: 0; }
+  .wd-stage .wd-r { margin-top: 26px; }
+  .wd-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 30px; }
+  .wd-stats li:nth-child(3) { border-left: 0; } .wd-stats li:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.14); }
+  .wd-stats li { flex-direction: column; align-items: center; gap: 2px; padding: 16px 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .wd-orbit { animation: none; } }

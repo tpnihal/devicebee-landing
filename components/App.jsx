@@ -430,7 +430,61 @@ function Solutions() {
   );
 }
 
-const RAIL = [['#top', 'Home'], ['#clients', 'Trusted by'], ['#services', 'What we do'], ['.pin-wrap', 'Platforms'], ['#work', 'Our work'], ['#solutions', 'Solutions'], ['#process', 'How we work'], ['#industries', 'Industries'], ['#why', 'Why DeviceBee'], ['#insights', 'Insights'], ['#faq', 'FAQ'], ['.cta-band', 'Let’s talk']];
+const WB = [
+  { t: 'Local Dubai team', d: 'A licensed UAE company in Dubai Outsource City. Meet us in person, in your time zone.', ic: 'pin' },
+  { t: 'Skilled & certified', d: 'Senior designers, engineers and QA who have shipped apps for enterprise and government.', ic: 'shield' },
+  { t: 'On-time delivery', d: 'Clear milestones and fixed timelines. We value your launch date as much as you do.', ic: 'clock' },
+  { t: 'Support that stays', d: 'Maintenance, monitoring and updates after launch, so your app keeps getting better.', ic: 'heart' },
+];
+const WB_STATS = [['4.9', 'Google rating'], ['4.7', 'Clutch rating'], ['13+', 'Years in Dubai'], ['700+', 'Projects delivered']];
+
+function WhyBento() {
+  return (
+    <section className="section wd" id="choose" aria-label="Why DeviceBee">
+      <div className="wrap">
+        <div className="wd-panel">
+          <div className="wd-bg" aria-hidden="true" />
+          <div className="wd-head">
+            <p className="eyebrow" data-reveal>Why DeviceBee</p>
+            <h2 data-reveal style={{ '--d': '80ms' }}>Why Dubai teams choose <em>DeviceBee for app development.</em></h2>
+            <p className="sub" data-reveal style={{ '--d': '160ms' }}>A local team, a clear process and smart technology, so your app launches on time and keeps growing.</p>
+          </div>
+          <div className="wd-stage">
+            <ul className="wd-col wd-l">
+              {WB.slice(0, 2).map((x, i) => (
+                <li key={x.t} data-reveal style={{ '--d': `${i * 90}ms` }}>
+                  <span className="wd-ic"><DuoIcon name={x.ic} size={38} /></span>
+                  <div><h3>{x.t}</h3><p>{x.d}</p></div>
+                  <i className="wd-link" aria-hidden="true" />
+                </li>
+              ))}
+            </ul>
+            <div className="wd-core" aria-hidden="true">
+              <span className="wd-orbit o1"><i /></span><span className="wd-orbit o2"><i /></span><span className="wd-orbit o3"><i /></span>
+              <Phone kind="dash" className="wd-ph" />
+              <div className="chip-float wd-chip c1"><span className="ic star"><Icon name="star" size={14} fill /></span><div><b>4.9 on Google</b><small>150+ UAE clients</small></div></div>
+              <div className="chip-float wd-chip c2"><span className="ic ai"><Icon name="spark" size={14} /></span><div><b>AI inside</b><small>Smart apps</small></div></div>
+            </div>
+            <ul className="wd-col wd-r">
+              {WB.slice(2).map((x, i) => (
+                <li key={x.t} data-reveal style={{ '--d': `${i * 90 + 90}ms` }}>
+                  <span className="wd-ic"><DuoIcon name={x.ic} size={38} /></span>
+                  <div><h3>{x.t}</h3><p>{x.d}</p></div>
+                  <i className="wd-link" aria-hidden="true" />
+                </li>
+              ))}
+            </ul>
+          </div>
+          <ul className="wd-stats">
+            {WB_STATS.map(([b, l]) => <li key={l}><b>{b}</b><span>{l}</span></li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const RAIL = [['#top', 'Home'], ['#clients', 'Trusted by'], ['#services', 'What we do'], ['.pin-wrap', 'Platforms'], ['#work', 'Our work'], ['#solutions', 'Solutions'], ['#process', 'How we work'], ['#industries', 'Industries'], ['#insights', 'Insights'], ['#choose', 'Why DeviceBee'], ['#faq', 'FAQ'], ['.cta-band', 'Let’s talk']];
 
 const RAIL_COLORS = [[39, 39, 128], [43, 155, 230], [255, 255, 255], [30, 123, 255]];
 const mixc = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
@@ -487,8 +541,8 @@ export default function App() {
       <Solutions />
       <Process />
       <Industries />
-      <Why />
       <Insights />
+      <WhyBento />
       <Faq />
       <Connect />
       </div>
