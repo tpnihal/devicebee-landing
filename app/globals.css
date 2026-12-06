@@ -1351,3 +1351,23 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
 @media (prefers-reduced-motion: reduce) { .wy-tags li:first-child::before { animation: none; } }
 .wy-card::before { background: none; border: 1px solid currentColor; opacity: .2; }
 .wy-card:hover::before { opacity: .5; }
+
+/* Solutions tabs: full-height dark rail with numbered rows */
+@media (min-width: 1001px) {
+  .sol-grid { align-items: stretch; }
+  .sol-tabs { position: relative; top: auto; counter-reset: st; grid-auto-rows: 1fr; gap: 0; padding: 10px; border: 0; border-radius: 30px; overflow: hidden; isolation: isolate; background: radial-gradient(420px 260px at 100% 0%, rgba(43,155,230,.55), transparent 65%), linear-gradient(160deg, #14144f, #272780 60%, #1e4fc0); box-shadow: 0 30px 60px -30px rgba(39,39,128,.6); }
+  .sol-tabs::after { content: ''; position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px); background-size: 34px 34px; -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%); mask-image: linear-gradient(180deg, #000, transparent 85%); }
+  .sol-tab { position: relative; counter-increment: st; align-items: center; padding: 0 22px 0 26px; border-radius: 20px; border-bottom: 1px solid rgba(255,255,255,.12); }
+  .sol-tab:last-child { border-bottom-color: transparent; }
+  .sol-tab::before { content: '0' counter(st); position: absolute; right: 20px; top: 16px; font-family: var(--display); font-size: 12px; font-weight: 700; letter-spacing: .14em; color: rgba(255,255,255,.4); }
+  .sol-tab b { color: rgba(255,255,255,.78); font-size: 19px; }
+  .sol-tab small { color: rgba(255,255,255,.58); }
+  .sol-tab:hover { background: rgba(255,255,255,.07); }
+  .sol-tab.on { transform: none; background: linear-gradient(90deg, rgba(255,255,255,.2), rgba(255,255,255,.05)); border-bottom-color: transparent; box-shadow: inset 3px 0 0 #8fd3ff; }
+  .sol-tab.on b { color: #fff; } .sol-tab.on small { color: #cfe6ff; } .sol-tab.on::before { color: #8fd3ff; }
+  .sol-tab:not(.on) .duo { opacity: .75; filter: none; }
+}
+@media (max-width: 1000px) {
+  .sol-tabs { background: linear-gradient(135deg, #14144f, #272780); border: 0; }
+  .sol-tab b { color: rgba(255,255,255,.8); } .sol-tab.on { background: rgba(255,255,255,.18); } .sol-tab.on b { color: #fff; }
+}
