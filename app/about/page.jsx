@@ -1,4 +1,4 @@
-import { AboutPage } from '../../components/InfoPages.jsx';
+import { AboutPage } from '../../components/AboutPage.jsx';
 import { SITE_URL } from '../../components/data.js';
 
 export const metadata = {
