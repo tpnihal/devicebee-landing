@@ -1,4 +1,4 @@
-:HL["/_next/static/chunks/2i4cwbu94s76_.css","style"]
+:HL["/_next/static/chunks/2k_za1anbo4gj.css","style"]
 :HL["/_next/static/chunks/1vmm5cms6z667.css","style"]
 :HL["/_next/static/media/bc8ed407dc77c57a-s.p.1hey5yyym6mz_.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
@@ -6,4 +6,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"mobile-app-development","s":[]},"h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"services","h":262240,"c":"$Q2"}]]
-0:{"b":"agEW-w7m2ngU7kGU2cshP","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"cwdu6QE6cR9gLqEP0sCNc","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
