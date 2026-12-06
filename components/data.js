@@ -73,13 +73,13 @@ export const faqs = [
 ];
 
 export const blogs = [
-  { tag: 'MVP', title: 'MVP Development in Dubai: Cost, Timeline & Essential Features', date: 'November 27, 2026', read: '7 min read', href: '#' },
-  { tag: 'Abu Dhabi', title: 'Taxi App Development Company in Abu Dhabi', date: 'October 6, 2026', read: '7 min read', href: '#' },
-  { tag: 'AI', title: 'AI App Development in Abu Dhabi: Use Cases, Features, Cost & Process', date: 'October 5, 2026', read: '7 min read', href: '#' },
+  { tag: 'MVP', title: 'MVP Development in Dubai: Cost, Timeline & Essential Features', date: 'November 27, 2026', read: '7 min read', href: '/blog/mvp-development-dubai-cost-timeline-features/' },
+  { tag: 'Abu Dhabi', title: 'Taxi App Development Company in Abu Dhabi', date: 'October 6, 2026', read: '7 min read', href: '/blog/taxi-app-development-company-abu-dhabi/' },
+  { tag: 'AI', title: 'AI App Development in Abu Dhabi: Use Cases, Features, Cost & Process', date: 'October 5, 2026', read: '7 min read', href: '/blog/ai-app-development-abu-dhabi/' },
 ];
 
 export const footerCols = [
-  { title: 'Company', links: [['About Us', '/#why'], ['Projects', '/projects/'], ['Blog', '/#insights'], ['Contact Us', '#contact'], ['Services', '/services/']] },
+  { title: 'Company', links: [['About Us', '/about/'], ['Projects', '/projects/'], ['Blog', '/blog/'], ['Contact Us', '/contact/'], ['Services', '/services/']] },
   { title: 'Services', links: [['Mobile App Development', '/services/mobile-app-development/'], ['Cross-platform Apps', '/services/cross-platform-apps/'], ['Web Development', '/services/web-development/'], ['AI & Automation', '/services/ai-automation/'], ['UI/UX Design', '/services/ui-ux-design/']] },
   { title: 'Solutions', links: [['App Development in the UAE', '/services/app-development-company-uae/'], ['Apps in Abu Dhabi', '/services/mobile-app-development-abu-dhabi/'], ['AI Development in Dubai', '/services/ai-development-company-dubai/']] },
 ];

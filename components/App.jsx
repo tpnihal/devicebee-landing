@@ -299,7 +299,7 @@ function Insights() {
       <div className="wrap">
         <div className="head-row">
           <Head kicker="Latest insights" title={<>Guides for building <em>apps in the UAE.</em></>} />
-          <a className="link-more" href="#" data-reveal>All articles <Icon name="arrow" size={16} /></a>
+          <a className="link-more" href="/blog/" data-reveal>All articles <Icon name="arrow" size={16} /></a>
         </div>
         <div className="blog-row">
           {blogs.map((b, i) => (

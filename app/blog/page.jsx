@@ -1,0 +1,15 @@
+import { BlogIndex } from '../../components/InfoPages.jsx';
+import { SITE_URL } from '../../components/data.js';
+
+export const metadata = {
+  title: 'App Development Blog: Guides for Dubai & Abu Dhabi | DeviceBee',
+  description: 'Guides on mobile app development, MVPs and AI for businesses in Dubai, Abu Dhabi and the UAE, written by the DeviceBee team.',
+  alternates: { canonical: '/blog/' },
+};
+
+export default function Page() {
+  const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+    { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}/blog/` } ] };
+  return (<><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} /><BlogIndex /></>);
+}

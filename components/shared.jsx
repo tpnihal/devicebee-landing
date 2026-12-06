@@ -259,10 +259,10 @@ export function useStack() {
 /* ---------- header with hover mega menus ---------- */
 const MENU = [
   { label: 'Services', href: '/services/', mega: 'services' },
-  { label: 'About', href: '/#why' },
+  { label: 'About', href: '/about/' },
   { label: 'Projects', href: '/projects/', mega: 'projects' },
-  { label: 'Blog', href: '/#insights' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Blog', href: '/blog/' },
+  { label: 'Contact', href: '/contact/' },
 ];
 
 export function Header({ active = '' }) {
