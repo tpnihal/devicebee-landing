@@ -1046,23 +1046,22 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
 .section.soft + .cta-band { padding-top: 8px; }
 /* Why us: tall capsule rail, the active capsule expands to reveal the story */
 .why-rail { display: flex; gap: 14px; height: 330px; margin-top: 8px; }
-.wr-item { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 120px; padding: 30px 26px; display: flex; flex-direction: column; align-items: center; background: #fff; border: 1px solid var(--line); box-shadow: 0 18px 40px -26px rgba(39,39,128,.4); cursor: default; outline: none; transition: flex-grow .7s var(--ease), background .5s, border-radius .7s var(--ease), box-shadow .5s; }
+.wr-item { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 26px; padding: 34px 24px; display: flex; flex-direction: column; align-items: center; background: #fff; border: 1px solid #e3ecf8; box-shadow: 0 1px 2px rgba(20,30,80,.04); cursor: default; outline: none; transition: flex-grow .7s var(--ease), background .5s, border-radius .7s var(--ease), box-shadow .5s; }
 .wr-item:first-child { flex-grow: 3.2; }
 .why-rail:hover .wr-item:first-child:not(:hover), .why-rail:focus-within .wr-item:first-child:not(:focus) { flex-grow: 1; }
-.wr-item:hover, .wr-item:focus { flex-grow: 3.2; background: linear-gradient(160deg, #1b1b66, #272780 55%, #1e7bff 140%); border-color: transparent; box-shadow: 0 30px 60px -28px rgba(39,39,128,.7); }
+.wr-item:hover, .wr-item:focus { flex-grow: 3.2; background: linear-gradient(160deg, #f2f8ff, #dcecff); border-color: #c9ddf6; box-shadow: 0 10px 28px -18px rgba(39,39,128,.25); }
 .wr-item:first-child:not(:hover):not(:focus) { background: #fff; }
-.why-rail:not(:hover):not(:focus-within) .wr-item:first-child { background: linear-gradient(160deg, #1b1b66, #272780 55%, #1e7bff 140%); border-color: transparent; box-shadow: 0 30px 60px -28px rgba(39,39,128,.7); }
+.why-rail:not(:hover):not(:focus-within) .wr-item:first-child { background: linear-gradient(160deg, #f2f8ff, #dcecff); border-color: #c9ddf6; box-shadow: 0 10px 28px -18px rgba(39,39,128,.25); }
 .wr-n { position: absolute; top: 22px; font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: .08em; color: var(--muted); transition: color .4s; }
-.wr-ic { margin-top: 38px; flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; color: #fff; background: var(--grad); box-shadow: 0 14px 26px -12px rgba(30,123,255,.7); transition: transform .6s var(--ease); }
-.wr-item:hover .wr-ic, .wr-item:focus .wr-ic { transform: scale(1.1) rotate(-8deg); background: #fff; color: var(--blue-d); }
-.why-rail:not(:hover):not(:focus-within) .wr-item:first-child .wr-ic { background: #fff; color: var(--blue-d); }
+.wr-ic { margin-top: 38px; flex: none; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 18px; color: #fff; background: var(--grad); box-shadow: 0 8px 18px -10px rgba(30,123,255,.5); transition: transform .6s var(--ease); }
+.wr-item:hover .wr-ic, .wr-item:focus .wr-ic { transform: scale(1.05); }
 .wr-tx { margin-top: 22px; width: 100%; min-width: 260px; text-align: center; }
 .wr-tx h2, .wr-tx h3 { font-size: 19px; line-height: 1.2; color: var(--ink); transition: color .4s; }
 .wr-tx p { max-height: 0; opacity: 0; margin-top: 0; font-size: 15px; overflow: hidden; transition: max-height .6s var(--ease), opacity .4s, margin .4s; }
-.wr-item:hover .wr-tx h2, .wr-item:hover .wr-tx h3, .wr-item:focus .wr-tx h2, .wr-item:focus .wr-tx h3, .wr-item:hover .wr-n, .wr-item:focus .wr-n { color: #fff; }
-.wr-item:hover .wr-tx p, .wr-item:focus .wr-tx p { max-height: 120px; opacity: 1; margin-top: 10px; color: rgba(255,255,255,.82); }
-.why-rail:not(:hover):not(:focus-within) .wr-item:first-child .wr-tx h2, .why-rail:not(:hover):not(:focus-within) .wr-item:first-child .wr-tx h3, .why-rail:not(:hover):not(:focus-within) .wr-item:first-child .wr-n { color: #fff; }
-.why-rail:not(:hover):not(:focus-within) .wr-item:first-child .wr-tx p { max-height: 120px; opacity: 1; margin-top: 10px; color: rgba(255,255,255,.82); }
+.wr-item:hover .wr-tx h2, .wr-item:hover .wr-tx h3, .wr-item:focus .wr-tx h2, .wr-item:focus .wr-tx h3 { color: var(--ink); } .wr-item:hover .wr-n, .wr-item:focus .wr-n { color: var(--blue-d); }
+.wr-item:hover .wr-tx p, .wr-item:focus .wr-tx p { max-height: 120px; opacity: 1; margin-top: 10px; color: var(--body); }
+.why-rail:not(:hover):not(:focus-within) .wr-item:first-child .wr-tx h2, .why-rail:not(:hover):not(:focus-within) .wr-item:first-child .wr-tx h3, .why-rail:not(:hover):not(:focus-within) .wr-item:first-child .wr-n { color: var(--blue-d); }
+.why-rail:not(:hover):not(:focus-within) .wr-item:first-child .wr-tx p { max-height: 120px; opacity: 1; margin-top: 10px; color: var(--body); }
 @media (max-width: 900px) {
   .why-rail { flex-direction: column; height: auto; gap: 10px; }
   .wr-item, .wr-item:first-child, .wr-item:hover, .wr-item:focus { flex: none; border-radius: 28px; padding: 14px 16px; flex-direction: row; align-items: center; gap: 14px; background: #fff; border: 1px solid var(--line); box-shadow: none; text-align: left; }
