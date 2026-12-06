@@ -430,10 +430,40 @@ function Solutions() {
   );
 }
 
+const RAIL = [['#top', 'Home'], ['#clients', 'Trusted by'], ['#services', 'What we do'], ['.pin-wrap', 'Platforms'], ['#work', 'Our work'], ['#solutions', 'Solutions'], ['#process', 'How we work'], ['#why', 'Why DeviceBee'], ['#industries', 'Industries'], ['#insights', 'Insights'], ['#faq', 'FAQ'], ['.cta-band', 'Let’s talk']];
+
+function SectionRail() {
+  const [label, setLabel] = useState('Home');
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const els = RAIL.map(([q, n]) => [document.querySelector(q), n]).filter(([e]) => e);
+    let raf = 0;
+    const upd = () => {
+      raf = 0;
+      const mid = window.innerHeight * 0.45;
+      let cur = null;
+      for (const [e, n] of els) { const r = e.getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) { cur = n; break; } }
+      if (cur) setLabel(cur);
+      setShow(window.scrollY > 240);
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(upd); };
+    upd();
+    window.addEventListener('scroll', on, { passive: true });
+    window.addEventListener('resize', on);
+    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); cancelAnimationFrame(raf); };
+  }, []);
+  return (
+    <div className={`sec-rail${show ? ' on' : ''}`} aria-hidden="true">
+      <span key={label} className="sr-label">{label}</span>
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <Shell active="Home">
       <div className="home">
+      <SectionRail />
       <Hero />
       <Clients />
       <Stats />
