@@ -1373,3 +1373,20 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
 }
 .ind-top h3 a { color: inherit; background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size .35s var(--ease); }
 .ind-top h3 a:hover, .ind-top h3 a:focus-visible { background-size: 100% 2px; }
+
+/* Solutions: neat light panel, regular radius (overrides dark rail) */
+.sol-tabs { background: #fff !important; border: 1px solid var(--line) !important; border-radius: 14px !important; box-shadow: var(--sh) !important; padding: 8px !important; gap: 4px !important; overflow: visible !important; }
+.sol-tabs::after { display: none !important; }
+.sol-tab { border-radius: 10px !important; border-bottom: 0 !important; box-shadow: none !important; padding: 14px 16px !important; }
+.sol-tab::before { display: none !important; }
+.sol-tab b { color: #5d6a99 !important; font-size: 17px !important; }
+.sol-tab small { color: var(--muted) !important; }
+.sol-tab:hover { background: #f4f9ff !important; }
+.sol-tab.on { background: #eef6ff !important; box-shadow: inset 3px 0 0 var(--blue) !important; transform: none !important; }
+.sol-tab.on b { color: var(--navy) !important; } .sol-tab.on small { color: #4a5a8a !important; }
+.sol-tab:not(.on) .duo { opacity: .7; }
+.sol-ti { width: 44px !important; height: 44px !important; border-radius: 10px !important; }
+.sol-panel { border-radius: 14px !important; }
+.sol-feats li span { border-radius: 10px !important; }
+.sol-tools { border-radius: 12px !important; }
+.sol-go { border-radius: 12px !important; }
