@@ -1,8 +1,8 @@
-:HL["/_next/static/chunks/1pogrjgguwz68.css","style"]
+:HL["/_next/static/chunks/1ryunh9pn3qhi.css","style"]
 :HL["/_next/static/chunks/1vmm5cms6z667.css","style"]
 :HL["/_next/static/media/bc8ed407dc77c57a-s.p.1hey5yyym6mz_.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/devicebee-logo.png","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"contact","h":96,"c":"$Q2"}]]
-0:{"b":"o6HVyOSSB5HTGeedFPHXS","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"eR3Cv1IipM3q81wXuB8CC","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
