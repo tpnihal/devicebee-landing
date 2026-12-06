@@ -131,6 +131,24 @@ export function Phone({ kind, className = '' }) {
   );
 }
 
+export function WhyRail({ items, level = 'h3' }) {
+  const H = level;
+  return (
+    <div className="why-rail" data-reveal>
+      {items.map((r, i) => (
+        <article key={r.title} className="wr-item" tabIndex={0} style={{ '--i': i }}>
+          <span className="wr-n" aria-hidden="true">0{i + 1}</span>
+          <span className="wr-ic"><Icon name={r.icon} size={26} /></span>
+          <div className="wr-tx">
+            <H>{r.title}</H>
+            <p>{r.text}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}
+
 export function Head({ kicker, title, text, center }) {
   return (
     <div className={`head${center ? ' center' : ''}`}>

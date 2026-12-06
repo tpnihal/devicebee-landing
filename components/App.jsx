@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Icon from './Icon.jsx';
-import { Shell, Phone, Head, Faq, Connect } from './shared.jsx';
+import { Shell, Phone, Head, Faq, Connect, WhyRail } from './shared.jsx';
 import { serviceList, clientLogos } from './content.js';
 import {
   PHONE, PHONE_LINK, WHATSAPP, SITE, nav, stats, clients, services, work, process,
@@ -269,15 +269,7 @@ function Why() {
     <section className="section" id="why">
       <div className="wrap">
         <Head center kicker="Why DeviceBee" title={<>A Dubai app development team you can <em>meet, trust and grow with.</em></>} />
-        <div className="why-grid">
-          {reasons.map((r, i) => (
-            <div key={r.title} className="why-card" data-spot data-reveal style={{ '--d': `${i * 80}ms` }}>
-              <span className="b-icon"><Icon name={r.icon} size={24} /></span>
-              <h3>{r.title}</h3>
-              <p>{r.text}</p>
-            </div>
-          ))}
-        </div>
+        <WhyRail items={reasons} level="h3" />
         <div className="trust-row" data-reveal>
           <div><b>4.9</b><span className="stars">★★★★★</span><small>Google reviews</small></div>
           <div><b>4.7</b><span className="stars">★★★★★</span><small>Clutch</small></div>

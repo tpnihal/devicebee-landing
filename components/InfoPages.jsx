@@ -1,7 +1,7 @@
 'use client';
 
 import Icon from './Icon.jsx';
-import { Shell, Head, Faq, Contact, Connect } from './shared.jsx';
+import { Shell, Head, Faq, Contact, Connect, WhyRail } from './shared.jsx';
 import { stats, reasons, industries, process, PHONE, PHONE_LINK, WHATSAPP } from './data.js';
 import { posts } from './blogData.js';
 
@@ -32,15 +32,7 @@ export function AboutPage() {
       <section className="section soft">
         <div className="wrap">
           <Head center kicker="Why DeviceBee" title={<>Why teams in the UAE <em>choose us.</em></>} />
-          <div className="why-grid">
-            {reasons.map((r, i) => (
-              <div key={r.title} className="why-card" data-spot data-reveal style={{ '--d': `${i * 80}ms` }}>
-                <span className="b-icon"><Icon name={r.icon} size={24} /></span>
-                <h2>{r.title}</h2>
-                <p>{r.text}</p>
-              </div>
-            ))}
-          </div>
+          <WhyRail items={reasons} level="h2" />
         </div>
       </section>
       <section className="section">
