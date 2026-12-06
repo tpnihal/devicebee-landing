@@ -1106,10 +1106,12 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
 @media (min-width: 1440px) { html { zoom: 1.13; } }
 
 /* hero -> clients -> trust band: melts into the dark navy of the CTA block */
-.home .clients { position: relative; isolation: isolate; background: none; padding-top: 120px; }
-.home .clients::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, #1b1b66 0, #272780 55%, #1e3fa8 100%); -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 140px); mask-image: linear-gradient(180deg, transparent 0, #000 140px); opacity: clamp(0, calc((var(--p, 0) - .1) * 5), 1); }
+.home .clients { position: relative; isolation: isolate; background: none; padding-top: 150px; }
+.home .clients::before, .home .clients::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; -webkit-mask-image: radial-gradient(130% 100% at 50% 100%, #000 62%, transparent 78%); mask-image: radial-gradient(130% 100% at 50% 100%, #000 62%, transparent 78%); opacity: clamp(0, calc((var(--p, 0) - .1) * 5), 1); }
+.home .clients::before { background: radial-gradient(560px 300px at 82% 28%, rgba(43,155,230,.5), transparent 70%), radial-gradient(520px 320px at 8% 62%, rgba(30,123,255,.38), transparent 70%), linear-gradient(180deg, #1b1b66 0, #272780 55%, #1e3fa8 100%); }
+.home .clients::after { background-image: radial-gradient(rgba(255,255,255,.2) 1.2px, transparent 1.6px), linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 28px 28px, 84px 84px, 84px 84px; background-position: 0 calc(var(--p, 0) * -90px), 0 calc(var(--p, 0) * -45px), 0 0; }
 .home .clients .eyebrow, .home .clients .marquee { opacity: clamp(.1, calc((var(--p, 0) - .08) * 5), 1); }
-@media (prefers-reduced-motion: reduce) { .home .clients::before, .home .clients .eyebrow, .home .clients .marquee { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .home .clients::before, .home .clients::after, .home .clients .eyebrow, .home .clients .marquee { opacity: 1; } }
 .home .clients .eyebrow { color: #cfe6ff; }
 .home .marquee.logos li { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.16); }
 .home .logo-m { background: #fff; opacity: .92; }
