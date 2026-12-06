@@ -1,8 +1,8 @@
-:HL["/_next/static/chunks/3mbmfwrz4edqh.css","style"]
+:HL["/_next/static/chunks/3zn7xrhjjsxx1.css","style"]
 :HL["/_next/static/media/bc8ed407dc77c57a-s.p.1hey5yyym6mz_.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/devicebee-logo.png","image"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"enterprise-software","s":[]},"h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"services","h":262240,"c":"$Q2"}]]
-0:{"b":"E2h7c0MJKCREngH5I1cec","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"h3b5JbO9XSS7aNpUYYtS4","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
