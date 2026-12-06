@@ -1044,3 +1044,26 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
 .cta-band { background: #fff; }
 .section.soft + .cta-band, .contact + .cta-band { background: linear-gradient(180deg, #eef6ff 0%, #fff 90%); }
 .section.soft + .cta-band { padding-top: 8px; }
+/* Tools: light floating pill cloud around the DeviceBee mark */
+.tcloud { position: relative; height: 440px; margin-top: 24px; }
+.tcloud ul { list-style: none; margin: 0; padding: 0; }
+.tcloud li { position: absolute; left: var(--x); top: var(--y); translate: -50% -50%; display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; border-radius: 999px; font-weight: 700; color: var(--navy); animation: tfloat var(--f, 6s) ease-in-out var(--fd, 0s) infinite; }
+.tcloud .tp-lg { padding: 15px 28px 15px 20px; font-size: 19px; background: #fff; border: 1px solid #d7e5fb; box-shadow: 0 18px 36px -18px rgba(39,39,128,.35); }
+.tcloud .tp-md { padding: 11px 22px 11px 16px; font-size: 16px; background: rgba(255,255,255,.7); border: 1px solid #cfe0fb; }
+.tcloud .tp-sm { padding: 8px 16px 8px 12px; font-size: 14px; background: transparent; border: 1px solid #c3d8f7; color: #4b5478; }
+.tcloud .tp-sm .tech-mark { width: 18px; height: 18px; }
+.tcloud li:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+.tcloud li:hover .tech-mark { filter: brightness(0) invert(1); }
+.tc-orb { position: absolute; left: 50%; top: 52%; translate: -50% -50%; width: 150px; height: 150px; display: grid; place-items: center; }
+.tc-orb i { position: absolute; inset: 0; border-radius: 50%; border: 1px dashed #b6d0f5; animation: tspin 40s linear infinite; }
+.tc-orb i + i { inset: 22px; border-color: rgba(43,155,230,.45); animation-direction: reverse; animation-duration: 28s; }
+.tc-orb img { position: relative; width: 44px; height: 44px; filter: drop-shadow(0 10px 18px rgba(30,123,255,.35)); }
+@keyframes tfloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes tspin { to { transform: rotate(360deg); } }
+@media (max-width: 800px) {
+  .tcloud { height: auto; margin-top: 8px; }
+  .tc-orb { display: none; }
+  .tcloud ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .tcloud li { position: static; translate: none; animation: none; padding: 9px 16px 9px 12px !important; font-size: 14px !important; background: #fff !important; border: 1px solid #d7e5fb !important; color: var(--navy) !important; }
+}
+@media (prefers-reduced-motion: reduce) { .tcloud li, .tc-orb i { animation: none; } }
