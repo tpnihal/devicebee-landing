@@ -1,4 +1,4 @@
-import { ContactPage } from '../../components/InfoPages.jsx';
+import { ContactPage } from '../../components/ContactPage.jsx';
 import { SITE_URL, PHONE } from '../../components/data.js';
 
 export const metadata = {
