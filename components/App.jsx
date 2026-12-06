@@ -287,9 +287,50 @@ function Why() {
           <div><b>UAE</b><span className="ok">Licensed &amp; registered</span><small>Local company</small></div>
           <div><b>13+</b><span className="ok">Years</span><small>Building in Dubai</small></div>
         </div>
-        <div className="industries" data-reveal>
-          <p>Industries we serve</p>
-          <ul>{industries.map((n) => <li key={n}>{n}</li>)}</ul>
+      </div>
+    </section>
+  );
+}
+
+const IND = [
+  { t: 'Healthcare', ic: 'shield', tags: ['Appointment Booking', 'Telemedicine', 'Patient Records', 'AI Analytics'] },
+  { t: 'Finance', ic: 'chart', tags: ['Digital Wallets', 'Payments & Banking', 'Fraud Alerts', 'Dashboards'] },
+  { t: 'Restaurant', ic: 'cart', tags: ['Online Ordering', 'Table Reservations', 'Loyalty Programs', 'Menu Management'] },
+  { t: 'eCommerce', ic: 'grid', tags: ['Online Storefronts', 'Marketplaces', 'Inventory Sync', 'Secure Checkout'] },
+  { t: 'Logistics', ic: 'rocket', tags: ['Fleet Tracking', 'Delivery Apps', 'Route Optimization', 'Driver Apps'] },
+  { t: 'Real Estate', ic: 'globe', tags: ['Property Listings', 'Virtual Tours', 'CRM & Leads', 'Tenant Portals'] },
+];
+
+function Industries() {
+  const tr = useRef(null);
+  const [pg, setPg] = useState({ x: 0, w: 30 });
+  const upd = () => {
+    const el = tr.current; if (!el) return;
+    const max = Math.max(1, el.scrollWidth - el.clientWidth);
+    const w = Math.min(100, (el.clientWidth / el.scrollWidth) * 100);
+    setPg({ w, x: (el.scrollLeft / max) * (100 - w) });
+  };
+  useEffect(() => { upd(); window.addEventListener('resize', upd); return () => window.removeEventListener('resize', upd); }, []);
+  const go = (d) => { const el = tr.current; if (!el) return; const c = el.querySelector('li'); el.scrollBy({ left: d * (c ? c.offsetWidth + 20 : 360), behavior: 'smooth' }); };
+  return (
+    <section className="section ind" id="industries" aria-label="Industries we build for">
+      <div className="wrap">
+        <Head kicker="Industries" title={<>Mobile apps and AI built for <em>every industry in the UAE.</em></>} text="From hospitals and banks to restaurants, shops and fleets, we build app and software solutions around how your industry really works." />
+      </div>
+      <div className="ind-wrap">
+        <ul className="ind-track" ref={tr} onScroll={upd} tabIndex={0} aria-label="Industry cards, scroll sideways">
+          {IND.map((x, i) => (
+            <li key={x.t} className={`ind-card ic-${i % 3}`}>
+              <span className="ind-art" aria-hidden="true"><DuoIcon name={x.ic} size={200} /></span>
+              <div className="ind-top"><h3>{x.t}</h3><a href="#contact" className="ind-go" aria-label={`Start a ${x.t} project`}><Icon name="arrow" size={18} /></a></div>
+              <ul className="ind-tags">{x.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+            </li>
+          ))}
+        </ul>
+        <div className="ind-ctrl">
+          <button type="button" onClick={() => go(-1)} aria-label="Previous industries"><Icon name="arrow" size={18} /></button>
+          <button type="button" className="nx" onClick={() => go(1)} aria-label="Next industries"><Icon name="arrow" size={18} /></button>
+          <span className="ind-bar" aria-hidden="true"><i style={{ width: `${pg.w}%`, left: `${pg.x}%` }} /></span>
         </div>
       </div>
     </section>
@@ -402,6 +443,7 @@ export default function App() {
       <Solutions />
       <Process />
       <Why />
+      <Industries />
       <Insights />
       <Faq />
       <Connect />
