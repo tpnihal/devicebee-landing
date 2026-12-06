@@ -72,7 +72,7 @@ export function ContactPage() {
       <section className="section">
         <div className="wrap">
           <ul className="contact-cards">
-            <li data-reveal><span className="b-icon"><Icon name="phone" size={22} /></span><h2>Call us</h2><a href={PHONE_LINK}>{PHONE}</a></li>
+            <li data-reveal><span className="b-icon"><Icon name="call" size={22} /></span><h2>Call us</h2><a href={PHONE_LINK}>{PHONE}</a></li>
             <li data-reveal style={{ '--d': '80ms' }}><span className="b-icon"><Icon name="chat" size={22} /></span><h2>WhatsApp</h2><a href={WHATSAPP} rel="noopener">Chat with our team</a></li>
             <li data-reveal style={{ '--d': '160ms' }}><span className="b-icon"><Icon name="pin" size={22} /></span><h2>Visit us</h2><p>Office 817, Building 5, Dubai Outsource City, Dubai, UAE</p></li>
           </ul>
