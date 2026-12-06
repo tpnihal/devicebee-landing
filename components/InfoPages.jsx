@@ -24,9 +24,15 @@ export function AboutPage() {
         lead="DeviceBee is a licensed UAE app development company with 13+ years of experience. We design and build mobile, web and AI products for startups, enterprises and government in Dubai, Abu Dhabi and across the UAE." />
       <section className="section">
         <div className="wrap">
-          <ul className="about-stats">
-            {stats.map((s, i) => <li key={s.label}><span className="as-i"><Icon name={['rocket', 'users', 'clock', 'star'][i]} size={20} /></span><b>{s.value}{s.suffix}</b><span>{s.label}</span></li>)}
-          </ul>
+          <div className="ab-stats">
+            <h2 className="ab-h">Building apps <span>for 150+ UAE</span> businesses, <span>since 2013</span></h2>
+            <div className="ab-big"><b>700+</b><p><i><Icon name="rocket" size={18} /></i>Apps and digital products delivered</p></div>
+            <ul className="ab-row">
+              {[['users', '150+', 'Happy clients across the UAE'], ['clock', '13+', 'Years in the UAE'], ['star', '4.9/5', 'Rated on Google'], ['badge', '4.7/5', 'Rated on Clutch']].map(([ic, v, l]) => (
+                <li key={v}><b>{v}</b><p><i><Icon name={ic} size={18} /></i>{l}</p></li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
       <section className="section soft">

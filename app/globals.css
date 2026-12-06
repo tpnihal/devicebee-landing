@@ -1402,3 +1402,22 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
 
 /* Insights now sits after FAQ, before the CTA: fade soft -> white so seams stay clean */
 #insights.section.soft { background: linear-gradient(180deg, #fff 0%, #f4f9ff 35%, #f4f9ff 70%, #fff 100%); }
+
+/* About: stats panel */
+.ab-stats { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; padding: clamp(28px, 4vw, 56px); border-radius: 24px; background: #fff; border: 1px solid var(--line); box-shadow: var(--sh); overflow: hidden; isolation: isolate; }
+.ab-stats::before { content: ''; position: absolute; inset: 0; z-index: -1; background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), rgba(39,39,128,.06) calc(25% - 1px) 25%); }
+.ab-h { grid-column: 1 / span 3; font-family: var(--display); font-size: clamp(28px, 3.4vw, 46px); line-height: 1.12; letter-spacing: -.035em; color: var(--ink); align-self: start; max-width: 760px; }
+.ab-h span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ab-stats b { display: block; font-family: var(--display); font-weight: 600; font-size: clamp(44px, 5.6vw, 84px); line-height: 1; letter-spacing: -.04em; color: var(--navy); }
+.ab-big { grid-column: 4; }
+.ab-stats p { display: flex; align-items: flex-start; gap: 12px; margin-top: 22px; font-size: 16px; line-height: 1.45; color: var(--ink); font-weight: 500; }
+.ab-stats i { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(145deg, #e6f2ff, #d3e8ff); color: var(--blue-d); }
+.ab-row { grid-column: 1 / -1; list-style: none; margin: clamp(36px, 5vw, 72px) 0 0; padding: 0; display: grid; grid-template-columns: subgrid; }
+.ab-row li b { font-size: clamp(40px, 4.8vw, 72px); }
+@media (max-width: 900px) {
+  .ab-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+  .ab-stats::before { background: none; }
+  .ab-h { grid-column: 1 / -1; }
+  .ab-big { grid-column: 1 / -1; }
+  .ab-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; margin-top: 8px; }
+}
