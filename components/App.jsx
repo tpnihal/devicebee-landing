@@ -431,53 +431,37 @@ function Solutions() {
 }
 
 const WB = [
-  { t: 'Local Dubai team', d: 'A licensed UAE company in Dubai Outsource City. Meet us in person, in your time zone.', ic: 'pin' },
-  { t: 'Skilled & certified', d: 'Senior designers, engineers and QA who have shipped apps for enterprise and government.', ic: 'shield' },
-  { t: 'On-time delivery', d: 'Clear milestones and fixed timelines. We value your launch date as much as you do.', ic: 'clock' },
-  { t: 'Support that stays', d: 'Maintenance, monitoring and updates after launch, so your app keeps getting better.', ic: 'heart' },
+  { n: '01', t: 'Local Dubai team', d: 'A licensed UAE company in Dubai Outsource City. Meet us in person, in your time zone.', ic: 'pin', tags: ['Licensed in UAE', 'Dubai office', 'Same time zone'], tone: 'navy', wide: 1, href: '/about/' },
+  { n: '02', t: 'Skilled & certified', d: 'Senior designers, engineers and QA who have shipped apps for enterprise and government.', ic: 'shield', tags: ['Senior engineers', 'QA tested'], tone: 'white', href: '/about/' },
+  { n: '03', t: 'On-time delivery', d: 'Clear milestones and fixed timelines. We value your launch date as much as you do.', ic: 'clock', tags: ['Fixed timelines', 'Biweekly demos'], tone: 'sky', href: '/services/mobile-app-development/' },
+  { n: '04', t: 'Support that stays', d: 'Maintenance, monitoring and updates after launch, so your app keeps getting better.', ic: 'heart', tags: ['Monitoring', 'Updates', 'Priority support'], tone: 'ice', wide: 1, href: '#contact' },
 ];
-const WB_STATS = [['4.9', 'Google rating'], ['4.7', 'Clutch rating'], ['13+', 'Years in Dubai'], ['700+', 'Projects delivered']];
+const WB_STATS = [['4.9', 'Google'], ['4.7', 'Clutch'], ['13+', 'Years'], ['700+', 'Projects']];
 
 function WhyBento() {
   return (
-    <section className="section wd" id="choose" aria-label="Why DeviceBee">
+    <section className="section wy" id="choose" aria-label="Why DeviceBee">
       <div className="wrap">
-        <div className="wd-panel">
-          <div className="wd-bg" aria-hidden="true" />
-          <div className="wd-head">
+        <div className="wy-top">
+          <div className="head">
             <p className="eyebrow" data-reveal>Why DeviceBee</p>
             <h2 data-reveal style={{ '--d': '80ms' }}>Why Dubai teams choose <em>DeviceBee for app development.</em></h2>
-            <p className="sub" data-reveal style={{ '--d': '160ms' }}>A local team, a clear process and smart technology, so your app launches on time and keeps growing.</p>
           </div>
-          <div className="wd-stage">
-            <ul className="wd-col wd-l">
-              {WB.slice(0, 2).map((x, i) => (
-                <li key={x.t} data-reveal style={{ '--d': `${i * 90}ms` }}>
-                  <span className="wd-ic"><DuoIcon name={x.ic} size={38} /></span>
-                  <div><h3>{x.t}</h3><p>{x.d}</p></div>
-                  <i className="wd-link" aria-hidden="true" />
-                </li>
-              ))}
-            </ul>
-            <div className="wd-core" aria-hidden="true">
-              <span className="wd-orbit o1"><i /></span><span className="wd-orbit o2"><i /></span><span className="wd-orbit o3"><i /></span>
-              <Phone kind="dash" className="wd-ph" />
-              <div className="chip-float wd-chip c1"><span className="ic star"><Icon name="star" size={14} fill /></span><div><b>4.9 on Google</b><small>150+ UAE clients</small></div></div>
-              <div className="chip-float wd-chip c2"><span className="ic ai"><Icon name="spark" size={14} /></span><div><b>AI inside</b><small>Smart apps</small></div></div>
-            </div>
-            <ul className="wd-col wd-r">
-              {WB.slice(2).map((x, i) => (
-                <li key={x.t} data-reveal style={{ '--d': `${i * 90 + 90}ms` }}>
-                  <span className="wd-ic"><DuoIcon name={x.ic} size={38} /></span>
-                  <div><h3>{x.t}</h3><p>{x.d}</p></div>
-                  <i className="wd-link" aria-hidden="true" />
-                </li>
-              ))}
-            </ul>
-          </div>
-          <ul className="wd-stats">
+          <ul className="wy-stats" data-reveal>
             {WB_STATS.map(([b, l]) => <li key={l}><b>{b}</b><span>{l}</span></li>)}
           </ul>
+        </div>
+        <div className="wy-grid" data-progress>
+          {WB.map((x, i) => (
+            <a key={x.t} href={x.href} data-spot className={`wy-card t-${x.tone}${x.wide ? ' wide' : ''}`} data-reveal style={{ '--d': `${i * 70}ms` }}>
+              <span className="wy-n" aria-hidden="true">{x.n}</span>
+              <span className="wy-ic"><DuoIcon name={x.ic} size={42} /></span>
+              <span className="wy-go" aria-hidden="true"><Icon name="arrow" size={16} /></span>
+              <h3>{x.t}</h3>
+              <p>{x.d}</p>
+              <ul className="wy-tags">{x.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+            </a>
+          ))}
         </div>
       </div>
     </section>
