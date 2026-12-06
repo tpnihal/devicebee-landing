@@ -1317,3 +1317,18 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
 .wy-card.t-white p, .wy-card.t-ice p { color: #3e4a73; }
 .wy-card.t-white .wy-tags li, .wy-card.t-ice .wy-tags li { background: rgba(255,255,255,.8); border-color: #a9c9f0; color: var(--navy); }
 .wy-card.t-sky .wy-ic { box-shadow: 0 18px 34px -16px rgba(6,30,100,.6); }
+
+/* Why DeviceBee: more compact cards */
+@media (min-width: 701px) {
+  .wy-grid { gap: 14px; }
+  .wy-card { min-height: 250px; padding: 24px 26px; border-radius: 26px; }
+  .wy-ic { width: 56px; height: 56px; border-radius: 18px; }
+  .wy-ic svg { width: 32px; height: 32px; }
+  .wy-go { top: 24px; right: 26px; width: 34px; height: 34px; }
+  .wy-card h3 { font-size: clamp(22px, 2vw, 28px); padding-top: 18px; }
+  .wy-card p { font-size: 15px; margin-top: 8px; line-height: 1.55; }
+  .wy-tags { margin-top: 14px; gap: 6px; }
+  .wy-tags li { padding: 6px 12px; font-size: 12.5px; }
+  .wy-n { font-size: 130px; bottom: -22px; }
+}
+@media (max-width: 700px) { .wy-card, .wy-card.wide { min-height: 230px; } }
