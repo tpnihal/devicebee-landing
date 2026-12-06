@@ -130,7 +130,7 @@ function Stats() {
 
 function Services() {
   return (
-    <section className="section" id="services">
+    <section className="section" id="services"><span className="sec-mark" aria-hidden="true" />
       <div className="wrap">
         <Head kicker="What we do" title={<>Mobile app and AI development in Dubai, <em>built for what’s next.</em></>} text="From your first app to your next chapter. We design, build and scale digital products for ambitious businesses in Dubai and beyond." />
         <div className="bento">

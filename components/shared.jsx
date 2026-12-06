@@ -448,6 +448,33 @@ export function Counter({ value, suffix, decimals = 0 }) {
   return <span ref={ref}>{n.toFixed(decimals)}{suffix}</span>;
 }
 
+function ChatFab() {
+  const [bubble, setBubble] = useState(false);
+  const [gone, setGone] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setBubble(true), 5000);
+    return () => clearTimeout(t);
+  }, []);
+  const href = `${WHATSAPP}?text=${encodeURIComponent('Hi DeviceBee, I would like to discuss an app project.')}`;
+  return (
+    <div className="chat-fab">
+      {bubble && !gone && (
+        <div className="cf-bubble" role="status">
+          <button type="button" className="cf-x" aria-label="Close message" onClick={() => setGone(true)}>×</button>
+          <b>DeviceBee</b>
+          <span>Hi, got an app idea? Chat with our team on WhatsApp.</span>
+        </div>
+      )}
+      <a className="cf-btn" href={href} target="_blank" rel="noopener" aria-label="Chat with DeviceBee on WhatsApp">
+        <span className="cf-ring" aria-hidden="true" />
+        <img src="/devicebee-icon.png" alt="" width="34" height="34" />
+        <i className="cf-wa" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="#fff"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2Zm5.8 14.1c-.25.7-1.46 1.34-2 1.4-.52.06-1.17.09-1.9-.12a17 17 0 0 1-1.72-.64c-3.03-1.31-5-4.37-5.15-4.57-.15-.2-1.23-1.64-1.23-3.12 0-1.49.78-2.22 1.05-2.52.27-.3.6-.38.8-.38l.57.01c.19.01.43-.07.67.5.25.6.84 2.06.92 2.2.07.16.12.33.02.53-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.3-.13.6.17.3.77 1.27 1.65 2.05 1.13 1 2.09 1.31 2.39 1.46.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.18 1.42Z"/></svg></i>
+        <span className="cf-label">Chat with us</span>
+      </a>
+    </div>
+  );
+}
+
 export function Shell({ active, children }) {
   useReveal();
   useScrollVars();
@@ -472,6 +499,7 @@ export function Shell({ active, children }) {
       <main id="main">{children}</main>
       <Footer />
       <QuoteModal open={quote} onClose={() => setQuote(false)} />
+      <ChatFab />
     </>
   );
 }

@@ -1428,3 +1428,27 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
 @keyframes markIn { from { opacity: 0; } to { opacity: .12; } }
 @media (max-width: 700px) { .hero-mark { top: 78px; width: 56vw; } }
 @media (prefers-reduced-motion: reduce) { .hero-mark { animation: none; } }
+
+/* What we do: same logo-outline watermark as the hero, in the empty top-right corner */
+#services { position: relative; }
+.sec-mark { position: absolute; right: max(4vw, 40px); top: 150px; width: min(500px, 38vw); aspect-ratio: 500 / 131; background: url(/devicebee-mark-outline.png) center / contain no-repeat; opacity: .13; pointer-events: none; }
+@media (max-width: 900px) { .sec-mark { top: 70px; width: 60vw; right: 4vw; opacity: .1; } }
+@media (max-width: 1000px) { .sol-tabs { overflow-x: auto !important; overflow-y: hidden !important; } }
+
+/* Floating WhatsApp chat with the DeviceBee mark */
+.chat-fab { position: fixed; right: 22px; bottom: 22px; z-index: 60; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.cf-btn { position: relative; display: flex; align-items: center; height: 64px; min-width: 64px; padding: 0 15px; border-radius: 32px; background: #fff; border: 1px solid #d6e6fa; box-shadow: 0 18px 40px -14px rgba(39,39,128,.45), 0 4px 12px rgba(39,39,128,.1); transition: transform .35s var(--ease), box-shadow .35s; overflow: visible; }
+.cf-btn img { width: 34px; height: 34px; object-fit: contain; flex: none; }
+.cf-label { max-width: 0; overflow: hidden; white-space: nowrap; font-family: var(--display); font-weight: 600; font-size: 15px; color: var(--navy); transition: max-width .45s var(--ease), margin .45s var(--ease); }
+.cf-btn:hover .cf-label, .cf-btn:focus-visible .cf-label { max-width: 130px; margin-left: 10px; }
+.cf-btn:hover { transform: translateY(-3px); box-shadow: 0 24px 48px -14px rgba(39,39,128,.55), 0 4px 12px rgba(39,39,128,.12); }
+.cf-wa { position: absolute; right: -4px; top: -4px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #25d366; border: 2px solid #fff; }
+.cf-ring { position: absolute; inset: -1px; border-radius: inherit; border: 2px solid rgba(37,211,102,.55); animation: cfPulse 2.4s ease-out infinite; pointer-events: none; }
+@keyframes cfPulse { from { transform: scale(1); opacity: .9; } to { transform: scale(1.35); opacity: 0; } }
+.cf-bubble { position: relative; max-width: 250px; padding: 14px 34px 14px 16px; border-radius: 16px 16px 4px 16px; background: #fff; border: 1px solid #d6e6fa; box-shadow: 0 20px 44px -16px rgba(39,39,128,.4); display: grid; gap: 3px; animation: cfIn .5s var(--ease) both; }
+.cf-bubble b { font-family: var(--display); color: var(--navy); font-size: 14px; }
+.cf-bubble span { font-size: 14px; line-height: 1.45; color: var(--ink); }
+.cf-x { position: absolute; right: 8px; top: 6px; border: 0; background: none; font-size: 20px; line-height: 1; color: #8aa0d6; cursor: pointer; }
+@keyframes cfIn { from { opacity: 0; transform: translateY(10px) scale(.96); } to { opacity: 1; transform: none; } }
+@media (max-width: 900px) { .chat-fab { right: 14px; bottom: 98px; } .cf-btn { height: 56px; min-width: 56px; padding: 0 11px; } .cf-btn img { width: 30px; height: 30px; } .cf-btn:hover .cf-label { max-width: 0; margin: 0; } .cf-bubble { max-width: 220px; } }
+@media (prefers-reduced-motion: reduce) { .cf-ring, .cf-bubble { animation: none; } }
