@@ -1091,3 +1091,16 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
   .qs-card.in-modal .qs-main { padding-top: 54px; }
 }
 @media (prefers-reduced-motion: reduce) { .qs-modal[open] { animation: none; } }
+
+/* home: full-width layout + hero readability (design unchanged) */
+@media (min-width: 1100px) {
+  .wrap { width: min(1680px, 100% - 96px); }
+  .home .hero-grid { grid-template-columns: 1.1fr .9fr; gap: 48px; }
+  .header-pill { width: min(1680px, 100%); }
+  .pin-head { max-width: 1680px; }
+}
+.home .hero-title { font-size: clamp(42px, 5.4vw, 88px); line-height: 1.04; color: var(--ink); }
+.home .hero .lead { font-size: clamp(17px, 1.35vw, 21px); line-height: 1.65; color: #3b4568; max-width: 620px; margin-top: 30px; }
+.home .hero-actions { margin-top: 38px; }
+.home .hero .proof span { color: #4d5878; }
+.home .hero .badge { margin-bottom: 30px; }

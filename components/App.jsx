@@ -313,6 +313,7 @@ function Insights() {
 export default function App() {
   return (
     <Shell active="Home">
+      <div className="home">
       <Hero />
       <Clients />
       <Stats />
@@ -324,6 +325,7 @@ export default function App() {
       <Insights />
       <Faq />
       <Connect />
+      </div>
     </Shell>
   );
 }
