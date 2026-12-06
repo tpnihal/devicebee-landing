@@ -1029,3 +1029,14 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
   .contact-cards h2 { font-size: 16px; }
   .contact-cards a, .contact-cards p { font-size: 14.5px; }
 }
+/* Process steps: clean, borderless horizontal path on desktop (home-timeline style dots) */
+@media (min-width: 1001px) {
+  .steps-row { gap: 16px !important; margin-top: 56px; }
+  .steps-row li, .steps-row li.on { background: none; border: 0; box-shadow: none; padding: 0 10px !important; text-align: center; border-radius: 0; }
+  .steps-row li:hover { transform: none; box-shadow: none; }
+  .steps-row .sr-n { display: grid; place-items: center; width: 56px; height: 56px; margin: 0 auto 22px; border-radius: 18px; font-size: 16px; }
+  .steps-row li.on .sr-n { transform: none; box-shadow: 0 14px 26px -12px rgba(30,123,255,.7); }
+  .steps-row li:not(:last-child)::before, .steps-row li:not(:last-child)::after { top: 26.5px; left: calc(50% + 38px); width: calc(100% - 60px); }
+  .steps-row h3 { font-size: 20px; margin-bottom: 8px; }
+  .steps-row p { font-size: 15px; max-width: 230px; margin-inline: auto; }
+}
