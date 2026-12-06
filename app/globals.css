@@ -1332,3 +1332,22 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
   .wy-n { font-size: 130px; bottom: -22px; }
 }
 @media (max-width: 700px) { .wy-card, .wy-card.wide { min-height: 230px; } }
+
+/* high-tech finish: fine grid lines, corner brackets, glow, live dot */
+.wy-card.t-navy::after, .wy-card.t-sky::after { background-image: linear-gradient(rgba(255,255,255,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.09) 1px, transparent 1px); background-size: 34px 34px; -webkit-mask-image: linear-gradient(200deg, #000, transparent 70%); mask-image: linear-gradient(200deg, #000, transparent 70%); }
+.wy-card.t-white::after, .wy-card.t-ice::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: linear-gradient(rgba(39,39,128,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(39,39,128,.07) 1px, transparent 1px); background-size: 34px 34px; -webkit-mask-image: linear-gradient(200deg, #000, transparent 70%); mask-image: linear-gradient(200deg, #000, transparent 70%); }
+.wy-card::before { content: ''; position: absolute; inset: 12px; z-index: 0; pointer-events: none; border-radius: 16px; opacity: .55; transition: opacity .4s, inset .4s var(--ease);
+  background:
+    linear-gradient(currentColor, currentColor) top left / 16px 1.5px no-repeat, linear-gradient(currentColor, currentColor) top left / 1.5px 16px no-repeat,
+    linear-gradient(currentColor, currentColor) bottom right / 16px 1.5px no-repeat, linear-gradient(currentColor, currentColor) bottom right / 1.5px 16px no-repeat; }
+.wy-card:hover::before { opacity: 1; inset: 9px; }
+.wy-card:hover { box-shadow: 0 0 0 1px rgba(43,155,230,.55), 0 24px 60px -18px rgba(43,155,230,.55); }
+.wy-card > * { position: relative; z-index: 1; }
+.wy-card > .wy-n, .wy-card > .wy-go, .wy-card > .wy-ic { position: absolute; z-index: 1; }
+.wy-card > .wy-ic { top: 24px; left: 26px; }
+.wy-tags li:first-child::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 7px; border-radius: 50%; background: #5be3a6; box-shadow: 0 0 8px #5be3a6; vertical-align: middle; animation: wyPulse 1.8s infinite; }
+@keyframes wyPulse { 50% { opacity: .35; } }
+.wy-stats li { border-color: #bcd7f7; background: linear-gradient(180deg, #fff, #f1f8ff); }
+@media (prefers-reduced-motion: reduce) { .wy-tags li:first-child::before { animation: none; } }
+.wy-card::before { background: none; border: 1px solid currentColor; opacity: .2; }
+.wy-card:hover::before { opacity: .5; }
