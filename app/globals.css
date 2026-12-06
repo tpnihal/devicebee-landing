@@ -386,7 +386,7 @@ details[open] .pm { background: var(--navy); } details[open] .pm::before, detail
 
 /* Footer */
 .footer { padding: 90px 0 30px; background: #fff; border-top: 1px solid var(--line); overflow: hidden; }
-.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; }
+.footer-grid { display: grid; grid-template-columns: 1.8fr repeat(4, 1fr); gap: 32px; }
 .f-brand img { width: 150px; margin-bottom: 18px; }
 .f-brand p { font-size: 14.5px; max-width: 320px; }
 .socials { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
