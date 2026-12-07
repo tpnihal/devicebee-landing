@@ -1841,3 +1841,18 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
 @media (prefers-reduced-motion:reduce){.cta2-orb{animation:none}}
 .cta2 .cta-card h2 .outline{-webkit-text-stroke:0;text-stroke:0;background:linear-gradient(90deg,#bfe6ff,#4fb4f2);-webkit-background-clip:text;background-clip:text;color:transparent}
 @media (max-width:700px){.cta2 .cta-card h2{font-size:clamp(28px,8.6vw,40px)}.cta2 .cta-card h2 .outline{-webkit-text-stroke:0}}
+
+/* blog detail: banner (1920x800) + in-article (16:9) placeholders, same gradients as the cards */
+.post-banner-wrap{margin-top:-30px;position:relative;z-index:2}
+.post-banner,.post-inline{display:block;width:100%;height:auto;border-radius:28px;object-fit:cover}
+.post-ph{position:relative;overflow:hidden;border-radius:28px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:clamp(20px,3.4vw,48px);box-shadow:0 24px 60px -24px rgba(39,39,128,.45)}
+.post-ph.pb{aspect-ratio:1920/800}
+.post-ph.pi{aspect-ratio:16/9;margin:34px 0 8px;border-radius:22px}
+.post-ph i{position:absolute;width:46%;aspect-ratio:1;border-radius:50%;right:-8%;top:-40%;background:rgba(255,255,255,.22)}
+.post-ph i.b{width:28%;right:auto;left:-6%;top:auto;bottom:-45%;background:rgba(255,255,255,.14)}
+.post-ph strong{position:relative;z-index:1;font-family:var(--display);font-weight:800;letter-spacing:-.03em;line-height:1.05;font-size:clamp(20px,3.6vw,46px);max-width:20ch}
+.post-ph.pi strong{font-size:clamp(18px,2.6vw,32px)}
+.post-ph small{position:relative;z-index:1;font-size:12.5px;font-weight:600;opacity:.85;letter-spacing:.02em}
+.post-ph .pp-tag{position:relative;z-index:1;align-self:flex-start;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.2);backdrop-filter:blur(6px)}
+.post-ph.pi,.post-ph.pi~*{max-width:100%}
+@media (max-width:700px){.post-banner-wrap{margin-top:-14px}.post-ph{border-radius:20px}.post-ph.pb{aspect-ratio:16/9}.post-ph small{font-size:11px}}

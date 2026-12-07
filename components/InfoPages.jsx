@@ -99,6 +99,8 @@ export function BlogIndex() {
 export function BlogPost({ slug }) {
   const p = posts.find((x) => x.slug === slug);
   const more = posts.filter((x) => x.slug !== slug);
+  const ci = Math.max(0, posts.findIndex((x) => x.slug === slug)) % 3;
+  const mid = Math.ceil(p.body.length / 2);
   return (
     <Shell active="Blog">
       <section className="s-hero" data-glow>
@@ -109,9 +111,21 @@ export function BlogPost({ slug }) {
           <p className="meta">{p.date} · {p.read} · By DeviceApps team</p>
         </div>
       </section>
+      <div className="wrap post-banner-wrap">
+        {p.banner
+          ? <img className="post-banner" src={p.banner} alt={p.title} width="1920" height="800" />
+          : <div className={`post-ph pb cv-${ci}`} role="img" aria-label={`${p.title} (banner placeholder)`}><i /><i className="b" /><span className="pp-tag">{p.tag}</span><strong>{p.title}</strong><small>Blog banner · 1920 × 800 px</small></div>}
+      </div>
       <section className="section">
         <div className="wrap post-body">
-          {p.body.map(([h, t]) => <div key={h}><h2>{h}</h2><p>{t}</p></div>)}
+          {p.body.map(([h, t], k) => (
+            <div key={h}>
+              {k === mid && (p.inline
+                ? <img className="post-inline" src={p.inline} alt={p.body[k][0]} width="1280" height="720" loading="lazy" />
+                : <div className={`post-ph pi cv-${(ci + 1) % 3}`} role="img" aria-label={`${h} (image placeholder)`}><i /><i className="b" /><strong>{h}</strong><small>In-article image · 16:9 (1280 × 720 px)</small></div>)}
+              <h2>{h}</h2><p>{t}</p>
+            </div>
+          ))}
           <a className="btn btn-primary" href="#contact">Talk to our team <Icon name="arrow" size={18} /></a>
         </div>
       </section>
