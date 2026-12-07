@@ -1680,3 +1680,16 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
 @keyframes botFloat { 0%,100% { translate: 0 0; } 50% { translate: 0 -6px; } }
 @media (max-width: 700px) { .cl-bot { width: 330px; top: 0; } }
 @media (prefers-reduced-motion: reduce) { .cl-bot { animation: none; } }
+
+/* v4: no background network / fade. Robot sits on white, navy band starts with a clean straight edge below it */
+.cl-edge i { display: none; }
+.home .clients { padding-top: 250px; }
+.home .clients::before, .home .clients::after { inset: 172px 0 0; -webkit-mask-image: none; mask-image: none; }
+.cl-edge { height: 172px; }
+.cl-bot { top: 8px; }
+@media (max-width: 700px) {
+  .home .clients { padding-top: 175px; }
+  .home .clients::before, .home .clients::after { inset: 122px 0 0; }
+  .cl-edge { height: 122px; }
+  .cl-bot { top: 6px; }
+}
