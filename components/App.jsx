@@ -80,7 +80,7 @@ function Clients() {
         <svg className="cl-wave" viewBox="0 0 1440 210" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs><linearGradient id="bt-rib" gradientUnits="userSpaceOnUse" x1="0" y1="60" x2="0" y2="160"><stop offset="0" stopColor="#2b9be6" stopOpacity="0" /><stop offset="1" stopColor="#2b9be6" stopOpacity=".2" /></linearGradient><linearGradient id="bt-cab" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="210"><stop offset="0" stopColor="#2b9be6" stopOpacity=".95" /><stop offset=".5" stopColor="#2b9be6" stopOpacity=".9" /><stop offset=".62" stopColor="#bfe0ff" stopOpacity=".8" /><stop offset="1" stopColor="#ffffff" stopOpacity=".45" /></linearGradient></defs>
           <path d="M0 100 C200 72 380 124 620 96 C760 68 900 106 1000 92 C1100 80 1160 116 1260 104 C1340 94 1400 100 1440 88 L1440 122 C1400 134 1340 128 1260 138 C1160 150 1100 114 1000 126 C900 140 760 102 620 130 C380 158 200 106 0 134 Z" fill="url(#bt-rib)" />
-          <g stroke="url(#bt-cab)" strokeWidth="1.8" strokeLinecap="round" style={{ vectorEffect: "non-scaling-stroke" }}>
+          <g className="bt-flow" stroke="url(#bt-cab)" strokeWidth="1.8" strokeLinecap="round" style={{ vectorEffect: "non-scaling-stroke" }}>
           <path d="M720 68 C620 68 560 24 470 62 S330 150 220 150 S120 130 60 168" />
           <path d="M706 104 C700 150 640 150 600 196" />
           <path d="M720 56 C830 56 880 24 970 62 S1110 150 1220 150 S1320 130 1380 168" />
@@ -106,10 +106,9 @@ function Clients() {
           <rect x="160" y="44" width="140" height="96" rx="30" fill="url(#bt-head)" stroke="#272780" strokeOpacity=".85" strokeWidth="2.4" />
           <rect x="144" y="76" width="12" height="38" rx="6" fill="#272780" fillOpacity=".85" /><rect x="304" y="76" width="12" height="38" rx="6" fill="#272780" fillOpacity=".85" />
           <rect x="176" y="62" width="108" height="46" rx="20" fill="url(#bt-visor)" />
-          <circle cx="206" cy="85" r="15" fill="url(#bt-eye)" /><circle cx="254" cy="85" r="15" fill="url(#bt-eye)" />
-          <circle cx="206" cy="85" r="5.5" fill="#e8f7ff" /><circle cx="254" cy="85" r="5.5" fill="#e8f7ff" />
+          <g className="bt-eyes"><circle cx="206" cy="85" r="15" fill="url(#bt-eye)" /><circle cx="254" cy="85" r="15" fill="url(#bt-eye)" /><circle cx="206" cy="85" r="5.5" fill="#e8f7ff" /><circle cx="254" cy="85" r="5.5" fill="#e8f7ff" /></g>
           <path d="M214 124h32" stroke="#2b9be6" strokeWidth="3" strokeLinecap="round" /><path d="M222 131h16" stroke="#2b9be6" strokeOpacity=".6" strokeWidth="2.4" strokeLinecap="round" />
-          <path d="M230 44V24" stroke="#272780" strokeWidth="2.4" strokeLinecap="round" /><circle cx="230" cy="18" r="6.5" fill="#2b9be6" /><circle cx="230" cy="18" r="11" fill="#2b9be6" fillOpacity=".22" />
+          <path d="M230 44V24" stroke="#272780" strokeWidth="2.4" strokeLinecap="round" /><circle cx="230" cy="18" r="6.5" fill="#2b9be6" /><circle className="bt-ping" cx="230" cy="18" r="11" fill="#2b9be6" fillOpacity=".3" />
         </svg>
       </span>
       <h2 className="eyebrow center">Trusted by leading brands &amp; government entities in the UAE</h2>

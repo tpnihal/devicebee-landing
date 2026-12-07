@@ -1724,3 +1724,13 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
 /* edge v7: soft glow pool under robot, gradient ribbon (no flat shelf) */
 .cl-edge::before{display:block;content:"";position:absolute;left:50%;top:70px;width:min(640px,90vw);height:150px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(43,155,230,.28),rgba(43,155,230,0));filter:blur(6px);pointer-events:none}
 @media (max-width:700px){.cl-edge::before{top:50px;height:110px}}
+
+/* robot animation */
+.cl-bot .bt-eyes{transform-box:fill-box;transform-origin:center;animation:btBlink 5s infinite}
+@keyframes btBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.cl-bot .bt-ping{transform-box:fill-box;transform-origin:center;animation:btPing 2.2s ease-out infinite}
+@keyframes btPing{0%{transform:scale(.7);opacity:.7}100%{transform:scale(2.2);opacity:0}}
+.cl-bot{transform-origin:50% 100%}
+.cl-wave .bt-flow path{stroke-dasharray:6 14;animation:btFlow 2.4s linear infinite}
+@keyframes btFlow{to{stroke-dashoffset:-20}}
+@media (prefers-reduced-motion:reduce){.cl-bot,.cl-bot *,.cl-wave *{animation:none!important}}
