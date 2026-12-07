@@ -508,30 +508,19 @@ export function Shell({ active, children }) {
 const BUDGET_OPTS = ['Not sure yet', 'Under AED 25k', 'AED 25k–75k', 'AED 75k–200k', 'AED 200k+'];
 
 export function Connect() {
-  const [asked, setAsked] = useState(false);
   return (
-    <section className="cta-band" id="contact" aria-labelledby="cta-title">
+    <section className="cta-band cta2" id="contact" aria-labelledby="cta-title">
       <div className="wrap">
         <div className="cta-card" data-reveal>
           <span className="cta-grid" aria-hidden="true" />
-          <div className="cta-left">
+          <span className="cta2-orb o1" aria-hidden="true" /><span className="cta2-orb o2" aria-hidden="true" />
           <h2 id="cta-title"><span>Let’s put your app</span><span className="outline">idea to work.</span></h2>
-          <p className="cta-lead">Tell us your goal. We’ll map the first steps, a clear timeline and a free estimate for your business in Dubai and the UAE.</p>
-          </div>
-          <div className="cta-right">
-          <ul className="cta-links">
-            <li><a href={PHONE_LINK}>Book a free call <Icon name="arrow" size={15} /></a></li>
-            <li><a href={WHATSAPP} rel="noopener">Chat on WhatsApp <Icon name="arrow" size={15} /></a></li>
-            <li><a href="/contact/">Send project details <Icon name="arrow" size={15} /></a></li>
-          </ul>
-          <form className="cta-news" onSubmit={(e) => { e.preventDefault(); setAsked(true); }}>
-            <label htmlFor="cta-email">Get app and AI insights for the UAE</label>
-            <div>
-              <input id="cta-email" type="email" required placeholder="you@company.com" autoComplete="email" />
-              <button type="submit">Subscribe</button>
+          <div className="cta2-foot">
+            <p className="cta-lead">Tell us your goal. We’ll map the first steps, a clear timeline and a free estimate for your business in Dubai and the UAE.</p>
+            <div className="cta2-btns">
+              <a className="cta2-b w" href="#contact" data-magnet>Get a free quote <Icon name="arrow" size={16} /></a>
+              <a className="cta2-b d" href={WHATSAPP} rel="noopener" target="_blank">Chat on WhatsApp <Icon name="arrow" size={16} /></a>
             </div>
-            {asked && <small role="status">Newsletter signup opens soon. Thank you for your interest.</small>}
-          </form>
           </div>
         </div>
       </div>
