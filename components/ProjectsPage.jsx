@@ -30,6 +30,14 @@ export default function ProjectsPage() {
                 <div className="stack-body">
                   <span className="stack-n">{String(i + 1).padStart(2, '0')}</span>
                   <div>
+                    <div className="pc-brand">
+                      {p.clientLogo
+                        ? <span className="pc-logo" role="img" aria-label={`${p.name} client logo`} style={{ '--src': `url(/logos/${p.clientLogo[0]}.webp)`, '--ar': p.clientLogo[1] / 64 }} />
+                        : <span className="pc-logo ph" aria-hidden="true">Client logo</span>}
+                      {p.appIcon
+                        ? <img className="pc-app" src={p.appIcon} alt={`${p.name} app icon`} width="44" height="44" loading="lazy" />
+                        : <span className="pc-app ph" aria-hidden="true"><Icon name="phone" size={18} /></span>}
+                    </div>
                     <p className="w-tag">{p.tag}</p>
                     <h2>{p.name}</h2>
                     <p>{p.text}</p>

@@ -168,11 +168,12 @@ export const landingList = [
 ];
 export const allServices = [...serviceList, ...landingList];
 
+// clientLogo: ['file in /public/logos (no extension)', width@64h]; appIcon: '/apps/<file>.webp'. Both are placeholders until the client supplies real logos.
 export const projectList = [
   { slug: 'legal-platform', name: 'Legal Platform', tag: 'Legal Tech', text: 'Connect instantly with experienced lawyers through secure video calls for any legal issue.', stats: [['1M+', 'Downloads'], ['4.8/5', 'Rating']], hue: 'violet', kind: 'dash', image: null },
-  { slug: 'ngi-health', name: 'NGI Health', tag: 'Insure Tech', text: 'Claims, telehealth, appointment booking, AI health tips and UAE Pass in one app.', stats: [['100K+', 'Downloads'], ['4.5/5', 'Rating']], hue: 'blue', kind: 'shop', image: null },
+  { slug: 'ngi-health', clientLogo: ['ngi', 132], name: 'NGI Health', tag: 'Insure Tech', text: 'Claims, telehealth, appointment booking, AI health tips and UAE Pass in one app.', stats: [['100K+', 'Downloads'], ['4.5/5', 'Rating']], hue: 'blue', kind: 'shop', image: null },
   { slug: 'wecares', name: 'WeCares', tag: 'Health Commerce', text: 'Mobile and web platform to buy and book healthcare services across the UAE.', stats: [['10K+', 'Downloads'], ['4.8/5', 'Rating']], hue: 'teal', kind: 'ride', image: null },
-  { slug: 'wingstop', name: 'Wingstop', tag: 'Food Ordering', text: 'Ordering app with real-time tracking, loyalty rewards and fast reorder.', stats: [['50K+', 'Orders'], ['4.7/5', 'Rating']], hue: 'orange', kind: 'shop', image: null },
+  { slug: 'wingstop', clientLogo: ['wingstop', 184], name: 'Wingstop', tag: 'Food Ordering', text: 'Ordering app with real-time tracking, loyalty rewards and fast reorder.', stats: [['50K+', 'Orders'], ['4.7/5', 'Rating']], hue: 'orange', kind: 'shop', image: null },
   { slug: 'emirati-hub', name: 'Emirati Hub', tag: 'Community', text: 'A community and events platform for Emirati professionals and creators.', stats: [['20K+', 'Members'], ['4.6/5', 'Rating']], hue: 'navy', kind: 'dash', image: null },
   { slug: 'superstamp', name: 'SuperStamp', tag: 'Loyalty', text: 'Digital stamp cards and rewards for cafés and retail brands.', stats: [['300+', 'Merchants'], ['4.8/5', 'Rating']], hue: 'pink', kind: 'ride', image: null },
 ];
