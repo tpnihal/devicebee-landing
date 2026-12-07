@@ -164,7 +164,7 @@ export function Footer() {
     <footer className="footer">
       <div className="wrap footer-grid">
         <div className="f-brand">
-          <img src="/devicebee-logo.png" alt="DeviceBee" width="150" height="40" loading="lazy" />
+          <img src="/devicebee-logo.png" alt="DeviceApps" width="150" height="40" loading="lazy" />
           <p>Building digital experiences that connect brands with people in a dynamic world. Proudly based in Dubai, UAE.</p>
           <ul className="socials">{socials.map(([n, h]) => <li key={n}><a href={h} target="_blank" rel="noopener">{n}</a></li>)}</ul>
         </div>
@@ -175,9 +175,9 @@ export function Footer() {
           </div>
         ))}
       </div>
-      <div className="wrap giant" aria-hidden="true">DeviceBee</div>
+      <div className="wrap giant" aria-hidden="true">DeviceApps</div>
       <div className="wrap f-bottom">
-        <p>© 2026 DeviceBee Technologies, a brand of Soft Device Apps Web Design, registered with the Dubai Department of Economy.</p>
+        <p>© 2026 DeviceApps Technologies, a brand of Soft Device Apps Web Design, registered with the Dubai Department of Economy.</p>
         <p className="f-credit">Designed by <a href="https://a1rank.com" target="_blank" rel="noopener">A1 Rank</a></p>
         <a href="#top">Back to top ↑</a>
       </div>
@@ -317,8 +317,8 @@ export function Header({ active = '' }) {
       <div className="progress" aria-hidden="true" />
       <header className={`site-header${scrolled ? ' is-scrolled' : ''}${mega ? ' has-mega' : ''}`} onMouseLeave={leave}>
         <div className="header-pill">
-          <a href="/" className="brand" aria-label="DeviceBee home">
-            <img src="/devicebee-logo.png" alt="DeviceBee" width="140" height="37" />
+          <a href="/" className="brand" aria-label="DeviceApps home">
+            <img src="/devicebee-logo.png" alt="DeviceApps" width="140" height="37" />
           </a>
           <nav className="main-nav" aria-label="Main" ref={navRef}>
             <span className={`nav-pill${pill ? ' on' : ''}`} style={pill ? { '--x': `${pill.x}px`, '--w': `${pill.w}px` } : undefined} aria-hidden="true" />
@@ -455,17 +455,17 @@ function ChatFab() {
     const t = setTimeout(() => setBubble(true), 5000);
     return () => clearTimeout(t);
   }, []);
-  const href = `${WHATSAPP}?text=${encodeURIComponent('Hi DeviceBee, I would like to discuss an app project.')}`;
+  const href = `${WHATSAPP}?text=${encodeURIComponent('Hi DeviceApps, I would like to discuss an app project.')}`;
   return (
     <div className="chat-fab">
       {bubble && !gone && (
         <div className="cf-bubble" role="status">
           <button type="button" className="cf-x" aria-label="Close message" onClick={() => setGone(true)}>×</button>
-          <b>DeviceBee</b>
+          <b>DeviceApps</b>
           <span>Hi, got an app idea? Chat with our team on WhatsApp.</span>
         </div>
       )}
-      <a className="cf-btn" href={href} target="_blank" rel="noopener" aria-label="Chat with DeviceBee on WhatsApp">
+      <a className="cf-btn" href={href} target="_blank" rel="noopener" aria-label="Chat with DeviceApps on WhatsApp">
         <span className="cf-ring" aria-hidden="true" />
         <img src="/devicebee-icon.png" alt="" width="34" height="34" />
         <i className="cf-wa" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="#fff"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2Zm5.8 14.1c-.25.7-1.46 1.34-2 1.4-.52.06-1.17.09-1.9-.12a17 17 0 0 1-1.72-.64c-3.03-1.31-5-4.37-5.15-4.57-.15-.2-1.23-1.64-1.23-3.12 0-1.49.78-2.22 1.05-2.52.27-.3.6-.38.8-.38l.57.01c.19.01.43-.07.67.5.25.6.84 2.06.92 2.2.07.16.12.33.02.53-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.3-.13.6.17.3.77 1.27 1.65 2.05 1.13 1 2.09 1.31 2.39 1.46.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.18 1.42Z"/></svg></i>
@@ -549,7 +549,7 @@ export function QuoteForm({ service = '', modal = false }) {
             <span className="qs-orb" aria-hidden="true" />
             <p className="mf-kicker">Free consultation</p>
             <h2 id="qs-title">Let’s build your next app.</h2>
-            <p>Tell us a little about your project. A DeviceBee expert replies within one business day with next steps and a free estimate.</p>
+            <p>Tell us a little about your project. A DeviceApps expert replies within one business day with next steps and a free estimate.</p>
             <ul className="qs-points">
               <li><Icon name="shield" size={18} />NDA on request, your idea stays yours</li>
               <li><Icon name="clock" size={18} />Reply within one business day</li>
@@ -566,7 +566,7 @@ export function QuoteForm({ service = '', modal = false }) {
               <div className="qs-done" role="status">
                 <span className="tick"><Icon name="shield" size={34} /></span>
                 <h3>Thank you! We got your request.</h3>
-                <p>This is a design preview, so the form isn’t connected yet. On the live site your enquiry goes straight to the DeviceBee team.</p>
+                <p>This is a design preview, so the form isn’t connected yet. On the live site your enquiry goes straight to the DeviceApps team.</p>
                 <button type="button" className="btn btn-primary" onClick={() => { setSent(false); setPicked(service ? [service] : []); }}>Send another</button>
               </div>
             ) : (

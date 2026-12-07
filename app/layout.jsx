@@ -5,9 +5,9 @@ const sora = Sora({ subsets: ['latin'], weight: ['500','600','700','800'], displ
 const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], weight: ['400','500','600','700','800'], display: 'swap', variable: '--f-jak' });
 import { SITE_URL } from '../components/data.js';
 
-const title = 'Mobile App Development Company in Dubai, UAE | DeviceBee';
+const title = 'Mobile App Development Company in Dubai, UAE | DeviceApps';
 const defaultTitle = title;
-const description = 'DeviceBee is a mobile app development company in Dubai and Abu Dhabi. We build iOS, Android, Flutter and AI apps for businesses across the UAE. 700+ projects, 13+ years.';
+const description = 'DeviceApps is a mobile app development company in Dubai and Abu Dhabi. We build iOS, Android, Flutter and AI apps for businesses across the UAE. 700+ projects, 13+ years.';
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -18,7 +18,7 @@ export const metadata = {
   icons: { icon: '/favicon.png', apple: '/favicon.png' },
   openGraph: {
     type: 'website',
-    siteName: 'DeviceBee',
+    siteName: 'DeviceApps',
     title,
     description: 'iOS, Android, cross-platform and web apps built by a local Dubai team. 700+ projects delivered for 150+ clients.',
     url: '/',

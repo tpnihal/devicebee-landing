@@ -1,8 +1,8 @@
 import { ServicesIndex } from '../../components/ServicePage.jsx';
 
 export const metadata = {
-  title: 'Mobile, Web & AI Development Services in Dubai | DeviceBee',
-  description: 'Explore DeviceBee services in Dubai: iOS and Android apps, Flutter, web, e-commerce, enterprise software, cloud and UI/UX design.',
+  title: 'Mobile, Web & AI Development Services in Dubai | DeviceApps',
+  description: 'Explore DeviceApps services in Dubai: iOS and Android apps, Flutter, web, e-commerce, enterprise software, cloud and UI/UX design.',
   alternates: { canonical: '/services/' },
 };
 

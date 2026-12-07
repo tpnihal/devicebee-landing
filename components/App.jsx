@@ -44,7 +44,7 @@ function Hero() {
             <span className="line"><span className="word" style={{ '--i': 5 }}>people love to use.</span></span>
           </h1>
           <p className="lead" data-reveal style={{ '--d': '300ms' }}>
-            DeviceBee builds AI-powered mobile apps and custom digital solutions for startups, enterprises and government
+            DeviceApps builds AI-powered mobile apps and custom digital solutions for startups, enterprises and government
             across Dubai and the UAE. 13+ years. 700+ launches. One local team.
           </p>
           <div className="hero-actions" data-reveal style={{ '--d': '420ms' }}>
@@ -135,7 +135,7 @@ function TrustItem({ t, live }) {
 
 function Stats() {
   return (
-    <section className="trust-band" aria-label="DeviceBee in numbers">
+    <section className="trust-band" aria-label="DeviceApps in numbers">
       <div className="trust-scroll">
         <ul className="trust-track">
           {TRUST.map((t) => <TrustItem key={t.label} t={t} live />)}
@@ -273,7 +273,7 @@ function Why() {
   return (
     <section className="section" id="why">
       <div className="wrap">
-        <Head center kicker="Why DeviceBee" title={<>A Dubai app development team you can <em>meet, trust and grow with.</em></>} />
+        <Head center kicker="Why DeviceApps" title={<>A Dubai app development team you can <em>meet, trust and grow with.</em></>} />
         <WhyRail items={reasons} level="h3" />
         <div className="trust-row" data-reveal>
           <div><b>4.9</b><span className="stars">★★★★★</span><small>Google reviews</small></div>
@@ -459,12 +459,12 @@ const WB_STATS = [['4.9', 'Google'], ['4.7', 'Clutch'], ['13+', 'Years'], ['700+
 
 function WhyBento() {
   return (
-    <section className="section wy" id="choose" aria-label="Why DeviceBee">
+    <section className="section wy" id="choose" aria-label="Why DeviceApps">
       <div className="wrap">
         <div className="wy-top">
           <div className="head">
-            <p className="eyebrow" data-reveal>Why DeviceBee</p>
-            <h2 data-reveal style={{ '--d': '80ms' }}>Why Dubai teams choose <em>DeviceBee for app development.</em></h2>
+            <p className="eyebrow" data-reveal>Why DeviceApps</p>
+            <h2 data-reveal style={{ '--d': '80ms' }}>Why Dubai teams choose <em>DeviceApps for app development.</em></h2>
           </div>
           <ul className="wy-stats" data-reveal>
             {WB_STATS.map(([b, l]) => <li key={l}><b>{b}</b><span>{l}</span></li>)}
@@ -487,7 +487,7 @@ function WhyBento() {
   );
 }
 
-const RAIL = [['#top', 'Home'], ['#clients', 'Trusted by'], ['#services', 'What we do'], ['.pin-wrap', 'Platforms'], ['#work', 'Our work'], ['#solutions', 'Solutions'], ['#process', 'How we work'], ['#industries', 'Industries'], ['#insights', 'Insights'], ['#choose', 'Why DeviceBee'], ['#faq', 'FAQ'], ['.cta-band', 'Let’s talk']];
+const RAIL = [['#top', 'Home'], ['#clients', 'Trusted by'], ['#services', 'What we do'], ['.pin-wrap', 'Platforms'], ['#work', 'Our work'], ['#solutions', 'Solutions'], ['#process', 'How we work'], ['#industries', 'Industries'], ['#insights', 'Insights'], ['#choose', 'Why DeviceApps'], ['#faq', 'FAQ'], ['.cta-band', 'Let’s talk']];
 
 const RAIL_COLORS = [[39, 39, 128], [43, 155, 230], [255, 255, 255], [30, 123, 255]];
 const mixc = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));

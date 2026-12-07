@@ -5,7 +5,7 @@ export const jsonld = {
   '@graph': [
     {
       '@type': 'ProfessionalService',
-      name: 'DeviceBee Technologies',
+      name: 'DeviceApps Technologies',
       url: `${SITE_URL}/`,
       logo: `${SITE_URL}/devicebee-logo.png`,
       telephone: PHONE,

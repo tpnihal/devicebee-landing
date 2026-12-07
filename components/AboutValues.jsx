@@ -2,7 +2,7 @@ import { Head } from './shared.jsx';
 
 const ROWS = [
   { n: '01', t: 'Clear scope', d: 'Fixed milestones and written estimates, so you know what you pay for and when it ships.', pts: ['Written estimate before we start', 'Fixed milestones and dates', 'Demo every two weeks'], chips: ['Written estimate', 'On-time launch'], img: ['1522071820081-009f0129c71c', 'Project team planning milestones around a table with laptops'] },
-  { n: '02', t: 'Local and accountable', d: 'One team in Dubai, reachable by phone or WhatsApp, in your time zone.', pts: ['Licensed UAE company', 'Office in Dubai Outsource City', 'Phone and WhatsApp access'], chips: ['Dubai, UAE', 'Same time zone'], img: ['1512453979798-5ea266f8880c', 'Dubai skyline with Burj Khalifa at sunset, home of the DeviceBee team'] },
+  { n: '02', t: 'Local and accountable', d: 'One team in Dubai, reachable by phone or WhatsApp, in your time zone.', pts: ['Licensed UAE company', 'Office in Dubai Outsource City', 'Phone and WhatsApp access'], chips: ['Dubai, UAE', 'Same time zone'], img: ['1512453979798-5ea266f8880c', 'Dubai skyline with Burj Khalifa at sunset, home of the DeviceApps team'] },
   { n: '03', t: 'You own everything', d: 'Source code, designs and accounts are handed over to you at launch.', pts: ['Full source code', 'Design files', 'App Store and Google Play accounts'], chips: ['100% yours', 'Handed over at launch'], img: ['1555066931-4365d14bab8c', 'Laptop showing source code that is handed over to the client at launch'] },
 ];
 

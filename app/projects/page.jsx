@@ -1,8 +1,8 @@
 import ProjectsPage from '../../components/ProjectsPage.jsx';
 
 export const metadata = {
-  title: 'Our Projects | Mobile App Development Company in Dubai | DeviceBee',
-  description: 'Mobile apps, web platforms and AI products designed and built in Dubai by DeviceBee for brands across the UAE.',
+  title: 'Our Projects | Mobile App Development Company in Dubai | DeviceApps',
+  description: 'Mobile apps, web platforms and AI products designed and built in Dubai by DeviceApps for brands across the UAE.',
   alternates: { canonical: '/projects/' },
 };
 

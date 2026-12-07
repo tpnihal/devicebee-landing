@@ -1,6 +1,6 @@
 import Icon from './Icon.jsx';
 
-/* Custom two-tone icons (navy + sky blue), drawn for DeviceBee. 48x48 grid. */
+/* Custom two-tone icons (navy + sky blue), drawn for DeviceApps. 48x48 grid. */
 const N = 'var(--navy, #272780)';
 const S = 'var(--sky, #2b9be6)';
 const art = {

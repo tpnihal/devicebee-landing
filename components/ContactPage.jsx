@@ -29,7 +29,7 @@ export function ContactPage() {
       <section className="s-hero center ct-hero" data-glow>
         <div className="wrap s-hero-in">
           <nav className="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><b>Contact</b></nav>
-          <h1><span className="eyebrow s-kw">Contact DeviceBee in Dubai</span>Let’s build your <em>next app.</em></h1>
+          <h1><span className="eyebrow s-kw">Contact DeviceApps in Dubai</span>Let’s build your <em>next app.</em></h1>
           <p className="lead">Tell us about your idea and get a free estimate from our Dubai team. We usually reply within one working day.</p>
         </div>
       </section>

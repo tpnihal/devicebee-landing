@@ -24,7 +24,7 @@ export default async function Page({ params }) {
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'Service', name: s.title, serviceType: s.title, description: s.desc, areaServed: ['Dubai', 'Abu Dhabi', 'United Arab Emirates'], provider: { '@type': 'Organization', name: 'DeviceBee Technologies', url: SITE_URL } },
+      { '@type': 'Service', name: s.title, serviceType: s.title, description: s.desc, areaServed: ['Dubai', 'Abu Dhabi', 'United Arab Emirates'], provider: { '@type': 'Organization', name: 'DeviceApps Technologies', url: SITE_URL } },
       { '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
         { '@type': 'ListItem', position: 2, name: 'Services', item: `${SITE_URL}/services/` },

@@ -21,8 +21,8 @@ function Hero({ crumb, kw, title, lead, center }) {
 export function AboutPage() {
   return (
     <Shell active="About">
-      <Hero crumb="About" kw="About DeviceBee" title={<>A Dubai team that builds apps <em>people love to use.</em></>}
-        lead="DeviceBee is a licensed UAE app development company with 13+ years of experience. We design and build mobile, web and AI products for startups, enterprises and government in Dubai, Abu Dhabi and across the UAE." />
+      <Hero crumb="About" kw="About DeviceApps" title={<>A Dubai team that builds apps <em>people love to use.</em></>}
+        lead="DeviceApps is a licensed UAE app development company with 13+ years of experience. We design and build mobile, web and AI products for startups, enterprises and government in Dubai, Abu Dhabi and across the UAE." />
       <section className="section">
         <div className="wrap">
           <div className="ab-stats" data-reveal>
@@ -40,7 +40,7 @@ export function AboutPage() {
         <div className="wrap">
           <Head center kicker="Our story" title={<>Built in Dubai, <em>for the UAE.</em></>} />
           <div className="about-story">
-            <p>DeviceBee started as a small mobile team in Dubai Outsource City and has grown into a full product studio. We still work the same way: a senior team close to the client, short feedback loops and honest timelines.</p>
+            <p>DeviceApps started as a small mobile team in Dubai Outsource City and has grown into a full product studio. We still work the same way: a senior team close to the client, short feedback loops and honest timelines.</p>
             <p>Today we are a licensed UAE company with a certified team of designers, engineers and AI specialists. Clients choose us for Arabic and English apps, local payment and identity integrations, and support that continues after launch.</p>
           </div>
         </div>
@@ -54,7 +54,7 @@ export function AboutPage() {
 export function ContactPage() {
   return (
     <Shell active="Contact">
-      <Hero crumb="Contact" kw="Contact DeviceBee in Dubai" center title={<>Let’s build your <em>next app.</em></>}
+      <Hero crumb="Contact" kw="Contact DeviceApps in Dubai" center title={<>Let’s build your <em>next app.</em></>}
         lead="Tell us about your idea and get a free estimate from our Dubai team. We usually reply within one working day." />
       <section className="section">
         <div className="wrap">
@@ -106,7 +106,7 @@ export function BlogPost({ slug }) {
           <nav className="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog/">Blog</a><span>/</span><b>{p.tag}</b></nav>
           <h1>{p.title}</h1>
           <p className="lead">{p.desc}</p>
-          <p className="meta">{p.date} · {p.read} · By DeviceBee team</p>
+          <p className="meta">{p.date} · {p.read} · By DeviceApps team</p>
         </div>
       </section>
       <section className="section">

@@ -2,8 +2,8 @@ import { BlogIndex } from '../../components/InfoPages.jsx';
 import { SITE_URL } from '../../components/data.js';
 
 export const metadata = {
-  title: 'App Development Blog: Guides for Dubai & Abu Dhabi | DeviceBee',
-  description: 'Guides on mobile app development, MVPs and AI for businesses in Dubai, Abu Dhabi and the UAE, written by the DeviceBee team.',
+  title: 'App Development Blog: Guides for Dubai & Abu Dhabi | DeviceApps',
+  description: 'Guides on mobile app development, MVPs and AI for businesses in Dubai, Abu Dhabi and the UAE, written by the DeviceApps team.',
   alternates: { canonical: '/blog/' },
 };
 

@@ -1,4 +1,4 @@
-/* DeviceBee v2: white + light blue, logo navy #272780 and sky #2B9BE6 */
+/* DeviceApps v2: white + light blue, logo navy #272780 and sky #2B9BE6 */
 :root {
   --navy: #272780;
   --ink: #0d1140;
@@ -1275,7 +1275,7 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
 @media (max-width: 900px) { .wb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wb-card { min-height: 240px; padding: 22px; } .wb-ic { top: 20px; left: 22px; width: 60px; height: 60px; } .wb-go { top: 22px; right: 20px; } }
 @media (max-width: 600px) { .wb-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; } .wb-card.wide { grid-column: auto; } .wb-card { min-height: 220px; border-radius: 24px; } .wb-card p { font-size: 14.5px; } }
 
-/* Why DeviceBee: layered cards with big numerals, glow and tags */
+/* Why DeviceApps: layered cards with big numerals, glow and tags */
 .wy-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; margin-bottom: 38px; }
 .wy-top .head { margin-bottom: 0; max-width: 780px; }
 .wy-stats { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
@@ -1318,7 +1318,7 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
 .wy-card.t-white .wy-tags li, .wy-card.t-ice .wy-tags li { background: rgba(255,255,255,.8); border-color: #a9c9f0; color: var(--navy); }
 .wy-card.t-sky .wy-ic { box-shadow: 0 18px 34px -16px rgba(6,30,100,.6); }
 
-/* Why DeviceBee: more compact cards */
+/* Why DeviceApps: more compact cards */
 @media (min-width: 701px) {
   .wy-grid { gap: 14px; }
   .wy-card { min-height: 250px; padding: 24px 26px; border-radius: 26px; }
@@ -1491,7 +1491,7 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
 @media (max-width: 900px) { .sec-mark { top: 70px; width: 60vw; right: 4vw; opacity: .1; } }
 @media (max-width: 1000px) { .sol-tabs { overflow-x: auto !important; overflow-y: hidden !important; } }
 
-/* Floating WhatsApp chat with the DeviceBee mark */
+/* Floating WhatsApp chat with the DeviceApps mark */
 .chat-fab { position: fixed; right: 22px; bottom: 22px; z-index: 60; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
 .cf-btn { position: relative; display: flex; align-items: center; height: 64px; min-width: 64px; padding: 0 15px; border-radius: 32px; background: #fff; border: 1px solid #d6e6fa; box-shadow: 0 18px 40px -14px rgba(39,39,128,.45), 0 4px 12px rgba(39,39,128,.1); transition: transform .35s var(--ease), box-shadow .35s; overflow: visible; }
 .cf-btn img { width: 34px; height: 34px; object-fit: contain; flex: none; }
