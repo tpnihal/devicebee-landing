@@ -79,27 +79,21 @@ function Clients() {
       <span className="cl-edge" aria-hidden="true"><i /><i /><i />
         <svg className="cl-wave" viewBox="0 0 1440 210" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs><linearGradient id="bt-cab" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="210"><stop offset="0" stopColor="#2b9be6" stopOpacity=".95" /><stop offset=".5" stopColor="#2b9be6" stopOpacity=".9" /><stop offset=".62" stopColor="#bfe0ff" stopOpacity=".8" /><stop offset="1" stopColor="#ffffff" stopOpacity=".45" /></linearGradient></defs>
-          <path d="M0 100 C200 72 380 124 620 96 C760 68 900 106 1000 92 C1100 80 1160 116 1260 104 C1340 94 1400 100 1440 88 L1440 122 C1400 134 1340 128 1260 138 C1160 150 1100 114 1000 126 C900 140 760 102 620 130 C380 158 200 106 0 134 Z" fill="#2b9be6" fillOpacity=".12" />
-          <path d="M0 116 C200 88 380 140 620 112 C760 84 900 122 1000 108 C1100 96 1160 132 1260 120 C1340 110 1400 116 1440 104 L1440 122 C1400 134 1340 128 1260 138 C1160 150 1100 114 1000 126 C900 140 760 102 620 130 C380 158 200 106 0 134 Z" fill="#2b9be6" fillOpacity=".20" />
-          <path d="M0 122 C200 94 380 146 620 118 C760 90 900 128 1000 114 C1100 102 1160 138 1260 126 C1340 116 1400 122 1440 110" stroke="#2b9be6" strokeOpacity=".45" strokeWidth="1.4" style={{ vectorEffect: "non-scaling-stroke" }} />
+          <path d="M0 100 C200 72 380 124 620 96 C760 68 900 106 1000 92 C1100 80 1160 116 1260 104 C1340 94 1400 100 1440 88 L1440 122 C1400 134 1340 128 1260 138 C1160 150 1100 114 1000 126 C900 140 760 102 620 130 C380 158 200 106 0 134 Z" fill="#2b9be6" fillOpacity=".10" />
           <g stroke="url(#bt-cab)" strokeWidth="1.8" strokeLinecap="round" style={{ vectorEffect: "non-scaling-stroke" }}>
-          <path d="M720 56 C610 56 560 24 470 62 S330 150 220 150 S120 130 60 168" />
-          <path d="M720 72 C640 72 600 112 520 120 S400 170 300 182" />
-          <path d="M706 118 C700 160 640 150 600 196" />
+          <path d="M720 68 C620 68 560 24 470 62 S330 150 220 150 S120 130 60 168" />
+          <path d="M706 104 C700 150 640 150 600 196" />
           <path d="M720 56 C830 56 880 24 970 62 S1110 150 1220 150 S1320 130 1380 168" />
-          <path d="M720 72 C800 72 840 112 920 120 S1040 170 1140 182" />
-          <path d="M734 118 C740 160 800 150 840 196" />
+          <path d="M734 104 C740 150 800 150 840 196" />
           </g>
           <g stroke="url(#bt-cab)" strokeWidth="7" strokeLinecap="round" style={{ vectorEffect: "non-scaling-stroke" }}>
           <path d="M470 62h.01" />
           <path d="M220 150h.01" />
           <path d="M60 168h.01" />
-          <path d="M300 182h.01" />
           <path d="M600 196h.01" />
           <path d="M970 62h.01" />
           <path d="M1220 150h.01" />
           <path d="M1380 168h.01" />
-          <path d="M1140 182h.01" />
           <path d="M840 196h.01" />
           </g>
         </svg>
