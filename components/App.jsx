@@ -77,25 +77,9 @@ function Clients() {
   return (
     <section className="clients" id="clients" aria-label="Trusted by" data-progress>
       <span className="cl-edge" aria-hidden="true"><i /><i /><i />
-        <svg className="cl-wave" viewBox="0 0 1440 210" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs><linearGradient id="bt-rib" gradientUnits="userSpaceOnUse" x1="0" y1="60" x2="0" y2="160"><stop offset="0" stopColor="#2b9be6" stopOpacity="0" /><stop offset="1" stopColor="#2b9be6" stopOpacity=".2" /></linearGradient><linearGradient id="bt-cab" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="210"><stop offset="0" stopColor="#2b9be6" stopOpacity=".95" /><stop offset=".5" stopColor="#2b9be6" stopOpacity=".9" /><stop offset=".62" stopColor="#bfe0ff" stopOpacity=".8" /><stop offset="1" stopColor="#ffffff" stopOpacity=".45" /></linearGradient></defs>
-          <path d="M0 100 C200 72 380 124 620 96 C760 68 900 106 1000 92 C1100 80 1160 116 1260 104 C1340 94 1400 100 1440 88 L1440 122 C1400 134 1340 128 1260 138 C1160 150 1100 114 1000 126 C900 140 760 102 620 130 C380 158 200 106 0 134 Z" fill="url(#bt-rib)" />
-          <g className="bt-flow" stroke="url(#bt-cab)" strokeWidth="1.8" strokeLinecap="round" style={{ vectorEffect: "non-scaling-stroke" }}>
-          <path d="M720 68 C620 68 560 24 470 62 S330 150 220 150 S120 130 60 168" />
-          <path d="M706 104 C700 150 640 150 600 196" />
-          <path d="M720 56 C830 56 880 24 970 62 S1110 150 1220 150 S1320 130 1380 168" />
-          <path d="M734 104 C740 150 800 150 840 196" />
-          </g>
-          <g stroke="url(#bt-cab)" strokeWidth="7" strokeLinecap="round" style={{ vectorEffect: "non-scaling-stroke" }}>
-          <path d="M470 62h.01" />
-          <path d="M220 150h.01" />
-          <path d="M60 168h.01" />
-          <path d="M600 196h.01" />
-          <path d="M970 62h.01" />
-          <path d="M1220 150h.01" />
-          <path d="M1380 168h.01" />
-          <path d="M840 196h.01" />
-          </g>
+        <svg className="cl-arch" viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path className="ca-1" d="M-3000 66H330C400 66 410 6 480 6H960C1030 6 1040 66 1110 66H4440" />
+          <path className="ca-2" d="M-3000 80H330C400 80 410 20 480 20H960C1030 20 1040 80 1110 80H4440" />
         </svg>
         <svg className="cl-bot" viewBox="0 0 460 170" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
