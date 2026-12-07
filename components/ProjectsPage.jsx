@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, useEffect, useLayoutEffect } from 'react';
 import Icon from './Icon.jsx';
 import { Shell, Connect, ProjectArt } from './shared.jsx';
 import { projectList } from './content.js';
@@ -9,6 +9,23 @@ export default function ProjectsPage() {
   const tags = ['All', ...new Set(projectList.map((p) => p.tag))];
   const [tag, setTag] = useState('All');
   const list = projectList.filter((p) => tag === 'All' || p.tag === tag);
+  const bar = useRef(null), sent = useRef(null), btns = useRef({});
+  const [stuck, setStuck] = useState(false);
+  const [pill, setPill] = useState({ x: 0, w: 0 });
+  const place = () => {
+    const b = btns.current[tag], bar_ = bar.current; if (!b || !bar_) return;
+    setPill({ x: b.offsetLeft, w: b.offsetWidth });
+    const l = b.offsetLeft - (bar_.clientWidth - b.offsetWidth) / 2;
+    if (bar_.scrollWidth > bar_.clientWidth + 2) bar_.scrollTo({ left: l, behavior: 'smooth' });
+  };
+  useLayoutEffect(() => { place(); }, [tag]);
+  useEffect(() => {
+    place();
+    const r = () => place(); window.addEventListener('resize', r);
+    const io = new IntersectionObserver(([e]) => setStuck(!e.isIntersecting && e.boundingClientRect.top < 0), { rootMargin: '-96px 0px 0px 0px' });
+    if (sent.current) io.observe(sent.current);
+    return () => { window.removeEventListener('resize', r); io.disconnect(); };
+  }, []);
   return (
     <Shell active="Projects">
       <section className="s-hero center" data-glow>
@@ -16,11 +33,16 @@ export default function ProjectsPage() {
           <p className="eyebrow" data-reveal>Our projects</p>
           <h1 data-reveal style={{ '--d': '80ms' }}>Apps built in Dubai, <em>used across the UAE.</em></h1>
           <p className="lead" data-reveal style={{ '--d': '160ms' }}>A selection of mobile apps, web platforms and AI products from our 700+ launches for startups, enterprises and government.</p>
-          <div className="filters" role="group" aria-label="Filter projects" data-reveal style={{ '--d': '240ms' }}>
-            {tags.map((t) => <button key={t} type="button" className={t === tag ? 'on' : ''} aria-pressed={t === tag} onClick={() => setTag(t)}>{t}</button>)}
-          </div>
         </div>
       </section>
+      <div className="proj-wrap">
+      <div ref={sent} className="fbar-sent" aria-hidden="true" />
+      <div className={`fbar${stuck ? ' stuck' : ''}`}>
+        <div className="fbar-in" ref={bar} role="group" aria-label="Filter projects">
+          <i className="fbar-pill" aria-hidden="true" style={{ width: pill.w, transform: `translateX(${pill.x}px)` }} />
+          {tags.map((t) => <button key={t} ref={(el) => { btns.current[t] = el; }} type="button" className={t === tag ? 'on' : ''} aria-pressed={t === tag} onClick={() => { setTag(t); const w = document.querySelector('.proj-wrap'); if (w && w.getBoundingClientRect().top < 0) w.scrollIntoView({ behavior: 'auto' }); }}>{t}</button>)}
+        </div>
+      </div>
       <section className="stack-sec" aria-label="Projects">
         <div className="wrap stack">
           {list.map((p, i) => (
@@ -52,6 +74,7 @@ export default function ProjectsPage() {
           ))}
         </div>
       </section>
+      </div>
       <Connect />
     </Shell>
   );
