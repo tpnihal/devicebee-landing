@@ -1602,3 +1602,22 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
   .stores { padding-top: 6px; } .stores span { font-size: 11.5px; padding: 5px 10px; }
   .work-list > * { flex-basis: 86%; }
 }
+
+/* Trusted-by band: dot-pattern (halftone) dissolve from white into the blue band, no soft dome */
+.home .clients { padding-top: 190px; }
+.home .clients::before, .home .clients::after { inset: 120px 0 0; -webkit-mask-image: none; mask-image: none; }
+.cl-edge { position: absolute; left: 0; right: 0; top: 0; height: 120px; z-index: -1; pointer-events: none; opacity: clamp(0, calc((var(--p, 0) - .06) * 5), 1); }
+.cl-edge i { position: absolute; inset: 0; background-size: 16px 16px; background-repeat: repeat; }
+.cl-edge i:nth-child(1) { background-image: radial-gradient(circle at 8px 8px, #2a3a9c 1.5px, transparent 2.1px); -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%, #000 40%, transparent 62%); mask-image: linear-gradient(180deg, transparent 0, #000 22%, #000 40%, transparent 62%); }
+.cl-edge i:nth-child(2) { background-image: radial-gradient(circle at 8px 8px, #2a3a9c 3.6px, transparent 4.2px); -webkit-mask-image: linear-gradient(180deg, transparent 25%, #000 45%, #000 62%, transparent 82%); mask-image: linear-gradient(180deg, transparent 25%, #000 45%, #000 62%, transparent 82%); }
+.cl-edge i:nth-child(3) { background-image: radial-gradient(circle at 8px 8px, #1d2780 6.3px, transparent 7px); -webkit-mask-image: linear-gradient(180deg, transparent 55%, #000 80%); mask-image: linear-gradient(180deg, transparent 55%, #000 80%); }
+@media (max-width: 700px) {
+  .home .clients { padding-top: 130px; }
+  .home .clients::before, .home .clients::after { inset: 80px 0 0; }
+  .cl-edge { height: 80px; }
+  .cl-edge i { background-size: 12px 12px; }
+  .cl-edge i:nth-child(1) { background-image: radial-gradient(circle at 6px 6px, #2a3a9c 1.1px, transparent 1.6px); }
+  .cl-edge i:nth-child(2) { background-image: radial-gradient(circle at 6px 6px, #2a3a9c 2.7px, transparent 3.2px); }
+  .cl-edge i:nth-child(3) { background-image: radial-gradient(circle at 6px 6px, #1d2780 4.8px, transparent 5.4px); }
+}
+@media (prefers-reduced-motion: reduce) { .cl-edge { opacity: 1; } }

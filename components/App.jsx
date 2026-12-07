@@ -76,6 +76,7 @@ function Clients() {
   const rows = [clientLogos.slice(0, half), clientLogos.slice(half)];
   return (
     <section className="clients" id="clients" aria-label="Trusted by" data-progress>
+      <span className="cl-edge" aria-hidden="true"><i /><i /><i /></span>
       <h2 className="eyebrow center">Trusted by leading brands &amp; government entities in the UAE</h2>
       {rows.map((r, k) => (
         <div key={k} className={`marquee logos${k ? ' rev' : ''}`}>
