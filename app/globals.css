@@ -1674,3 +1674,9 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
   .cl-edge i:nth-child(1) { background-size: 36px 36px, 36px 36px, auto, auto; background-image: linear-gradient(rgba(30,90,210,.30) 1px, transparent 1px), linear-gradient(90deg, rgba(30,90,210,.30) 1px, transparent 1px), repeating-linear-gradient(45deg, transparent 0 35px, rgba(30,90,210,.22) 35px 36px), repeating-linear-gradient(-45deg, transparent 0 35px, rgba(30,90,210,.14) 35px 36px); }
   .cl-edge i:nth-child(2) { background-size: 36px 36px; background-image: radial-gradient(circle at 0 0, rgba(30,123,255,.9) 1.8px, rgba(30,123,255,.25) 2.6px, rgba(30,123,255,.10) 5px, transparent 6px); }
 }
+
+/* robot head inside the network edge */
+.cl-bot { position: absolute; left: 50%; top: 4px; width: min(460px, 92vw); height: auto; transform: translateX(-50%); filter: drop-shadow(0 18px 30px rgba(39,39,128,.25)); animation: botFloat 6s ease-in-out infinite; }
+@keyframes botFloat { 0%,100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+@media (max-width: 700px) { .cl-bot { width: 330px; top: 0; } }
+@media (prefers-reduced-motion: reduce) { .cl-bot { animation: none; } }

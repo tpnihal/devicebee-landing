@@ -76,7 +76,27 @@ function Clients() {
   const rows = [clientLogos.slice(0, half), clientLogos.slice(half)];
   return (
     <section className="clients" id="clients" aria-label="Trusted by" data-progress>
-      <span className="cl-edge" aria-hidden="true"><i /><i /><i /></span>
+      <span className="cl-edge" aria-hidden="true"><i /><i /><i />
+        <svg className="cl-bot" viewBox="0 0 460 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bt-head" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".95" /><stop offset="1" stopColor="#dbe9ff" stopOpacity=".55" /></linearGradient>
+            <linearGradient id="bt-visor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#272780" /><stop offset="1" stopColor="#1e4fc0" /></linearGradient>
+            <radialGradient id="bt-eye"><stop offset="0" stopColor="#bfeaff" /><stop offset=".5" stopColor="#4fc3ff" /><stop offset="1" stopColor="#2b9be6" stopOpacity="0" /></radialGradient>
+          </defs>
+          <g stroke="#1e5ad2" strokeOpacity=".55" strokeWidth="1.4" strokeLinecap="round">
+            <path d="M168 84H96l-22-22H8" /><path d="M168 104H120l-18 18H28" /><path d="M292 84h72l22-22h66" /><path d="M292 104h48l18 18h74" />
+            <path d="M230 36V14" /><path d="M96 84V46" /><path d="M364 84V46" />
+          </g>
+          <g fill="#1e7bff"><circle cx="8" cy="62" r="3.4" /><circle cx="28" cy="122" r="3.4" /><circle cx="452" cy="62" r="3.4" /><circle cx="432" cy="122" r="3.4" /><circle cx="96" cy="46" r="3" /><circle cx="364" cy="46" r="3" /></g>
+          <rect x="160" y="44" width="140" height="96" rx="30" fill="url(#bt-head)" stroke="#272780" strokeOpacity=".85" strokeWidth="2.4" />
+          <rect x="144" y="76" width="12" height="38" rx="6" fill="#272780" fillOpacity=".85" /><rect x="304" y="76" width="12" height="38" rx="6" fill="#272780" fillOpacity=".85" />
+          <rect x="176" y="62" width="108" height="46" rx="20" fill="url(#bt-visor)" />
+          <circle cx="206" cy="85" r="15" fill="url(#bt-eye)" /><circle cx="254" cy="85" r="15" fill="url(#bt-eye)" />
+          <circle cx="206" cy="85" r="5.5" fill="#e8f7ff" /><circle cx="254" cy="85" r="5.5" fill="#e8f7ff" />
+          <path d="M214 124h32" stroke="#2b9be6" strokeWidth="3" strokeLinecap="round" /><path d="M222 131h16" stroke="#2b9be6" strokeOpacity=".6" strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M230 44V24" stroke="#272780" strokeWidth="2.4" strokeLinecap="round" /><circle cx="230" cy="18" r="6.5" fill="#2b9be6" /><circle cx="230" cy="18" r="11" fill="#2b9be6" fillOpacity=".22" />
+        </svg>
+      </span>
       <h2 className="eyebrow center">Trusted by leading brands &amp; government entities in the UAE</h2>
       {rows.map((r, k) => (
         <div key={k} className={`marquee logos${k ? ' rev' : ''}`}>
