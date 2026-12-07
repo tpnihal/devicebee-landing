@@ -1753,3 +1753,15 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
 .cl-edge{overflow-x:clip;overflow-y:visible;left:0;right:0}
 .cl-arch .ca-1{stroke:#272780;stroke-width:2px;opacity:.4}
 .cl-arch .ca-2{stroke:#2b9be6;stroke-width:3px;opacity:1}
+
+/* 404 page */
+.nf{min-height:calc(100vh - 120px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:150px 24px 80px;position:relative;overflow:hidden;}
+.nf-bot{width:min(300px,70vw);height:auto;filter:drop-shadow(0 18px 26px rgba(39,39,128,.2));}
+.nf-code{font-family:var(--font-sora),sans-serif;font-weight:800;font-size:clamp(84px,16vw,170px);line-height:1;margin:6px 0 0;background:linear-gradient(180deg,#272780,#2b9be6);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.04em}
+.nf h1{font-size:clamp(22px,3.4vw,34px);margin:6px 0 10px;color:var(--ink,#0d1140)}
+.nf-sub{max-width:460px;color:#4a5280;margin:0 0 24px}
+.nf-cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.nf-links{list-style:none;display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin:28px 0 0;padding:0}
+.nf-links a{color:#272780;font-weight:600;text-decoration:none;border-bottom:2px solid rgba(43,155,230,.4)}
+.nf .bt-eyes{transform-box:fill-box;transform-origin:center;animation:btBlink 5s infinite}
+@media (prefers-reduced-motion:reduce){.nf-bot,.nf-bot *{animation:none!important}}
