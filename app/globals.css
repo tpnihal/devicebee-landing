@@ -1621,3 +1621,29 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
   .cl-edge i:nth-child(3) { background-image: radial-gradient(circle at 6px 6px, #1d2780 4.8px, transparent 5.4px); }
 }
 @media (prefers-reduced-motion: reduce) { .cl-edge { opacity: 1; } }
+
+/* Trusted-by edge v2: AI / network pattern (grid lines + glowing nodes + halftone) dissolving into the navy band */
+.cl-edge i:nth-child(1) {
+  background-image:
+    linear-gradient(rgba(30,90,210,.42) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30,90,210,.42) 1px, transparent 1px),
+    repeating-linear-gradient(45deg, transparent 0 47px, rgba(30,90,210,.30) 47px 48px);
+  background-size: 48px 48px, 48px 48px, auto;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 35%, #000 70%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 35%, #000 70%, transparent 100%);
+}
+.cl-edge i:nth-child(2) {
+  background-image:
+    radial-gradient(circle at 0 0, #1e7bff 3.2px, rgba(30,123,255,.40) 3.8px, rgba(30,123,255,.18) 9px, transparent 10px),
+    radial-gradient(circle at 8px 8px, rgba(30,90,210,.6) 1.5px, transparent 2px);
+  background-size: 48px 48px, 16px 16px;
+  background-position: 0 0, 0 0;
+  -webkit-mask-image: linear-gradient(180deg, transparent 8%, #000 40%, #000 70%, transparent 95%);
+  mask-image: linear-gradient(180deg, transparent 8%, #000 40%, #000 70%, transparent 95%);
+}
+.cl-edge i:nth-child(3) { opacity: .92; background-image: radial-gradient(circle at 8px 8px, #1d2780 5.6px, transparent 6.4px); -webkit-mask-image: linear-gradient(180deg, transparent 60%, #000 90%); mask-image: linear-gradient(180deg, transparent 60%, #000 90%); }
+@media (max-width: 700px) {
+  .cl-edge i:nth-child(1) { background-size: 36px 36px, 36px 36px, auto; background-image: linear-gradient(rgba(30,90,210,.42) 1px, transparent 1px), linear-gradient(90deg, rgba(30,90,210,.42) 1px, transparent 1px), repeating-linear-gradient(45deg, transparent 0 35px, rgba(30,90,210,.30) 35px 36px); }
+  .cl-edge i:nth-child(2) { background-size: 36px 36px, 12px 12px; background-image: radial-gradient(circle at 0 0, #1e7bff 2.6px, rgba(30,123,255,.40) 3.1px, rgba(30,123,255,.18) 7px, transparent 8px), radial-gradient(circle at 6px 6px, rgba(43,155,230,.55) 1.1px, transparent 1.6px); }
+  .cl-edge i:nth-child(3) { background-image: radial-gradient(circle at 6px 6px, #1d2780 4.4px, transparent 5.1px); }
+}
