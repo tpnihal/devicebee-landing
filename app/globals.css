@@ -1693,3 +1693,23 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
   .cl-edge { height: 122px; }
   .cl-bot { top: 6px; }
 }
+
+/* v5: wavy, translucent light-blue border; robot cables curve down and join the network inside the band */
+.home .clients { padding-top: 250px; }
+.home .clients::before, .home .clients::after { inset: 150px 0 0; -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 34 C200 6 380 58 620 30 C760 2 900 40 1000 26 C1100 14 1160 50 1260 38 C1340 28 1400 34 1440 22 V60 H0Z'/%3E%3C/svg%3E"), linear-gradient(#000, #000); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 34 C200 6 380 58 620 30 C760 2 900 40 1000 26 C1100 14 1160 50 1260 38 C1340 28 1400 34 1440 22 V60 H0Z'/%3E%3C/svg%3E"), linear-gradient(#000, #000); -webkit-mask-size: 100% 60px, 100% calc(100% - 59px); mask-size: 100% 60px, 100% calc(100% - 59px); -webkit-mask-position: 0 0, 0 59px; mask-position: 0 0, 0 59px; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.cl-edge { height: 220px; }
+.cl-wave { position: absolute; left: 0; top: 50px; width: 100%; height: 210px; overflow: visible; }
+.cl-bot { top: 8px; }
+@media (max-width: 700px) {
+  .home .clients { padding-top: 175px; }
+  .home .clients::before, .home .clients::after { inset: 107px 0 0; }
+  .cl-edge { height: 150px; }
+  .cl-wave { top: 36px; height: 150px; }
+}
+
+/* v5b: softer joins between robot, wave and the Trusted-by heading */
+.home .clients { padding-top: 292px; }
+.cl-edge::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 230px; background: radial-gradient(340px 130px at 50% 150px, rgba(43,155,230,.30), transparent 72%), radial-gradient(900px 90px at 50% 190px, rgba(43,155,230,.16), transparent 75%); }
+.cl-wave g[stroke] { stroke-width: 1.3px; opacity: .85; }
+.cl-wave g[stroke-width="7"] { stroke-width: 6px; opacity: .8; }
+@media (max-width: 700px) { .home .clients { padding-top: 205px; } .cl-edge::before { height: 160px; background: radial-gradient(220px 90px at 50% 100px, rgba(43,155,230,.30), transparent 72%); } }

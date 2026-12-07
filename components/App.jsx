@@ -77,17 +77,38 @@ function Clients() {
   return (
     <section className="clients" id="clients" aria-label="Trusted by" data-progress>
       <span className="cl-edge" aria-hidden="true"><i /><i /><i />
+        <svg className="cl-wave" viewBox="0 0 1440 210" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="bt-cab" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="210"><stop offset="0" stopColor="#2b9be6" stopOpacity=".95" /><stop offset=".5" stopColor="#2b9be6" stopOpacity=".9" /><stop offset=".62" stopColor="#bfe0ff" stopOpacity=".8" /><stop offset="1" stopColor="#ffffff" stopOpacity=".45" /></linearGradient></defs>
+          <path d="M0 100 C200 72 380 124 620 96 C760 68 900 106 1000 92 C1100 80 1160 116 1260 104 C1340 94 1400 100 1440 88 L1440 122 C1400 134 1340 128 1260 138 C1160 150 1100 114 1000 126 C900 140 760 102 620 130 C380 158 200 106 0 134 Z" fill="#2b9be6" fillOpacity=".12" />
+          <path d="M0 116 C200 88 380 140 620 112 C760 84 900 122 1000 108 C1100 96 1160 132 1260 120 C1340 110 1400 116 1440 104 L1440 122 C1400 134 1340 128 1260 138 C1160 150 1100 114 1000 126 C900 140 760 102 620 130 C380 158 200 106 0 134 Z" fill="#2b9be6" fillOpacity=".20" />
+          <path d="M0 122 C200 94 380 146 620 118 C760 90 900 128 1000 114 C1100 102 1160 138 1260 126 C1340 116 1400 122 1440 110" stroke="#2b9be6" strokeOpacity=".45" strokeWidth="1.4" style={{ vectorEffect: "non-scaling-stroke" }} />
+          <g stroke="url(#bt-cab)" strokeWidth="1.8" strokeLinecap="round" style={{ vectorEffect: "non-scaling-stroke" }}>
+          <path d="M720 56 C610 56 560 24 470 62 S330 150 220 150 S120 130 60 168" />
+          <path d="M720 72 C640 72 600 112 520 120 S400 170 300 182" />
+          <path d="M706 118 C700 160 640 150 600 196" />
+          <path d="M720 56 C830 56 880 24 970 62 S1110 150 1220 150 S1320 130 1380 168" />
+          <path d="M720 72 C800 72 840 112 920 120 S1040 170 1140 182" />
+          <path d="M734 118 C740 160 800 150 840 196" />
+          </g>
+          <g stroke="url(#bt-cab)" strokeWidth="7" strokeLinecap="round" style={{ vectorEffect: "non-scaling-stroke" }}>
+          <path d="M470 62h.01" />
+          <path d="M220 150h.01" />
+          <path d="M60 168h.01" />
+          <path d="M300 182h.01" />
+          <path d="M600 196h.01" />
+          <path d="M970 62h.01" />
+          <path d="M1220 150h.01" />
+          <path d="M1380 168h.01" />
+          <path d="M1140 182h.01" />
+          <path d="M840 196h.01" />
+          </g>
+        </svg>
         <svg className="cl-bot" viewBox="0 0 460 170" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="bt-head" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".95" /><stop offset="1" stopColor="#dbe9ff" stopOpacity=".55" /></linearGradient>
             <linearGradient id="bt-visor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#272780" /><stop offset="1" stopColor="#1e4fc0" /></linearGradient>
             <radialGradient id="bt-eye"><stop offset="0" stopColor="#bfeaff" /><stop offset=".5" stopColor="#4fc3ff" /><stop offset="1" stopColor="#2b9be6" stopOpacity="0" /></radialGradient>
           </defs>
-          <g stroke="#1e5ad2" strokeOpacity=".55" strokeWidth="1.4" strokeLinecap="round">
-            <path d="M168 84H96l-22-22H8" /><path d="M168 104H120l-18 18H28" /><path d="M292 84h72l22-22h66" /><path d="M292 104h48l18 18h74" />
-            <path d="M230 36V14" /><path d="M96 84V46" /><path d="M364 84V46" />
-          </g>
-          <g fill="#1e7bff"><circle cx="8" cy="62" r="3.4" /><circle cx="28" cy="122" r="3.4" /><circle cx="452" cy="62" r="3.4" /><circle cx="432" cy="122" r="3.4" /><circle cx="96" cy="46" r="3" /><circle cx="364" cy="46" r="3" /></g>
           <rect x="160" y="44" width="140" height="96" rx="30" fill="url(#bt-head)" stroke="#272780" strokeOpacity=".85" strokeWidth="2.4" />
           <rect x="144" y="76" width="12" height="38" rx="6" fill="#272780" fillOpacity=".85" /><rect x="304" y="76" width="12" height="38" rx="6" fill="#272780" fillOpacity=".85" />
           <rect x="176" y="62" width="108" height="46" rx="20" fill="url(#bt-visor)" />
