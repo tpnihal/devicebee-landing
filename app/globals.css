@@ -1720,3 +1720,7 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
 .cl-wave g[stroke] { stroke-width: 1.1px; opacity: .6; }
 .cl-wave g[stroke-width="7"] { stroke-width: 5px; opacity: .6; }
 @media (max-width: 700px) { .cl-bot { width: 250px; top: 34px; } }
+
+/* edge v7: soft glow pool under robot, gradient ribbon (no flat shelf) */
+.cl-edge::before{display:block;content:"";position:absolute;left:50%;top:70px;width:min(640px,90vw);height:150px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(43,155,230,.28),rgba(43,155,230,0));filter:blur(6px);pointer-events:none}
+@media (max-width:700px){.cl-edge::before{top:50px;height:110px}}
