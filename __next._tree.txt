@@ -4,4 +4,4 @@
 :HL["/_next/static/media/feb2f285727f28c4-s.p.3exb-h8lm0x2z.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/devicebee-logo.png","image"]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"e_XxV5lCUofXSN363x3Yi","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"WHyAiSpwVon38M-dvVoGW","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
