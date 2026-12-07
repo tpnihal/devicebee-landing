@@ -7,7 +7,7 @@ export const jsonld = {
       '@type': 'ProfessionalService',
       name: 'DeviceApps Technologies',
       url: `${SITE_URL}/`,
-      logo: `${SITE_URL}/devicebee-logo.png`,
+      logo: `${SITE_URL}/deviceapps-logo.png`,
       telephone: PHONE,
       priceRange: '$$',
       address: {

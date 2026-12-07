@@ -164,7 +164,7 @@ export function Footer() {
     <footer className="footer">
       <div className="wrap footer-grid">
         <div className="f-brand">
-          <img src="/devicebee-logo.png" alt="DeviceApps" width="150" height="40" loading="lazy" />
+          <img src="/deviceapps-logo.png" alt="DeviceApps" width="150" height="36" loading="lazy" />
           <p>Building digital experiences that connect brands with people in a dynamic world. Proudly based in Dubai, UAE.</p>
           <ul className="socials">{socials.map(([n, h]) => <li key={n}><a href={h} target="_blank" rel="noopener">{n}</a></li>)}</ul>
         </div>
@@ -318,7 +318,7 @@ export function Header({ active = '' }) {
       <header className={`site-header${scrolled ? ' is-scrolled' : ''}${mega ? ' has-mega' : ''}`} onMouseLeave={leave}>
         <div className="header-pill">
           <a href="/" className="brand" aria-label="DeviceApps home">
-            <img src="/devicebee-logo.png" alt="DeviceApps" width="140" height="37" />
+            <img src="/deviceapps-logo.png" alt="DeviceApps" width="150" height="36" />
           </a>
           <nav className="main-nav" aria-label="Main" ref={navRef}>
             <span className={`nav-pill${pill ? ' on' : ''}`} style={pill ? { '--x': `${pill.x}px`, '--w': `${pill.w}px` } : undefined} aria-hidden="true" />
@@ -467,7 +467,7 @@ function ChatFab() {
       )}
       <a className="cf-btn" href={href} target="_blank" rel="noopener" aria-label="Chat with DeviceApps on WhatsApp">
         <span className="cf-ring" aria-hidden="true" />
-        <img src="/devicebee-icon.png" alt="" width="34" height="34" />
+        <img src="/deviceapps-icon.png" alt="" width="34" height="34" />
         <i className="cf-wa" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="#fff"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2Zm5.8 14.1c-.25.7-1.46 1.34-2 1.4-.52.06-1.17.09-1.9-.12a17 17 0 0 1-1.72-.64c-3.03-1.31-5-4.37-5.15-4.57-.15-.2-1.23-1.64-1.23-3.12 0-1.49.78-2.22 1.05-2.52.27-.3.6-.38.8-.38l.57.01c.19.01.43-.07.67.5.25.6.84 2.06.92 2.2.07.16.12.33.02.53-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.3-.13.6.17.3.77 1.27 1.65 2.05 1.13 1 2.09 1.31 2.39 1.46.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.18 1.42Z"/></svg></i>
         <span className="cf-label">Chat with us</span>
       </a>

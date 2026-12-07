@@ -15,14 +15,14 @@ export const metadata = {
   description,
   // Demo on a temporary domain: keep it out of search engines. Remove before going live.
   robots: { index: false, follow: false },
-  icons: { icon: '/favicon.png', apple: '/favicon.png' },
+  icons: { icon: '/favicon.png', apple: '/apple-touch-icon.png' },
   openGraph: {
     type: 'website',
     siteName: 'DeviceApps',
     title,
     description: 'iOS, Android, cross-platform and web apps built by a local Dubai team. 700+ projects delivered for 150+ clients.',
     url: '/',
-    images: ['/devicebee-logo.png'],
+    images: ['/deviceapps-logo.png'],
   },
   twitter: { card: 'summary_large_image' },
 };
@@ -33,7 +33,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${sora.variable} ${jakarta.variable}`} suppressHydrationWarning>
       <head>
-        <link rel="preload" as="image" href="/devicebee-logo.png" />
+        <link rel="preload" as="image" href="/deviceapps-logo.png" />
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
       <body>
