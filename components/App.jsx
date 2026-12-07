@@ -305,13 +305,31 @@ function Industries() {
     setPg({ w, x: (el.scrollLeft / max) * (100 - w) });
   };
   useEffect(() => { upd(); window.addEventListener('resize', upd); return () => window.removeEventListener('resize', upd); }, []);
-  const go = (d) => { const el = tr.current; if (!el) return; const c = el.querySelector('li'); el.scrollBy({ left: d * (c ? c.offsetWidth + 20 : 360), behavior: 'smooth' }); };
+  const hold = useRef(false), vis = useRef(false), last = useRef(0);
+  const go = (d, auto) => {
+    const el = tr.current; if (!el) return;
+    if (!auto) last.current = Date.now();
+    const c = el.querySelector('li'), step = c ? c.offsetWidth + 20 : 360;
+    const end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 8;
+    if (auto && end) el.scrollTo({ left: 0, behavior: 'smooth' });
+    else el.scrollBy({ left: d * step, behavior: 'smooth' });
+  };
+  useEffect(() => {
+    const el = tr.current; if (!el) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const io = new IntersectionObserver(([e]) => { vis.current = e.isIntersecting; }, { threshold: 0.35 });
+    io.observe(el);
+    const t = setInterval(() => { if (vis.current && !hold.current && !document.hidden && Date.now() - last.current > 4000) go(1, true); }, 3500);
+    let rel; const touch = () => { hold.current = true; last.current = Date.now(); clearTimeout(rel); rel = setTimeout(() => { hold.current = false; }, 6000); };
+    el.addEventListener('touchstart', touch, { passive: true }); el.addEventListener('wheel', touch, { passive: true });
+    return () => { clearInterval(t); io.disconnect(); clearTimeout(rel); el.removeEventListener('touchstart', touch); el.removeEventListener('wheel', touch); };
+  }, []);
   return (
     <section className="section ind" id="industries" aria-label="Industries we build for">
       <div className="wrap">
         <Head kicker="Industries" title={<>Mobile apps and AI built for <em>every industry in the UAE.</em></>} text="From hospitals and banks to restaurants, shops and fleets, we build app and software solutions around how your industry really works." />
       </div>
-      <div className="ind-wrap">
+      <div className="ind-wrap" onMouseEnter={() => { hold.current = true; }} onMouseLeave={() => { hold.current = false; }} onFocus={() => { hold.current = true; }} onBlur={() => { hold.current = false; }}>
         <ul className="ind-track" ref={tr} onScroll={upd} tabIndex={0} aria-label="Industry cards, scroll sideways">
           {IND.map((x, i) => (
             <li key={x.t} className={`ind-card ic-${i % 3}`}>
