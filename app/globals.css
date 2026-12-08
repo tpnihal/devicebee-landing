@@ -1915,3 +1915,5 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
 @media (prefers-reduced-motion:reduce){.lg-pill{transition:none}}
 @media (max-width:900px){.lg-toc{padding:12px 0 12px 14px;background:none;border:0}.lg-toc-t{display:none}.lg-toc ol{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding-right:14px;scrollbar-width:none}.lg-toc ol::-webkit-scrollbar{display:none}.lg-toc a{white-space:nowrap;padding:9px 14px;border-radius:999px;background:#f4f9ff;border:1px solid var(--line)}.lg-toc a b{display:none}}
 .lg-grid>*{min-width:0}.lg-toc ol{max-width:100%}
+
+.pc-empty{text-align:center;padding:72px 24px;border:1px dashed rgba(39,39,128,.25);border-radius:24px;background:linear-gradient(180deg,#f6f9ff,#fff)}.pc-empty h2{font-size:clamp(1.4rem,3vw,2rem);color:#0d1140;margin:0 0 10px}.pc-empty p{max-width:460px;margin:0 auto 22px;color:#4b5280}

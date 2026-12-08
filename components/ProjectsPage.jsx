@@ -23,7 +23,7 @@ function HeroBg() {
 }
 
 export default function ProjectsPage() {
-  const tags = ['All', ...new Set(projectList.map((p) => p.tag))];
+  const tags = ['All', ...new Set([...projectList.map((p) => p.tag), 'Ecommerce', 'Transportation', 'Fintech'])];
   const [tag, setTag] = useState('All');
   const list = projectList.filter((p) => tag === 'All' || p.tag === tag);
   const bar = useRef(null), sent = useRef(null), btns = useRef({});
@@ -63,6 +63,9 @@ export default function ProjectsPage() {
       </div>
       <section className="stack-sec" aria-label="Projects">
         <div className="wrap stack">
+          {list.length === 0 && (
+            <div className="pc-empty"><h2>{tag} projects</h2><p>New {tag.toLowerCase()} case studies are being added. Tell us about your idea and we will share relevant work.</p><a className="btn btn-primary" href="#contact">Get a free quote</a></div>
+          )}
           {list.map((p, i) => (
             <article key={p.slug} className="stack-card" data-stack-card style={{ '--i': i }}>
               <div className={`stack-inner hue-${p.hue}`}>
