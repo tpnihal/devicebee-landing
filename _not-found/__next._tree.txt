@@ -1,6 +1,6 @@
-:HL["/_next/static/chunks/30kiyyam6iz54.css","style"]
+:HL["/_next/static/chunks/0chosefm0f8fl.css","style"]
 :HL["/_next/static/chunks/1vmm5cms6z667.css","style"]
 :HL["/deviceapps-logo.png","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"cJ7rjVrS83vzJwyz4Bvky","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"0dLesDP96jMfbzVMCI03I","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
