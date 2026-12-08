@@ -178,6 +178,7 @@ export function Footer() {
       <div className="wrap giant" aria-hidden="true">DeviceApps</div>
       <div className="wrap f-bottom">
         <p>© 2026 DeviceApps Technologies, a brand of Soft Device Apps Web Design, registered with the Dubai Department of Economy.</p>
+        <p className="f-legal"><a href="/legal/#terms">Terms &amp; Conditions</a><a href="/legal/#privacy">Privacy Policy</a></p>
         <p className="f-credit">Designed by <a href="https://a1rank.com" target="_blank" rel="noopener">A1 Rank</a></p>
         <a href="#top">Back to top ↑</a>
       </div>
