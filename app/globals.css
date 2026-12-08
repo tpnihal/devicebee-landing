@@ -1874,3 +1874,13 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
 .ind-card:hover .ind-scene{color:rgba(255,255,255,.3)}
 .ind-card .ind-art{display:none}
 @media (max-width:700px){.ind-scene{height:120px}}
+
+/* project cards: living phone mockups (float + glass sheen), CSS only */
+.stack-art .pa-phone{animation:paFloat 6s ease-in-out infinite;will-change:transform}
+.stack-art .pa-back{animation-delay:-3s}
+@keyframes paFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.stack-art .pa-phone::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 48%,transparent 60%);background-size:260% 100%;background-position:150% 0;animation:paSheen 5.5s ease-in-out infinite}
+@keyframes paSheen{0%,55%{background-position:150% 0}100%{background-position:-60% 0}}
+.stack-art .pa-front .screen .scr>*:last-child{animation:paPulse 2.6s ease-in-out infinite}
+@keyframes paPulse{0%,100%{opacity:1}50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.stack-art .pa-phone,.stack-art .pa-phone::after,.stack-art .pa-front .screen .scr>*:last-child{animation:none}}
