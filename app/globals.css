@@ -1865,3 +1865,12 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
 @media (max-width:700px){.stores .st-b{padding:6px 11px 6px 9px;font-size:12px}.stores .st-b small{font-size:8.5px}}
 .stack-act{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-top:18px}.stack-act .stores{margin:0!important;padding:0}.stack-act .tc-link{margin:0}
 .stores .st-b,.stores .st-b>span{white-space:nowrap}@media (max-width:700px){.stores{gap:6px}.stores .st-b{gap:6px;padding:6px 9px 6px 8px;font-size:11.5px}.stores .st-b small{font-size:8px}.stores .st-b svg{width:15px;height:15px}}
+
+/* industries: light colour-matched scene illustration behind each card */
+.ind-scene{position:absolute;left:0;right:0;bottom:0;width:100%;height:56%;z-index:-1;color:rgba(255,255,255,.26);pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 55%);mask-image:linear-gradient(180deg,transparent 0,#000 55%);transition:transform .9s var(--ease),color .5s}
+.ind-card:hover .ind-scene{transform:translateY(-6px);color:rgba(255,255,255,.36)}
+.ind-card .ind-art{opacity:.14}
+.ind-scene{height:150px;color:rgba(255,255,255,.2);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 45%);mask-image:linear-gradient(180deg,transparent 0,#000 45%)}
+.ind-card:hover .ind-scene{color:rgba(255,255,255,.3)}
+.ind-card .ind-art{display:none}
+@media (max-width:700px){.ind-scene{height:120px}}

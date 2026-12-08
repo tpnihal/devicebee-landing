@@ -295,6 +295,18 @@ const IND = [
   { t: 'Real Estate', href: '/services/web-development/', ic: 'globe', tags: ['Property Listings', 'Virtual Tours', 'CRM & Leads', 'Tenant Portals'] },
 ];
 
+const SCENES = {
+  shield: <><path d="M0 150h90l22-54 30 92 34-130 26 78 18-30h180" /><rect x="260" y="20" width="14" height="46" rx="3" /><rect x="244" y="36" width="46" height="14" rx="3" /><circle cx="60" cy="60" r="26" /><path d="M48 60h24M60 48v24" /></>,
+  chart: <><path d="M0 170 70 130 130 150 210 80 270 100 360 30" /><path d="M330 30h30v30" /><rect x="40" y="150" width="22" height="50" rx="4" /><rect x="110" y="120" width="22" height="80" rx="4" /><rect x="180" y="100" width="22" height="100" rx="4" /><rect x="250" y="70" width="22" height="130" rx="4" /><circle cx="300" cy="150" r="22" /><path d="M300 140v20M293 147h14" /></>,
+  cart: <><circle cx="90" cy="110" r="52" /><circle cx="90" cy="110" r="32" /><path d="M180 70v100M168 70v34a12 12 0 0 0 24 0V70M300 70c-22 18-22 60 0 70v30M300 70v100" /><path d="M60 40c0-14 14-14 14-28M90 40c0-14 14-14 14-28" /></>,
+  grid: <><rect x="30" y="90" width="86" height="86" rx="14" /><rect x="132" y="50" width="86" height="126" rx="14" /><rect x="234" y="110" width="86" height="66" rx="14" /><path d="M50 118h46M50 138h30M152 78h46M152 98h30M254 132h46" /><path d="M330 40c0-16 24-16 24 0v22h-24z" /></>,
+  rocket: <><path d="M0 170c60 0 70-60 130-60s70 50 130 20 60-80 110-80" strokeDasharray="6 8" /><circle cx="130" cy="110" r="9" /><circle cx="370" cy="50" r="9" /><rect x="170" y="40" width="96" height="48" rx="8" /><path d="M266 56h30l20 22v10h-50z" /><circle cx="196" cy="98" r="10" /><circle cx="284" cy="98" r="10" /></>,
+  globe: <><rect x="40" y="70" width="60" height="110" rx="4" /><rect x="116" y="30" width="70" height="150" rx="4" /><rect x="204" y="90" width="56" height="90" rx="4" /><path d="M0 180h400M60 92h20M60 116h20M60 140h20M136 56h30M136 82h30M136 108h30M136 134h30M222 112h20M222 136h20" /><path d="M300 180v-60l40-30 40 30v60" /><rect x="330" y="140" width="20" height="40" /></>,
+};
+function IndScene({ k }) {
+  return <svg className="ind-scene" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{SCENES[k]}</svg>;
+}
+
 function Industries() {
   const tr = useRef(null);
   const [pg, setPg] = useState({ x: 0, w: 30 });
@@ -334,6 +346,7 @@ function Industries() {
           {IND.map((x, i) => (
             <li key={x.t} className={`ind-card ic-${i % 3}`}>
               <span className="ind-art" aria-hidden="true"><DuoIcon name={x.ic} size={200} /></span>
+              <IndScene k={x.ic} />
               <div className="ind-top"><h3><a href={x.href} title={`${x.t} app development`}>{x.t}</a></h3><a href="#contact" className="ind-go" aria-label={`Start a ${x.t} project`}><Icon name="arrow" size={18} /></a></div>
               <ul className="ind-tags">{x.tags.map((t) => <li key={t}>{t}</li>)}</ul>
             </li>
