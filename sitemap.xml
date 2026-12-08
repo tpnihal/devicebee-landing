@@ -31,6 +31,11 @@
 <priority>0.8</priority>
 </url>
 <url>
+<loc>https://deviceapps.ae/legal/</loc>
+<changefreq>monthly</changefreq>
+<priority>0.8</priority>
+</url>
+<url>
 <loc>https://deviceapps.ae/blog/mvp-development-dubai-cost-timeline-features/</loc>
 <changefreq>monthly</changefreq>
 <priority>0.8</priority>
