@@ -1,8 +1,8 @@
-:HL["/_next/static/chunks/167o0vn9f8s02.css","style"]
-:HL["/_next/static/chunks/2aempatc2-zeg.css","style"]
+:HL["/_next/static/chunks/30kiyyam6iz54.css","style"]
+:HL["/_next/static/chunks/1vmm5cms6z667.css","style"]
+:HL["/_next/static/media/bc8ed407dc77c57a-s.p.1hey5yyym6mz_.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/_next/static/media/feb2f285727f28c4-s.p.3exb-h8lm0x2z.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/deviceapps-logo.png","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"blog","h":96,"c":"$Q2"}]]
-0:{"b":"rON-cR3P2KhUFwJ0yfy1z","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"cJ7rjVrS83vzJwyz4Bvky","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
