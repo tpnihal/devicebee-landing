@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect, useLayoutEffect } from 'react';
 import Icon from './Icon.jsx';
-import { Shell, Connect, ProjectArt } from './shared.jsx';
+import { Shell, Connect, ProjectArt, StoreBadges } from './shared.jsx';
 import { projectList } from './content.js';
 
 
@@ -74,9 +74,7 @@ export default function ProjectsPage() {
                       {p.clientLogo
                         ? <span className="pc-logo" role="img" aria-label={`${p.name} client logo`} style={{ '--src': `url(/logos/${p.clientLogo[0]}.webp)`, '--ar': p.clientLogo[1] / 64 }} />
                         : <span className="pc-logo ph" aria-hidden="true">Client logo</span>}
-                      {p.appIcon
-                        ? <img className="pc-app" src={p.appIcon} alt={`${p.name} app icon`} width="44" height="44" loading="lazy" />
-                        : <span className="pc-app ph" aria-hidden="true"><Icon name="phone" size={18} /></span>}
+                      {p.appIcon && <img className="pc-app" src={p.appIcon} alt={`${p.name} app icon`} width="44" height="44" loading="lazy" />}
                     </div>
                     <p className="w-tag">{p.tag}</p>
                     <h2>{p.name}</h2>
@@ -84,7 +82,7 @@ export default function ProjectsPage() {
                     {p.stats
                       ? <dl>{p.stats.map(([v, l]) => <div key={l}><dt>{l}</dt><dd>{v}</dd></div>)}</dl>
                       : <ul className="tags stack-plat">{p.platforms.map((t) => <li key={t}>{t}</li>)}</ul>}
-                    <span className="tc-link">View case study <Icon name="arrow" size={16} /></span>
+                    <div className="stack-act"><StoreBadges /><span className="tc-link">View case study <Icon name="arrow" size={16} /></span></div>
                   </div>
                 </div>
               </div>

@@ -528,6 +528,27 @@ export function Connect() {
   );
 }
 
+
+/* App Store / Google Play marks (inline SVG, no external files). Pass `href` per store once real app links exist. */
+const APPLE = 'M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701';
+export function AppleMark({ size = 18 }) { return <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true"><path d={APPLE} fill="currentColor" /></svg>; }
+export function PlayMark({ size = 18 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 1.6 13.4 12 3 22.4Z" fill="#00c3ff" /><path d="M3 1.6 17 9.6 13.4 12Z" fill="#00f076" />
+      <path d="M17 9.6 21.5 12 17 14.4 13.4 12Z" fill="#ffd500" /><path d="M3 22.4 13.4 12 17 14.4Z" fill="#ff3a44" />
+    </svg>
+  );
+}
+export function StoreBadges({ compact = false }) {
+  return (
+    <p className={`stores${compact ? ' compact' : ''}`}>
+      <span className="st-b" aria-label="Available on the App Store"><AppleMark size={compact ? 16 : 18} />{!compact && <span><small>Download on the</small>App Store</span>}</span>
+      <span className="st-b" aria-label="Available on Google Play"><PlayMark size={compact ? 16 : 18} />{!compact && <span><small>Get it on</small>Google Play</span>}</span>
+    </p>
+  );
+}
+
 export function QuoteForm({ service = '', modal = false }) {
   const [picked, setPicked] = useState(service ? [service] : []);
   const [sent, setSent] = useState(false);

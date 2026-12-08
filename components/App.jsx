@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Icon from './Icon.jsx';
 import DuoIcon from './DuoIcon.jsx';
-import { Shell, Phone, Head, Faq, Connect, WhyRail, Counter } from './shared.jsx';
+import { Shell, Phone, Head, Faq, Connect, WhyRail, Counter, StoreBadges } from './shared.jsx';
 import { serviceList, clientLogos } from './content.js';
 import { techPaths } from './techIcons.js';
 import {
@@ -225,7 +225,7 @@ function Work() {
                 <h3>{w.name}</h3>
                 <p>{w.text}</p>
                 <dl>{w.stats.map(([v, l]) => <div key={l}><dt>{l}</dt><dd>{v}</dd></div>)}</dl>
-                <p className="stores"><span>App Store</span><span>Google Play</span></p>
+                <StoreBadges />
               </div>
             </article>
           ))}

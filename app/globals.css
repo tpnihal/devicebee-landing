@@ -291,7 +291,7 @@ em { font-style: normal; background: var(--grad); -webkit-background-clip: text;
 .work-body dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 0; padding-top: 18px; border-top: 1px solid var(--line); }
 .work-body dt { font-size: 12px; color: var(--muted); } .work-body dd { margin: 0; font-size: 21px; font-weight: 800; color: var(--ink); }
 .stores { display: flex; gap: 8px; margin-top: auto !important; padding-top: 10px; }
-.stores span { font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 10px; background: var(--ink); color: #fff; }
+.stores > span:not(.st-b) { font-size: 12px; }
 .center-cta { text-align: center; margin-top: 50px; }
 
 /* Process */
@@ -1856,3 +1856,12 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
 .post-ph .pp-tag{position:relative;z-index:1;align-self:flex-start;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.2);backdrop-filter:blur(6px)}
 .post-ph.pi,.post-ph.pi~*{max-width:100%}
 @media (max-width:700px){.post-banner-wrap{margin-top:-14px}.post-ph{border-radius:20px}.post-ph.pb{aspect-ratio:16/9}.post-ph small{font-size:11px}}
+
+/* store badges: Apple + Google Play marks */
+.stores .st-b{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 11px;border-radius:12px;background:#0d1140;color:#fff;font-size:13px;font-weight:700;line-height:1.1}
+.stores .st-b>span{display:flex;flex-direction:column}
+.stores .st-b small{font-size:9px;font-weight:500;opacity:.8;letter-spacing:.02em}
+.stack-body .stores{margin:16px 0 0!important;padding:0}
+@media (max-width:700px){.stores .st-b{padding:6px 11px 6px 9px;font-size:12px}.stores .st-b small{font-size:8.5px}}
+.stack-act{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-top:18px}.stack-act .stores{margin:0!important;padding:0}.stack-act .tc-link{margin:0}
+.stores .st-b,.stores .st-b>span{white-space:nowrap}@media (max-width:700px){.stores{gap:6px}.stores .st-b{gap:6px;padding:6px 9px 6px 8px;font-size:11.5px}.stores .st-b small{font-size:8px}.stores .st-b svg{width:15px;height:15px}}
