@@ -73,6 +73,17 @@ export function ServiceDetail({ slug }) {
         </div>
       </section>
 
+      <section className="sx-band" aria-label="DeviceApps in numbers">
+        <div className="wrap">
+          <ul>
+            <li><b>700+</b><span>Apps launched</span></li>
+            <li><b>13+</b><span>Years in Dubai</span></li>
+            <li><b>4.9★</b><span>Google rating</span></li>
+            <li><b>UAE</b><span>Licensed company</span></li>
+          </ul>
+        </div>
+      </section>
+
       <section className="section soft" data-glow>
         <div className="wrap feat-grid">
           <Head kicker="What we deliver" title={<>Everything you need, <em>under one roof.</em></>} text={`Our ${s.title} team in Dubai covers strategy, design, engineering, launch and support.`} />
@@ -87,15 +98,22 @@ export function ServiceDetail({ slug }) {
       <section className="section">
         <div className="wrap">
           <Head center kicker="How we work" title={<>From idea to launch <em>in five clear steps.</em></>} />
-          <ol className="steps-row" data-progress data-steps>
-            {process.map((p, i) => (
-              <li key={p.n} data-reveal style={{ '--d': `${i * 70}ms` }}>
-                <span className="sr-n">{p.n}</span>
-                <h3>{p.title}</h3>
-                <p>{p.text}</p>
-              </li>
-            ))}
-          </ol>
+          <div className="steps-wave" data-progress data-steps>
+            <svg className="sw-curve" viewBox="0 0 1000 112" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <defs><linearGradient id="sw-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#2b9be6" /><stop offset="1" stopColor="#272780" /></linearGradient></defs>
+              <path className="sw-base" d="M100,28 C200,28 200,84 300,84 S400,28 500,28 S600,84 700,84 S800,28 900,28" pathLength="1" />
+              <path className="sw-prog" d="M100,28 C200,28 200,84 300,84 S400,28 500,28 S600,84 700,84 S800,28 900,28" pathLength="1" />
+            </svg>
+            <ol className="steps-row" data-progress data-steps>
+              {process.map((p, i) => (
+                <li key={p.n} data-reveal style={{ '--d': `${i * 70}ms` }}>
+                  <span className="sr-n">{p.n}</span>
+                  <h3>{p.title}</h3>
+                  <p>{p.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
 
@@ -107,17 +125,23 @@ export function ServiceDetail({ slug }) {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section rw-sec">
         <div className="wrap">
           <div className="head-row">
-            <Head kicker="Recent work" title={<>Products we have <em>launched.</em></>} />
+            <Head kicker="Recent work" title={<>Products we have <em>launched.</em></>} text={`Real apps shipped from our Dubai studio, the same team that will build your ${s.title.toLowerCase()}.`} />
             <a className="link-more" href="/projects/" data-reveal>All projects <Icon name="arrow" size={16} /></a>
           </div>
-          <div className="rel-grid">
+          <div className="rel-grid rw-grid">
             {projectList.slice(0, 3).map((p, i) => (
-              <a key={p.slug} href="/projects/" className="rel-card" data-reveal style={{ '--d': `${i * 80}ms` }}>
+              <a key={p.slug} href="/projects/" className="rel-card rw-card" data-reveal style={{ '--d': `${i * 80}ms` }}>
                 <span className="rel-art"><ProjectArt p={p} /></span>
-                <span className="rel-meta"><small>{p.tag}</small><b>{p.name}</b></span>
+                <span className="rw-body">
+                  <small className="rw-tag">{p.tag}</small>
+                  <b>{p.name}</b>
+                  <span className="rw-text">{p.text}</span>
+                  {p.stats && <span className="rw-stats">{p.stats.map(([v, l]) => <span key={l}><b>{v}</b>{l}</span>)}</span>}
+                  <span className="tc-link">View case study <Icon name="arrow" size={16} /></span>
+                </span>
               </a>
             ))}
           </div>
