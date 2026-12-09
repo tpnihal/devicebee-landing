@@ -5,6 +5,7 @@ import { Shell, Head, Faq, Connect, ProjectArt } from './shared.jsx';
 import { process } from './data.js';
 import { serviceList, allServices, projectList } from './content.js';
 import { techPaths, techFallback } from './techIcons.js';
+import ServiceVisual from './ServiceVisual.jsx';
 
 function TechMark({ name }) {
   const d = techPaths[name];
@@ -21,8 +22,9 @@ export function ServiceDetail({ slug }) {
   const others = serviceList.filter((x) => x.slug !== slug).slice(0, 3);
   return (
     <Shell active="Services">
-      <section className="s-hero" data-glow>
+      <section className="s-hero has-sv" data-glow>
         <div className="wrap s-hero-in">
+          <div className="sv-copy">
           <nav className="crumbs" aria-label="Breadcrumb" data-reveal><a href="/">Home</a><span>/</span><a href="/services/">Services</a><span>/</span><b>{s.title}</b></nav>
           <h1 data-reveal style={{ '--d': '80ms' }}><span className="eyebrow s-kw">{s.kw}</span>{s.heading}</h1>
           <p className="lead" data-reveal style={{ '--d': '160ms' }}>{s.lead}</p>
@@ -31,6 +33,8 @@ export function ServiceDetail({ slug }) {
             <a className="btn btn-glass" href="/projects/">See our projects</a>
           </div>
           <ul className="s-tags" data-reveal style={{ '--d': '320ms' }}>{s.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+          </div>
+          <ServiceVisual slug={slug} stack={s.stack} />
         </div>
       </section>
 
