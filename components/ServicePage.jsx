@@ -154,6 +154,15 @@ export function ServicesIndex() {
           <p className="eyebrow" data-reveal>Our services</p>
           <h1 data-reveal style={{ '--d': '80ms' }}>Mobile, web &amp; AI services in Dubai, <em>for what’s next.</em></h1>
           <p className="lead" data-reveal style={{ '--d': '160ms' }}>Mobile apps, web platforms and AI solutions designed and built by one local team in Dubai, serving clients across Dubai, Abu Dhabi and the UAE.</p>
+          <div className="sx-actions" data-reveal style={{ '--d': '240ms' }}>
+            <a className="btn btn-primary" href="#contact">Get a free quote <Icon name="arrow" size={16} /></a>
+            <a className="btn btn-outline" href="/projects/">See our work</a>
+          </div>
+          <ul className="sx-stats" data-reveal style={{ '--d': '320ms' }}>
+            <li><b>700+</b><span>Apps launched</span></li>
+            <li><b>13+</b><span>Years in Dubai</span></li>
+            <li><b>4.9★</b><span>Google rating</span></li>
+          </ul>
         </div>
       </section>
       <section className="section">
@@ -167,6 +176,12 @@ export function ServicesIndex() {
                 <span className="tc-link">Explore {s.title} <Icon name="arrow" size={16} /></span>
               </a>
             ))}
+            <a href="#contact" className="tint-card sx-cta" data-reveal style={{ '--d': '160ms' }}>
+              <span className="tc-icon"><Icon name="heart" size={24} /></span>
+              <h2>Not sure what you need?</h2>
+              <p>Tell us your idea and we will suggest the right service and a free estimate.</p>
+              <span className="tc-link">Talk to an expert <Icon name="arrow" size={16} /></span>
+            </a>
           </div>
         </div>
       </section>
