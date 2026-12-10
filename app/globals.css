@@ -2075,3 +2075,6 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
 .cb::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 76px; background: linear-gradient(180deg, transparent, rgba(39,39,128,.85)); z-index: 2; }
 @media (max-width: 560px) { .cb { transform: scale(.76); transform-origin: top center; margin-bottom: -100px; } .sv:has(.cb) { height: 330px; } }
 @media (prefers-reduced-motion: reduce) { .cb *, .cb { animation: none !important; } }
+
+/* Home: very light blue section blocks that fade at the edges (alternating with white) */
+.home #work.section, .home #choose.section, .home #faq.section { background: linear-gradient(180deg, #fff 0%, #f1f7ff 14%, #ebf4ff 50%, #f1f7ff 86%, #fff 100%); }
