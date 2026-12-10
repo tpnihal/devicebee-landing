@@ -57,6 +57,7 @@ export function ServiceDetail({ slug }) {
         </div>
       </section>
 
+      {!s.country && (
       <section className="section spot-sec">
         <div className="wrap">
           <Head kicker="In practice" title={<>See how we deliver <em>{s.title.toLowerCase()}.</em></>} />
@@ -81,6 +82,7 @@ export function ServiceDetail({ slug }) {
           })}
         </div>
       </section>
+      )}
 
       <section className="sx-band" aria-label="DeviceApps in numbers">
         <div className="wrap">
