@@ -1,0 +1,78 @@
+const common = (country, city) => [
+  `Native iOS and Android apps for ${country}`,
+  'Flutter and React Native cross-platform apps',
+  `${city} user research and UI design`,
+  'Backend, APIs and admin dashboards',
+  'Payments, maps and notifications',
+  'App Store and Google Play launch, then support',
+];
+const stack = ['Swift', 'Kotlin', 'Flutter', 'React Native', 'Node.js', 'AWS', 'Firebase', 'Figma'];
+
+const mk = (o) => ({
+  icon: 'phone', title: 'Mobile App Development', contact: 'Mobile App Development', stack, banner: o.banner, country: o.country,
+  slug: o.slug, crumb: o.crumb, kw: o.kw, seo: o.seo, desc: o.desc, short: o.short, tags: o.tags,
+  heading: o.heading, lead: o.lead, highlights: o.highlights, features: o.features || common(o.country, o.city), faq: o.faq,
+});
+
+export const locationList = [
+  mk({ slug: 'mobile-app-development-saudi-arabia', banner: 'sa', country: 'Saudi Arabia', city: 'Riyadh', crumb: 'Saudi Arabia',
+    kw: 'Mobile app development company in Saudi Arabia', seo: 'Mobile App Development in Saudi Arabia | DeviceApps',
+    desc: 'Mobile app development in Saudi Arabia: Arabic-first iOS and Android apps for Riyadh, Jeddah and Dammam businesses, built to support Vision 2030 goals.',
+    short: 'Arabic-first apps for Riyadh, Jeddah and Dammam.', tags: ['Riyadh', 'Jeddah', 'Arabic RTL', 'Vision 2030'],
+    heading: <>Mobile app development in <em>Saudi Arabia.</em></>,
+    lead: 'We design and build Arabic-first iOS and Android apps for companies in Riyadh, Jeddah and Dammam, aligned with the digital goals of Vision 2030. Our Dubai team works with you remotely and by video workshop.',
+    highlights: [
+      { icon: 'globe', title: 'Arabic-first design', text: 'Right-to-left layouts, Arabic typography and bilingual content from day one.' },
+      { icon: 'shield', title: 'Local payments and ID', text: 'Mada, Apple Pay and STC Pay, with options for Nafath sign-in where required.' },
+      { icon: 'clock', title: 'Same-day overlap', text: 'Riyadh is one hour behind Dubai, so reviews and calls happen in working hours.' },
+    ],
+    faq: [['Do you build Arabic and RTL apps?', 'Yes. Every app is designed bilingual with full right-to-left support, tested with Arabic content.'], ['Which payment methods do Saudi apps support?', 'We integrate Mada, Apple Pay, STC Pay and card gateways available in Saudi Arabia.'], ['How do you work with clients in Saudi Arabia?', 'Our Dubai team runs discovery by video, shares weekly demos and can travel for key workshops.']] }),
+  mk({ slug: 'mobile-app-development-uae', banner: 'uae', country: 'the UAE', city: 'Dubai', crumb: 'UAE',
+    kw: 'Mobile app development in the UAE', seo: 'Mobile App Development in the UAE | DeviceApps',
+    desc: 'Mobile app development in the UAE: iOS, Android and Flutter apps by a licensed Dubai team, with UAE Pass, local payments and Arabic support.',
+    short: 'iOS and Android apps by a licensed Dubai team.', tags: ['Dubai', 'Abu Dhabi', 'UAE Pass', 'Bilingual'],
+    heading: <>Mobile app development in <em>the UAE.</em></>,
+    lead: 'A licensed Dubai company building iOS, Android and Flutter apps for startups, enterprises and government across Dubai, Abu Dhabi and the wider UAE.',
+    highlights: [
+      { icon: 'pin', title: 'Based in Dubai', text: 'Meet us in person at Dubai Outsource City, or work with us remotely.' },
+      { icon: 'shield', title: 'UAE Pass and payments', text: 'UAE Pass sign-in, Apple Pay, Tabby, Telr and local payment gateways.' },
+      { icon: 'globe', title: 'Arabic and English', text: 'Bilingual interfaces that feel natural to residents and visitors.' },
+    ],
+    faq: [['Are you a licensed UAE company?', 'Yes. DeviceApps is registered with the Dubai Department of Economy and based in Dubai Outsource City.'], ['Can you integrate UAE Pass?', 'Yes. We have integrated UAE Pass sign-in and government APIs in live apps.'], ['How long does a UAE app take?', 'A typical first release takes eight to sixteen weeks, depending on scope. We give a clear timeline after discovery.']] }),
+  mk({ slug: 'mobile-app-development-singapore', banner: 'sg', country: 'Singapore', city: 'Singapore', crumb: 'Singapore',
+    kw: 'Mobile app development company in Singapore', seo: 'Mobile App Development in Singapore | DeviceApps',
+    desc: 'Mobile app development for Singapore businesses: fast iOS and Android apps with Singpass, PayNow and PDPA-aware design, built by a remote Dubai team.',
+    short: 'Fast iOS and Android apps for Singapore businesses.', tags: ['Singapore', 'Singpass', 'PayNow', 'PDPA'],
+    heading: <>Mobile app development in <em>Singapore.</em></>,
+    lead: 'We build clean, fast iOS and Android apps for Singapore startups and enterprises, with PDPA-aware design and local integrations. Our Dubai team works remotely with video workshops and weekly demos.',
+    highlights: [
+      { icon: 'rocket', title: 'Built for speed', text: 'Lightweight apps and clear sprints for fast-moving Singapore markets.' },
+      { icon: 'shield', title: 'Local integrations', text: 'Singpass, PayNow and popular payment gateways, with PDPA-aware data handling.' },
+      { icon: 'globe', title: 'Multilingual ready', text: 'English, Chinese, Malay and Tamil content supported in the same app.' },
+    ],
+    faq: [['Can you integrate Singpass and PayNow?', 'Yes. We can integrate Singpass sign-in and PayNow payments where your use case allows.'], ['How do you handle data protection?', 'We design with PDPA principles in mind: minimal data, clear consent and secure storage in your preferred region.'], ['How do you work across time zones?', 'Singapore is four hours ahead of Dubai, so we agree fixed overlap hours for calls and demos.']] }),
+  mk({ slug: 'mobile-app-development-london', banner: 'uk', country: 'London and the UK', city: 'London', crumb: 'London',
+    kw: 'Mobile app development company in London', seo: 'Mobile App Development in London | DeviceApps',
+    desc: 'Mobile app development for London businesses: iOS and Android apps with UK GDPR, accessibility and Open Banking in mind, delivered by a remote Dubai team.',
+    short: 'iOS and Android apps for London and UK teams.', tags: ['London', 'UK GDPR', 'Accessibility', 'Open Banking'],
+    heading: <>Mobile app development in <em>London.</em></>,
+    lead: 'We build iOS and Android apps for London startups, scale-ups and enterprises, designed for UK GDPR and accessibility. A dedicated Dubai team works remotely, with calls scheduled in your working day.',
+    highlights: [
+      { icon: 'shield', title: 'UK GDPR aware', text: 'Consent, data minimisation and secure hosting designed in from the start.' },
+      { icon: 'users', title: 'Accessible by design', text: 'Interfaces built to WCAG guidance, with testing on real devices.' },
+      { icon: 'clock', title: 'Calls in your day', text: 'Dubai is four hours ahead of London, giving a comfortable overlap each afternoon.' },
+    ],
+    faq: [['Do you design for UK GDPR?', 'Yes. We build consent, deletion and data-handling flows with UK GDPR in mind and host in the region you choose.'], ['Can you add payments and Open Banking?', 'Yes. We integrate Stripe, Apple Pay, Google Pay and Open Banking providers.'], ['Are you based in London?', 'No. Our team is in Dubai and works with London clients remotely, with video workshops and weekly demos.']] }),
+  mk({ slug: 'mobile-app-development-australia', banner: 'au', country: 'Australia', city: 'Sydney', crumb: 'Australia',
+    kw: 'Mobile app development company in Australia', seo: 'Mobile App Development in Australia | DeviceApps',
+    desc: 'Mobile app development for Australian businesses: iOS and Android apps with PayID, Privacy Act awareness and clear communication, built by a remote Dubai team.',
+    short: 'iOS and Android apps for Sydney and Melbourne teams.', tags: ['Sydney', 'Melbourne', 'PayID', 'Privacy Act'],
+    heading: <>Mobile app development in <em>Australia.</em></>,
+    lead: 'We build iOS and Android apps for Australian startups and businesses in Sydney, Melbourne and beyond, with clear weekly demos and a Dubai team that works to a schedule that suits you.',
+    highlights: [
+      { icon: 'chat', title: 'Clear communication', text: 'Weekly demos, a shared board and written updates so you always know progress.' },
+      { icon: 'shield', title: 'Privacy-aware builds', text: 'Designed with the Australian Privacy Act in mind, with secure data storage.' },
+      { icon: 'rocket', title: 'Local payments', text: 'PayID, Apple Pay, Google Pay and Stripe, ready for Australian customers.' },
+    ],
+    faq: [['How do you handle the time difference?', 'Dubai is six to seven hours behind Sydney, so we use early-morning overlap for calls and send written updates daily.'], ['Do you support PayID and Stripe?', 'Yes. We integrate PayID where supported, plus Stripe, Apple Pay and Google Pay.'], ['Can you take over an existing app?', 'Yes. We review the code first, then agree a plan to fix, improve and maintain it.']] }),
+];

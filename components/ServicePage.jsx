@@ -6,6 +6,10 @@ import { process } from './data.js';
 import { serviceList, allServices, projectList } from './content.js';
 import { techPaths, techFallback } from './techIcons.js';
 import ServiceVisual from './ServiceVisual.jsx';
+import CountryBanner from './CountryBanner.jsx';
+import { locationList } from './locations.jsx';
+
+const BANNERS = { 'mobile-app-development-abu-dhabi': 'abudhabi', 'ai-development-company-dubai': 'dubai', 'app-development-company-uae': 'uae' };
 
 function TechMark({ name }) {
   const d = techPaths[name];
@@ -17,15 +21,16 @@ function TechMark({ name }) {
 const TINTS = ['t-sky', 't-ice', 't-mint', 't-rose', 't-lilac', 't-sand', 't-sky', 't-ice'];
 
 export function ServiceDetail({ slug }) {
-  const s = allServices.find((x) => x.slug === slug);
+  const s = [...allServices, ...locationList].find((x) => x.slug === slug);
+  const banner = s.banner || BANNERS[slug];
   const si = Math.max(0, serviceList.findIndex((x) => x.slug === slug));
-  const others = serviceList.filter((x) => x.slug !== slug).slice(0, 3);
+  const others = s.country ? locationList.filter((x) => x.slug !== slug).slice(0, 3) : serviceList.filter((x) => x.slug !== slug).slice(0, 3);
   return (
     <Shell active="Services">
       <section className="s-hero has-sv" data-glow>
         <div className="wrap s-hero-in">
           <div className="sv-copy">
-          <nav className="crumbs" aria-label="Breadcrumb" data-reveal><a href="/">Home</a><span>/</span><a href="/services/">Services</a><span>/</span><b>{s.title}</b></nav>
+          <nav className="crumbs" aria-label="Breadcrumb" data-reveal><a href="/">Home</a><span>/</span>{s.country ? <a href="/services/mobile-app-development/">Mobile App Development</a> : <a href="/services/">Services</a>}<span>/</span><b>{s.crumb || s.title}</b></nav>
           <h1 data-reveal style={{ '--d': '80ms' }}><span className="eyebrow s-kw">{s.kw}</span>{s.heading}</h1>
           <p className="lead" data-reveal style={{ '--d': '160ms' }}>{s.lead}</p>
           <div className="hero-actions" data-reveal style={{ '--d': '240ms' }}>
@@ -34,7 +39,7 @@ export function ServiceDetail({ slug }) {
           </div>
           <ul className="s-tags" data-reveal style={{ '--d': '320ms' }}>{s.tags.map((t) => <li key={t}>{t}</li>)}</ul>
           </div>
-          <ServiceVisual slug={slug} stack={s.stack} />
+          {banner ? <CountryBanner id={banner} /> : <ServiceVisual slug={slug} stack={s.stack} />}
         </div>
       </section>
 
@@ -90,7 +95,7 @@ export function ServiceDetail({ slug }) {
 
       <section className="section soft" data-glow>
         <div className="wrap feat-grid">
-          <Head kicker="What we deliver" title={<>Everything you need, <em>under one roof.</em></>} text={`Our ${s.title} team in Dubai covers strategy, design, engineering, launch and support.`} />
+          <Head kicker="What we deliver" title={<>Everything you need, <em>under one roof.</em></>} text={s.country ? `Our Dubai team covers strategy, design, engineering, launch and support for clients in ${s.country}.` : `Our ${s.title} team in Dubai covers strategy, design, engineering, launch and support.`} />
           <ul className="feat-list">
             {s.features.map((f, i) => (
               <li key={f} data-reveal style={{ '--d': `${i * 50}ms` }}><span className="fl-n">0{i + 1}</span>{f}<Icon name="arrow" size={18} /></li>
@@ -156,13 +161,13 @@ export function ServiceDetail({ slug }) {
 
       <section className="section soft">
         <div className="wrap">
-          <Head center kicker="Explore more" title={<>Other ways <em>we can help.</em></>} />
+          {s.country ? <Head center kicker="Other locations" title={<>We build apps <em>for clients worldwide.</em></>} /> : <Head center kicker="Explore more" title={<>Other ways <em>we can help.</em></>} />}
           <div className="tint-grid">
             {others.map((o, i) => (
-              <a key={o.slug} href={`/services/${o.slug}/`} className={`tint-card ${TINTS[(i + 2) % TINTS.length]}`} data-reveal style={{ '--d': `${i * 80}ms` }}>
-                <h3>{o.title}</h3>
+              <a key={o.slug} href={o.country ? `/${o.slug}/` : `/services/${o.slug}/`} className={`tint-card ${TINTS[(i + 2) % TINTS.length]}`} data-reveal style={{ '--d': `${i * 80}ms` }}>
+                <h3>{o.country ? `Mobile apps in ${o.crumb}` : o.title}</h3>
                 <p>{o.short}</p>
-                <span className="tc-link">Explore {o.title} <Icon name="arrow" size={16} /></span>
+                <span className="tc-link">{o.country ? `See ${o.crumb}` : `Explore ${o.title}`} <Icon name="arrow" size={16} /></span>
               </a>
             ))}
           </div>
