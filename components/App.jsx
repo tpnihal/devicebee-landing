@@ -148,15 +148,16 @@ function Stats() {
 }
 
 const AWARDS = [
-  { k: 'clutch', p: 'Clutch', t: 'Top Development Company', y: '2020' },
-  { k: 'superbcompanies', p: 'SuperbCompanies', t: 'Top Software Development Company', y: '2024' },
-  { k: 'goodfirms', p: 'GoodFirms', t: 'Top Mobile App Development Company' },
-  { k: 'designrush', p: 'DesignRush', t: 'Accredited Agency', y: '2023' },
-  { k: 'manifest', p: 'The Manifest', t: 'Most Reviewed Mobile App Developers' },
-  { k: 'appfutura', p: 'AppFutura', t: 'Top App Development Company' },
-  { k: 'sortlist', p: 'Sortlist', t: 'Verified Agency' },
-  { k: 'trustpilot', p: 'Trustpilot', t: 'Rated Excellent by Clients' },
-  { k: 'softwaresuggest', p: 'SoftwareSuggest', t: 'Reviewed by Real Clients' },
+  { k: 'clutch', u: 'https://clutch.co/profile/devicebee-technologies', p: 'Clutch', t: 'Top Development Company', y: '2020' },
+  { k: 'superbcompanies', u: 'https://superbcompanies.com/organizations/devicebee-technologies-1649/', p: 'SuperbCompanies', t: 'Top Software Development Company', y: '2024' },
+  { k: 'goodfirms', u: 'https://www.goodfirms.co/company/devicebee-technologies', p: 'GoodFirms', t: 'Top Mobile App Development Company' },
+  { k: 'designrush', u: 'https://www.designrush.com/agency/profile/devicebee-technologies', p: 'DesignRush', t: 'Accredited Agency', y: '2023' },
+  { k: 'manifest', u: 'https://themanifest.com/company/devicebee-technologies', p: 'The Manifest', t: 'Most Reviewed Mobile App Developers' },
+  { k: 'appfutura', u: 'https://www.appfutura.com/developers/devicebee', p: 'AppFutura', t: 'Top App Development Company' },
+  { k: 'techbehemoths', u: 'https://techbehemoths.com/company/devicebee-technologies', p: 'TechBehemoths', t: 'Top Mobile App Developers, 2023 Winner', dark: true },
+  { k: 'sortlist', u: 'https://www.sortlist.com/agency/devicebee-technologies', p: 'Sortlist', t: 'Verified Agency' },
+  { k: 'trustpilot', u: 'https://www.trustpilot.com/review/devicebee.com', p: 'Trustpilot', t: 'Rated Excellent by Clients' },
+  { k: 'softwaresuggest', u: 'https://www.softwaresuggest.com/services/devicebee-technologies', p: 'SoftwareSuggest', t: 'Reviewed by Real Clients' },
 ];
 
 function Awards() {
@@ -195,12 +196,13 @@ function Awards() {
         </div>
         <ul className="aw-track" ref={tr} onPointerEnter={() => { hold.current = true; }} onPointerLeave={() => { hold.current = false; }} onFocus={() => { hold.current = true; }} onBlur={() => { hold.current = false; }} onTouchStart={() => { last.current = Date.now(); }}>
           {AWARDS.map((a, i) => (
-            <li key={a.k} className="aw-card">
+            <li key={a.k} className={`aw-card${a.dark ? ' dark' : ''}`}>
               <span className="aw-no">{String(i + 1).padStart(2, '0')}</span>
               {a.y && <span className="aw-yr">{a.y}</span>}
-              <span className="aw-badge"><img src={`/awards/${a.k}.webp`} alt={`${a.p} badge: ${a.t}`} width="120" height="120" loading="lazy" decoding="async" /></span>
+              <a className="aw-badge" href={a.u} target="_blank" rel="noopener noreferrer" aria-label={`${a.p} profile`}><img src={`/awards/${a.k}.webp`} alt={`${a.p} badge: ${a.t}`} width="120" height="120" loading="lazy" decoding="async" /></a>
               <h3>{a.t}</h3>
               <p>{a.p}</p>
+              <a className="aw-link" href={a.u} target="_blank" rel="noopener noreferrer">View profile <Icon name="arrow" size={13} /></a>
             </li>
           ))}
         </ul>
