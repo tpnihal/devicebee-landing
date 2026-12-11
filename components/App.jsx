@@ -147,6 +147,70 @@ function Stats() {
   );
 }
 
+const AWARDS = [
+  { k: 'clutch', p: 'Clutch', t: 'Top Development Company', y: '2020' },
+  { k: 'superbcompanies', p: 'SuperbCompanies', t: 'Top Software Development Company', y: '2024' },
+  { k: 'goodfirms', p: 'GoodFirms', t: 'Top Mobile App Development Company' },
+  { k: 'designrush', p: 'DesignRush', t: 'Accredited Agency', y: '2023' },
+  { k: 'manifest', p: 'The Manifest', t: 'Most Reviewed Mobile App Developers' },
+  { k: 'appfutura', p: 'AppFutura', t: 'Top App Development Company' },
+  { k: 'sortlist', p: 'Sortlist', t: 'Verified Agency' },
+  { k: 'trustpilot', p: 'Trustpilot', t: 'Rated Excellent by Clients' },
+  { k: 'softwaresuggest', p: 'SoftwareSuggest', t: 'Reviewed by Real Clients' },
+];
+
+function Awards() {
+  const tr = useRef(null);
+  const hold = useRef(false), vis = useRef(false), last = useRef(0);
+  const [pg, setPg] = useState(0);
+  const go = (d, auto) => {
+    const el = tr.current; if (!el) return;
+    if (!auto) last.current = Date.now();
+    const c = el.querySelector('.aw-card');
+    const w = c ? c.offsetWidth + 20 : 300;
+    const max = el.scrollWidth - el.clientWidth;
+    if (d > 0 && el.scrollLeft >= max - 6) el.scrollTo({ left: 0, behavior: 'smooth' });
+    else if (d < 0 && el.scrollLeft <= 6) el.scrollTo({ left: max, behavior: 'smooth' });
+    else el.scrollBy({ left: d * w, behavior: 'smooth' });
+  };
+  useEffect(() => {
+    const el = tr.current; if (!el) return;
+    const sc = () => setPg(el.scrollWidth > el.clientWidth ? el.scrollLeft / (el.scrollWidth - el.clientWidth) : 0);
+    el.addEventListener('scroll', sc, { passive: true });
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => el.removeEventListener('scroll', sc);
+    const io = new IntersectionObserver(([e]) => { vis.current = e.isIntersecting; }, { threshold: 0.3 });
+    io.observe(el);
+    const t = setInterval(() => { if (vis.current && !hold.current && !document.hidden && Date.now() - last.current > 4500) go(1, true); }, 3200);
+    return () => { clearInterval(t); io.disconnect(); el.removeEventListener('scroll', sc); };
+  }, []);
+  return (
+    <section className="section aw" id="awards" aria-label="Awards and recognition">
+      <div className="wrap">
+        <div className="head-row">
+          <Head kicker="Awards &amp; recognition" title={<>Ranked, reviewed and <em>trusted by clients.</em></>} text="Independent platforms have recognised our mobile, AI and software work. Here is where DeviceApps stands." />
+          <div className="aw-nav" data-reveal>
+            <button type="button" aria-label="Previous awards" onClick={() => go(-1)}><Icon name="arrow" size={18} /></button>
+            <button type="button" aria-label="Next awards" onClick={() => go(1)}><Icon name="arrow" size={18} /></button>
+          </div>
+        </div>
+        <ul className="aw-track" ref={tr} onPointerEnter={() => { hold.current = true; }} onPointerLeave={() => { hold.current = false; }} onFocus={() => { hold.current = true; }} onBlur={() => { hold.current = false; }} onTouchStart={() => { last.current = Date.now(); }}>
+          {AWARDS.map((a, i) => (
+            <li key={a.k} className="aw-card">
+              <span className="aw-no">{String(i + 1).padStart(2, '0')}</span>
+              {a.y && <span className="aw-yr">{a.y}</span>}
+              <span className="aw-badge"><img src={`/awards/${a.k}.webp`} alt={`${a.p} badge: ${a.t}`} width="120" height="120" loading="lazy" decoding="async" /></span>
+              <h3>{a.t}</h3>
+              <p>{a.p}</p>
+            </li>
+          ))}
+        </ul>
+        <div className="aw-bar" aria-hidden="true"><i style={{ width: `${22 + pg * 78}%` }} /></div>
+        <p className="aw-note">Recognition shown as awarded. Visit each platform for its latest profile and reviews.</p>
+      </div>
+    </section>
+  );
+}
+
 function Services() {
   return (
     <section className="section" id="services"><span className="sec-mark" aria-hidden="true" />
@@ -551,6 +615,7 @@ export default function App() {
       <Hero />
       <Clients />
       <Stats />
+      <Awards />
       <Services />
       <Work />
       <Platforms />
