@@ -566,7 +566,7 @@ function WhyBento() {
   );
 }
 
-const RAIL = [['#top', 'Home'], ['#clients', 'Trusted by'], ['#services', 'What we do'], ['.pin-wrap', 'Platforms'], ['#work', 'Our work'], ['#solutions', 'Solutions'], ['#process', 'How we work'], ['#industries', 'Industries'], ['#insights', 'Insights'], ['#choose', 'Why DeviceApps'], ['#faq', 'FAQ'], ['.cta-band', 'Let’s talk']];
+const RAIL = [['#top', 'Home'], ['#clients', 'Trusted by'], ['#awards', 'Awards'], ['#services', 'What we do'], ['.pin-wrap', 'Platforms'], ['#work', 'Our work'], ['#solutions', 'Solutions'], ['#process', 'How we work'], ['#industries', 'Industries'], ['#insights', 'Insights'], ['#choose', 'Why DeviceApps'], ['#faq', 'FAQ'], ['.cta-band', 'Let’s talk']];
 
 const RAIL_COLORS = [[39, 39, 128], [43, 155, 230], [255, 255, 255], [30, 123, 255]];
 const mixc = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
