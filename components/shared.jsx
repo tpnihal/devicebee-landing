@@ -553,6 +553,18 @@ export function StoreBadges({ compact = false }) {
 export function QuoteForm({ service = '', modal = false }) {
   const [picked, setPicked] = useState(service ? [service] : []);
   const [sent, setSent] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  const submit = async (e) => {
+    e.preventDefault(); setErr(''); setBusy(true);
+    try {
+      const fd = new FormData(e.currentTarget); fd.set('page', location.pathname);
+      const r = await fetch('/send.php', { method: 'POST', body: fd });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.ok) setSent(true); else setErr(j.message || 'Could not send. Please email info@deviceapps.ae.');
+    } catch { setErr('Network error. Please email info@deviceapps.ae.'); }
+    setBusy(false);
+  };
   const toggle = (t) => setPicked((v) => (v.includes(t) ? v.filter((x) => x !== t) : [...v, t]));
   return (
         <div className={`qs-card${modal ? ' in-modal' : ''}`} {...(modal ? {} : { 'data-reveal': true })}>
@@ -577,11 +589,11 @@ export function QuoteForm({ service = '', modal = false }) {
               <div className="qs-done" role="status">
                 <span className="tick"><Icon name="shield" size={34} /></span>
                 <h3>Thank you! We got your request.</h3>
-                <p>This is a design preview, so the form isn’t connected yet. On the live site your enquiry goes straight to the DeviceApps team.</p>
+                <p>Your enquiry has reached the DeviceApps team. An expert will reply within one business day.</p>
                 <button type="button" className="btn btn-primary" onClick={() => { setSent(false); setPicked(service ? [service] : []); }}>Send another</button>
               </div>
             ) : (
-              <form onSubmit={(e) => { e.preventDefault(); setSent(true); }} className="qs-form">
+              <form onSubmit={submit} className="qs-form">
                 <fieldset className="qs-svc">
                   <legend>Which services do you need? <small>Pick one or more</small></legend>
                   <div className="qs-chips">
@@ -594,6 +606,7 @@ export function QuoteForm({ service = '', modal = false }) {
                     ))}
                   </div>
                 </fieldset>
+                <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
                 <div className="qs-fields">
                   <label>Full name<input name="name" required autoComplete="name" placeholder="Your name" /></label>
                   <label>Phone / WhatsApp<input name="phone" type="tel" required autoComplete="tel" placeholder="+971 5X XXX XXXX" /></label>
@@ -601,7 +614,8 @@ export function QuoteForm({ service = '', modal = false }) {
                   <label>Budget<select name="budget" defaultValue="">{['', ...BUDGET_OPTS].map((b) => <option key={b} value={b} disabled={!b}>{b || 'Select a range'}</option>)}</select></label>
                   <label className="full">Tell us about your project<textarea name="message" rows="3" placeholder="A few lines about your idea, goals or timeline" /></label>
                 </div>
-                <button className="btn btn-primary btn-block" type="submit" disabled={!picked.length}>Send my request <Icon name="arrow" size={18} /></button>
+                <button className="btn btn-primary btn-block" type="submit" disabled={!picked.length || busy}>{busy ? 'Sending…' : 'Send my request'} <Icon name="arrow" size={18} /></button>
+                {err && <p className="qs-note" role="alert" style={{ color: '#c0392b' }}>{err}</p>}
                 <p className="qs-note">{picked.length ? 'By sending, you agree to be contacted about your project.' : 'Pick at least one service to continue.'}</p>
               </form>
             )}
