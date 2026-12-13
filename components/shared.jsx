@@ -305,6 +305,22 @@ export function Header({ active = '' }) {
     return () => { window.removeEventListener('scroll', on); document.removeEventListener('keydown', esc); };
   }, []);
   useEffect(() => { document.body.style.overflow = open ? 'hidden' : ''; }, [open]);
+  useEffect(() => {
+    // mobile tab bar: hide while scrolling down, show again on scroll up
+    const root = document.documentElement; let y = window.scrollY, tick = false;
+    const on = () => {
+      if (tick) return; tick = true;
+      requestAnimationFrame(() => {
+        const n = window.scrollY, d = n - y;
+        if (n < 80 || d < -6) root.classList.remove('tab-hide');
+        else if (d > 6) root.classList.add('tab-hide');
+        if (Math.abs(d) > 6) y = n;
+        tick = false;
+      });
+    };
+    window.addEventListener('scroll', on, { passive: true });
+    return () => { window.removeEventListener('scroll', on); root.classList.remove('tab-hide'); };
+  }, []);
   const enter = (item, e) => {
     clearTimeout(closeT.current);
     setMega(item.mega || '');
