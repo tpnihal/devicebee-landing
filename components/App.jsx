@@ -209,7 +209,7 @@ function Awards() {
     <section className="section aw" id="awards" aria-label="Awards and recognition">
       <div className="wrap">
         <div className="head-row">
-          <Head kicker="Awards &amp; recognition" title={<>Ranked, reviewed and <em>trusted by clients.</em></>} text="Independent platforms have recognised our mobile, AI and software work. Here is where DeviceApps stands." />
+          <Head kicker="Awards &amp; recognition" title={<>Ranked, reviewed and</>} text="Independent platforms have recognised our mobile, AI and software work. Here is where DeviceApps stands." />
           <div className="aw-nav" data-reveal>
             <button type="button" aria-label="Previous awards" onClick={() => go(-1)}><Icon name="arrow" size={18} /></button>
             <button type="button" aria-label="Next awards" onClick={() => go(1)}><Icon name="arrow" size={18} /></button>

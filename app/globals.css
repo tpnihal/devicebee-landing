@@ -2122,3 +2122,10 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
 
 .clients .eyebrow .tw { display: inline; }
 @media (max-width: 640px) { .clients .eyebrow { font-size: 12.5px; letter-spacing: .06em; line-height: 1.5; max-width: 26em; margin-inline: auto; } }
+
+/* Mobile "Mobile App Development" card: reserve the full phone height so it never covers the text or tags */
+@media (max-width: 700px) {
+  .bento > .bc-0 { padding-bottom: 400px; overflow: hidden; }
+  .bc-0 .bento-art { height: 380px; bottom: -70px; }
+  .bc-0 .ph-mini { width: 188px; }
+}
