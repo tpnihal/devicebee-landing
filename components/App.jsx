@@ -95,7 +95,7 @@ function Clients() {
           <path d="M230 44V24" stroke="#272780" strokeWidth="2.4" strokeLinecap="round" /><circle cx="230" cy="18" r="6.5" fill="#2b9be6" /><circle className="bt-ping" cx="230" cy="18" r="11" fill="#2b9be6" fillOpacity=".3" />
         </svg>
       </span>
-      <h2 className="eyebrow center">Trusted by leading brands &amp; government entities in the UAE</h2>
+      <h2 className="eyebrow center"><TypeLine parts={[{ t: 'Trusted by leading brands & government entities in the UAE' }]} /></h2>
       {rows.map((r, k) => (
         <div key={k} className={`marquee logos${k ? ' rev' : ''}`}>
           <ul>{[...r, ...r].map(([n, f, w], i) => (
@@ -160,6 +160,27 @@ const AWARDS = [
   { k: 'softwaresuggest', u: 'https://www.softwaresuggest.com/services/devicebee-technologies', p: 'SoftwareSuggest', t: 'Reviewed by Real Clients' },
 ];
 
+function TypeLine({ parts }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current; if (!el) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    el.classList.add('tw-ready');
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.add('tw-go'); io.disconnect(); } }, { threshold: 0.6 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  let n = 0;
+  return (
+    <span ref={ref} className="tw" aria-label={parts.map((x) => x.t).join('')}>
+      {parts.map((x, i) => {
+        const chars = [...x.t].map((c, j) => <span key={j} className="tw-c" aria-hidden="true" style={{ '--n': n++ }}>{c}</span>);
+        return x.em ? <em key={i}>{chars}</em> : <span key={i}>{chars}</span>;
+      })}
+    </span>
+  );
+}
+
 function Awards() {
   const tr = useRef(null);
   const hold = useRef(false), vis = useRef(false), last = useRef(0);
@@ -188,7 +209,7 @@ function Awards() {
     <section className="section aw" id="awards" aria-label="Awards and recognition">
       <div className="wrap">
         <div className="head-row">
-          <Head kicker="Awards &amp; recognition" title={<>Ranked, reviewed and <em>trusted by clients.</em></>} text="Independent platforms have recognised our mobile, AI and software work. Here is where DeviceApps stands." />
+          <Head kicker="Awards &amp; recognition" title={<TypeLine parts={[{ t: 'Ranked, reviewed and ' }, { t: 'trusted by clients.', em: true }]} />} text="Independent platforms have recognised our mobile, AI and software work. Here is where DeviceApps stands." />
           <div className="aw-nav" data-reveal>
             <button type="button" aria-label="Previous awards" onClick={() => go(-1)}><Icon name="arrow" size={18} /></button>
             <button type="button" aria-label="Next awards" onClick={() => go(1)}><Icon name="arrow" size={18} /></button>

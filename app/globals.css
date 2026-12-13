@@ -2115,3 +2115,13 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
 
 @media (max-width: 900px) { .tabbar { transition: transform .35s cubic-bezier(.2,.7,.2,1), opacity .3s; } .tab-hide .tabbar { transform: translateY(calc(100% + 30px)); opacity: 0; pointer-events: none; } }
 @media (prefers-reduced-motion: reduce) { .tabbar { transition: none; } }
+
+/* Awards title: types out quickly once when it scrolls into view */
+.aw .head h2 { font-size: clamp(26px, 3.6vw, 52px); max-width: 15em; }
+.tw-ready .tw-c { opacity: 0; }
+.tw-ready.tw-go .tw-c { animation: tw-in 0s linear forwards; animation-delay: calc(var(--n) * 24ms); }
+@keyframes tw-in { to { opacity: 1; } }
+@media (max-width: 640px) { .aw .head h2 { font-size: clamp(21px, 6.2vw, 26px); letter-spacing: -.03em; } }
+
+.clients .eyebrow .tw { display: inline; }
+@media (max-width: 640px) { .clients .eyebrow { font-size: 12.5px; letter-spacing: .06em; line-height: 1.5; max-width: 26em; margin-inline: auto; } }
