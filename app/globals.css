@@ -2129,3 +2129,12 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
   .bc-0 .bento-art { height: 380px; bottom: -70px; }
   .bc-0 .ph-mini { width: 188px; }
 }
+
+/* Mobile: keep the whole Mobile App Development card within one phone screen */
+@media (max-width: 700px) {
+  .bento > .bc-0 { padding-top: 22px; padding-bottom: 250px; }
+  .bc-0 .bento-art { height: 260px; bottom: -110px; }
+  .bc-0 .ph-mini { width: 172px; }
+  .bc-0 .go { margin-top: 12px; }
+  .bc-0 .b-icon { margin-bottom: 10px; }
+}
