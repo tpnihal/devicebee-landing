@@ -2138,3 +2138,18 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
   .bc-0 .go { margin-top: 12px; }
   .bc-0 .b-icon { margin-bottom: 10px; }
 }
+
+/* Mobile: slightly smaller service cards (all alike) so a full card fits between header and tab bar */
+@media (max-width: 700px) {
+  .bento > .bento-card { padding: 20px 20px 18px; gap: 8px; min-height: 0; }
+  .bento .b-icon { width: 42px; height: 42px; border-radius: 13px; margin-bottom: 4px; }
+  .bento .b-icon svg { width: 22px; height: 22px; }
+  .bento .bento-card h3, .bento .bc-0 h3 { font-size: 19px; margin-top: 2px; }
+  .bento .bento-card p, .bento .bc-0 p { font-size: 13.5px; line-height: 1.55; }
+  .bento .tags { padding-top: 4px; gap: 5px; }
+  .bento .tags li { font-size: 11px; padding: 4px 9px; }
+  .bento .go { width: 36px; height: 36px; }
+  .bento > .bc-0 { padding-bottom: 190px; }
+  .bc-0 .bento-art { height: 210px; bottom: -105px; }
+  .bc-0 .ph-mini { width: 150px; }
+}
