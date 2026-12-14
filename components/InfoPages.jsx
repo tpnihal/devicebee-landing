@@ -89,6 +89,7 @@ export function BlogIndex() {
               </a>
             ))}
           </div>
+          <p className="lg-dev"><a href="https://a1rank.com" target="_blank" rel="noopener">Developer</a></p>
         </div>
       </section>
       <Connect />
