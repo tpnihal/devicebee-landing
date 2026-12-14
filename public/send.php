@@ -25,8 +25,38 @@ $html = '<!doctype html><html><body style="margin:0;background:#f3f6ff;font-fami
 $text = "New project enquiry (DeviceApps website)\n\n"; foreach ($rows as $k => $v) $text .= "$k: $v\n"; $text .= "\nMessage:\n" . ($msg ?: '-') . "\n";
 $host = preg_replace('/^www\./', '', $_SERVER['HTTP_HOST'] ?? 'deviceapps.ae');
 $bd = 'da_' . md5(uniqid('', true));
-$body = "--$bd\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\n$text\r\n--$bd\r\nContent-Type: text/html; charset=UTF-8\r\n\r\n$html\r\n--$bd--";
-$headers = ['From: DeviceApps Website <' . TO . '>', 'Reply-To: ' . $name . ' <' . $email . '>', 'MIME-Version: 1.0', "Content-Type: multipart/alternative; boundary=\"$bd\"", 'X-Mailer: DeviceApps-Form'];
-$subject = '=?UTF-8?B?' . base64_encode('New enquiry: ' . $name . ($svc ? ' (' . $svc[0] . ')' : '')) . '?=';
-$sent = @mail(TO, $subject, $body, implode("\r\n", $headers), '-f' . TO);
+$part = function ($type, $content) { return "Content-Type: $type; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($content)); };
+$body = "--$bd\r\n" . $part('text/plain', $text) . "--$bd\r\n" . $part('text/html', $html) . "--$bd--";
+$enc = function ($v) { return '=?UTF-8?B?' . base64_encode($v) . '?='; };
+$headers = ['From: DeviceApps Website <' . TO . '>', 'Reply-To: ' . $enc(mb_substr($name, 0, 30)) . ' <' . $email . '>', 'MIME-Version: 1.0', "Content-Type: multipart/alternative; boundary=\"$bd\"", 'X-Mailer: DeviceApps-Form'];
+$subject = $enc(mb_substr('New enquiry: ' . $name . ($svc ? ' (' . $svc[0] . ')' : ''), 0, 40));
+
+// Sends through the mailbox's own SMTP login. Returns '' on success, else the reason.
+function smtp_send($c, $to, $subject, $headers, $body) {
+    $s = @stream_socket_client('ssl://' . $c['host'] . ':' . $c['port'], $no, $err, 12);
+    if (!$s) return "connect: $err";
+    stream_set_timeout($s, 12);
+    $cmd = function ($line, $want) use ($s) {
+        if ($line !== null) fwrite($s, $line . "\r\n");
+        $r = ''; while (($l = fgets($s, 1024)) !== false) { $r = $l; if (strlen($l) < 4 || $l[3] !== '-') break; }
+        return (int)$r === $want ? '' : 'expected ' . $want . ', got: ' . trim($r);
+    };
+    $msg = implode("\r\n", array_merge(['Date: ' . date('r'), 'Message-ID: <' . bin2hex(random_bytes(12)) . '@deviceapps.ae>', 'To: ' . $to, 'Subject: ' . $subject], $headers)) . "\r\n\r\n" . $body;
+    $msg = preg_replace('/^\./m', '..', $msg);
+    $steps = [[null, 220], ['EHLO deviceapps.ae', 250], ['AUTH LOGIN', 334], [base64_encode($c['user']), 334], [base64_encode($c['pass']), 235],
+        ['MAIL FROM:<' . $c['user'] . '>', 250], ['RCPT TO:<' . $to . '>', 250], ['DATA', 354], [$msg . "\r\n.", 250]];
+    foreach ($steps as $i => $st) { if ($e = $cmd($st[0], $st[1])) { fclose($s); return "step $i: $e"; } }
+    @fwrite($s, "QUIT\r\n"); fclose($s);
+    return '';
+}
+
+// SMTP login lives outside public_html, so it is never public and a deploy never touches it.
+$cfg = json_decode((string)@file_get_contents(dirname(__DIR__) . '/mail.config.json'), true);
+if (!empty($cfg['pass'])) {
+    $err = smtp_send($cfg, TO, $subject, $headers, $body);
+    if ($err) error_log('DeviceApps form SMTP ' . $err);
+    $sent = $err === '';
+} else {
+    $sent = @mail(TO, $subject, $body, implode("\r\n", $headers), '-f' . TO);
+}
 out($sent ? true : false, $sent ? 'Sent' : 'Could not send right now. Please email info@deviceapps.ae.', $sent ? 200 : 500);
