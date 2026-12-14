@@ -2157,3 +2157,6 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
 
 .f-bottom .f-legal { flex-wrap: nowrap; flex: none; gap: 18px; }
 @media (max-width: 420px) { .f-bottom .f-legal { flex-wrap: wrap; gap: 6px 16px; } }
+/* Legal: Developer link inside the sticky sidebar card (privacy tab) */
+.lg-side{position:sticky;top:110px}.lg-side .lg-toc{position:static}@media (max-width:900px){.lg-side{position:static}}
+.lg-toc .lg-dev{text-align:left;margin:14px 0 0 10px;font-size:12px}.lg-toc .lg-dev a{display:inline;padding:0;border:0;background:none;font-size:12px;font-weight:600;color:var(--navy);opacity:.55;text-decoration:none}.lg-toc .lg-dev a:hover{opacity:1;color:var(--blue)}@media (max-width:900px){.lg-toc .lg-dev{margin:8px 0 0}}

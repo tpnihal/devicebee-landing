@@ -85,10 +85,11 @@ export default function LegalPage() {
 
       <section className="section lg-sec">
         <div className="wrap lg-grid">
-          <aside className="lg-toc" aria-label="On this page">
+          <div className="lg-side"><aside className="lg-toc" aria-label="On this page">
             <p className="lg-toc-t">On this page</p>
             <ol>{d.sections.map(([t], i) => <li key={t}><a href={`#${tab}-${slug(t)}`}><b>{String(i + 1).padStart(2, '0')}</b>{t}</a></li>)}</ol>
-          </aside>
+            {tab === 'privacy' && <p className="lg-dev"><a href="https://a1rank.com" target="_blank" rel="noopener">Developer</a></p>}
+          </aside></div>
           {Object.entries(DOCS).map(([k, v]) => (
             <article key={k} className="lg-doc" id={`panel-${k}`} role="tabpanel" aria-labelledby={`tab-${k}`} hidden={tab !== k}>
               <h2 className="lg-title">{v.label}</h2>
@@ -104,7 +105,6 @@ export default function LegalPage() {
                 <p>DeviceApps Technologies, Office 817, Building 5, Dubai Outsource City, Dubai, UAE.</p>
                 <p><a href={PHONE_LINK}>{PHONE}</a> · <a href="/contact/">Contact form</a></p>
               </div>
-              {k === 'privacy' && <p className="lg-dev"><a href="https://a1rank.com" target="_blank" rel="noopener">Developer</a></p>}
             </article>
           ))}
         </div>
