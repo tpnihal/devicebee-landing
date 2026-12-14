@@ -107,11 +107,9 @@ em { font-style: normal; background: var(--grad); -webkit-background-clip: text;
 .proof { display: flex; align-items: center; gap: 14px; margin-top: 34px; font-size: 14px; }
 .proof b { color: var(--ink); }
 .proof span { color: var(--muted); font-size: 13px; }
-.avatars { display: flex; }
-.avatars i { width: 36px; height: 36px; border-radius: 50%; border: 3px solid #fff; margin-left: -10px; background: linear-gradient(135deg, #9fd2ff, #2b9be6); box-shadow: var(--sh); }
-.avatars i:first-child { margin-left: 0; background: linear-gradient(135deg, #272780, #5b6cff); }
-.avatars i:nth-child(3) { background: linear-gradient(135deg, #c9e6ff, #7cb8ff); }
-.avatars i:nth-child(4) { background: linear-gradient(135deg, #1e7bff, #0b57e0); }
+.proof-logos { display: flex; gap: 8px; flex: none; }
+.proof-logos i { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: #fff; border: 1px solid #dfe7fb; box-shadow: var(--sh); }
+.proof-logos img { width: 18px; height: auto; display: block; }
 
 .hero-stage { position: relative; height: 620px; perspective: 1400px; }
 .ring { position: absolute; left: 50%; top: 50%; border-radius: 50%; border: 1px dashed rgba(39,39,128,.18); translate: -50% -50%; }
