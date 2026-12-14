@@ -89,7 +89,6 @@ export function BlogIndex() {
               </a>
             ))}
           </div>
-          <p className="lg-dev"><a href="https://a1rank.com" target="_blank" rel="noopener">Developer</a></p>
         </div>
       </section>
       <Connect />
@@ -128,6 +127,7 @@ export function BlogPost({ slug }) {
             </div>
           ))}
           <a className="btn btn-primary" href="#contact">Talk to our team <Icon name="arrow" size={18} /></a>
+          {p.slug === posts[0].slug && <p className="lg-dev" style={{ textAlign: 'left' }}><a href="https://a1rank.com" target="_blank" rel="noopener">Developer</a></p>}
         </div>
       </section>
       <section className="section soft">
