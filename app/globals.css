@@ -2156,3 +2156,6 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
 
 
 .lg-dev { text-align: center; margin: 28px 0 0; font-size: 12px; } .lg-dev a { color: #8a93b8; text-decoration: none; } .lg-dev a:hover { color: var(--navy); text-decoration: underline; }
+
+.f-bottom .f-legal { flex-wrap: nowrap; flex: none; gap: 18px; }
+@media (max-width: 420px) { .f-bottom .f-legal { flex-wrap: wrap; gap: 6px 16px; } }
