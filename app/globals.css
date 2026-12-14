@@ -2153,3 +2153,6 @@ h2.eyebrow { font-family: var(--font); letter-spacing: .02em; line-height: 1.6; 
   .bc-0 .bento-art { height: 210px; bottom: -105px; }
   .bc-0 .ph-mini { width: 150px; }
 }
+
+
+.lg-dev { text-align: center; margin: 28px 0 0; font-size: 12px; } .lg-dev a { color: #8a93b8; text-decoration: none; } .lg-dev a:hover { color: var(--navy); text-decoration: underline; }
