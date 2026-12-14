@@ -104,6 +104,7 @@ export default function LegalPage() {
                 <p>DeviceApps Technologies, Office 817, Building 5, Dubai Outsource City, Dubai, UAE.</p>
                 <p><a href={PHONE_LINK}>{PHONE}</a> · <a href="/contact/">Contact form</a></p>
               </div>
+              {k === 'privacy' && <p className="lg-dev"><a href="https://a1rank.com" target="_blank" rel="noopener">Developer</a></p>}
             </article>
           ))}
         </div>
