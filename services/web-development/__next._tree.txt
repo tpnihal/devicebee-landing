@@ -1,4 +1,4 @@
-:HL["/_next/static/chunks/09o023ojn9xsk.css","style"]
+:HL["/_next/static/chunks/12f81z7olkpzb.css","style"]
 :HL["/_next/static/chunks/1vmm5cms6z667.css","style"]
 :HL["/_next/static/media/bc8ed407dc77c57a-s.p.1hey5yyym6mz_.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
@@ -6,4 +6,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"web-development","s":[]},"h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"services","h":262240,"c":"$Q2"}]]
-0:{"b":"06Xb8hSR-j4BIAIWjvDy3","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"8H6hk7nIxcr5I_cSCWHrr","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
