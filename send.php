@@ -44,7 +44,7 @@ $sent = $err === '';
 if ($sent) { // confirmation to the visitor; leaves out their free text so the form cannot be used to send spam to others
     $hi = trim(mb_substr(preg_replace('/[^\p{L}\p{M} \'-]/u', '', $name), 0, 40));
     $p1 = 'Thank you for contacting DeviceApps. We have received your enquiry and our team will get back to you shortly.';
-    $p2 = 'You can also reply to this email or call +971 52 519 5366.';
+    $p2 = 'You can also reply to this email or call +971 52 732 6946.';
     $ct = "Hello $hi,\n\n$p1\n\n$p2\n\nDeviceApps\nhttps://deviceapps.ae\n";
     $ch = '<!doctype html><html><body style="margin:0;background:#f3f6ff;font-family:Arial,Helvetica,sans-serif"><div style="max-width:600px;margin:0 auto;padding:24px"><div style="background:#272780;border-radius:16px 16px 0 0;padding:22px 26px;color:#fff;font-size:22px;font-weight:700">DeviceApps</div><div style="background:#fff;border-radius:0 0 16px 16px;padding:24px 26px;color:#0d1140;font-size:15px;line-height:1.6"><p style="margin-top:0">Hello ' . $e($hi) . ',</p><p>' . $p1 . '</p><p>' . $p2 . '</p><p style="margin-bottom:0"><a href="https://deviceapps.ae" style="color:#1e7bff">deviceapps.ae</a></p></div></div></body></html>';
     $cerr = resend($key, ['from' => 'DeviceApps <forms@deviceapps.ae>', 'to' => [$email], 'reply_to' => TO, 'subject' => 'We received your enquiry | DeviceApps', 'html' => $ch, 'text' => $ct, 'headers' => ['Auto-Submitted' => 'auto-replied']]);
