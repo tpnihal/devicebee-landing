@@ -23,50 +23,31 @@ $rows = ['Name' => $name, 'Phone' => $phone, 'Email' => $email, 'Budget' => $bud
 $tr = ''; foreach ($rows as $k => $v) $tr .= '<tr><td style="padding:10px 14px;color:#6b7194;font-size:13px;width:120px;border-bottom:1px solid #eef1fb">' . $e($k) . '</td><td style="padding:10px 14px;color:#0d1140;font-size:15px;font-weight:600;border-bottom:1px solid #eef1fb">' . $e($v) . '</td></tr>';
 $html = '<!doctype html><html><body style="margin:0;background:#f3f6ff;font-family:Arial,Helvetica,sans-serif"><div style="max-width:600px;margin:0 auto;padding:24px"><div style="background:#272780;border-radius:16px 16px 0 0;padding:22px 26px;color:#fff"><div style="font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.8">DeviceApps</div><div style="font-size:22px;font-weight:700;margin-top:4px">New project enquiry</div></div><div style="background:#fff;border-radius:0 0 16px 16px;padding:8px 12px 24px"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse">' . $tr . '</table><div style="padding:16px 14px 4px;color:#6b7194;font-size:13px">Message</div><div style="padding:0 14px;color:#0d1140;font-size:15px;line-height:1.6;white-space:pre-wrap">' . $e($msg ?: '-') . '</div><div style="padding:22px 14px 0"><a href="mailto:' . $e($email) . '" style="background:#1e7bff;color:#fff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:700;font-size:14px;display:inline-block">Reply to ' . $e($name) . '</a></div></div><p style="text-align:center;color:#8a90b0;font-size:12px;margin-top:16px">Sent from the DeviceApps website contact form</p></div></body></html>';
 $text = "New project enquiry (DeviceApps website)\n\n"; foreach ($rows as $k => $v) $text .= "$k: $v\n"; $text .= "\nMessage:\n" . ($msg ?: '-') . "\n";
-$host = preg_replace('/^www\./', '', $_SERVER['HTTP_HOST'] ?? 'deviceapps.ae');
-$bd = 'da_' . md5(uniqid('', true));
-$part = function ($type, $content) { return "Content-Type: $type; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($content)); };
-$body = "--$bd\r\n" . $part('text/plain', $text) . "--$bd\r\n" . $part('text/html', $html) . "--$bd--";
-$enc = function ($v) { return '=?UTF-8?B?' . base64_encode($v) . '?='; };
-$headers = ['From: DeviceApps Website <' . TO . '>', 'Reply-To: ' . $enc(mb_substr($name, 0, 30)) . ' <' . $email . '>', 'MIME-Version: 1.0', "Content-Type: multipart/alternative; boundary=\"$bd\"", 'X-Mailer: DeviceApps-Form'];
-$subject = $enc(mb_substr('New enquiry: ' . $name . ($svc ? ' (' . $svc[0] . ')' : ''), 0, 40));
+$subject = 'New enquiry: ' . mb_substr($name, 0, 60) . ($svc ? ' (' . $svc[0] . ')' : '');
 
-// Sends through the mailbox's own SMTP login. Returns '' on success, else the reason.
-function smtp_send($c, $to, $subject, $headers, $body) {
-    $s = @stream_socket_client('ssl://' . $c['host'] . ':' . $c['port'], $no, $err, 12);
-    if (!$s) return "connect: $err";
-    stream_set_timeout($s, 12);
-    $cmd = function ($line, $want) use ($s) {
-        if ($line !== null) fwrite($s, $line . "\r\n");
-        $r = ''; while (($l = fgets($s, 1024)) !== false) { $r = $l; if (strlen($l) < 4 || $l[3] !== '-') break; }
-        return (int)$r === $want ? '' : 'expected ' . $want . ', got: ' . trim($r);
-    };
-    $msg = implode("\r\n", array_merge(['Date: ' . date('r'), 'Message-ID: <' . bin2hex(random_bytes(12)) . '@deviceapps.ae>', 'To: ' . $to, 'Subject: ' . $subject], $headers)) . "\r\n\r\n" . $body;
-    $msg = preg_replace('/^\./m', '..', $msg);
-    $steps = [[null, 220], ['EHLO deviceapps.ae', 250], ['AUTH LOGIN', 334], [base64_encode($c['user']), 334], [base64_encode($c['pass']), 235],
-        ['MAIL FROM:<' . $c['user'] . '>', 250], ['RCPT TO:<' . $to . '>', 250], ['DATA', 354], [$msg . "\r\n.", 250]];
-    foreach ($steps as $i => $st) { if ($e = $cmd($st[0], $st[1])) { fclose($s); return "step $i: $e"; } }
-    @fwrite($s, "QUIT\r\n"); fclose($s);
-    return '';
+// Sends one email through the Resend API. Returns '' on success, else the reason.
+function resend($key, $mail) {
+    $c = curl_init('https://api.resend.com/emails');
+    curl_setopt_array($c, [CURLOPT_RETURNTRANSFER => true, CURLOPT_CONNECTTIMEOUT => 8, CURLOPT_TIMEOUT => 15,
+        CURLOPT_HTTPHEADER => ['Authorization: Bearer ' . $key, 'Content-Type: application/json', 'User-Agent: contact-form/1.0'],
+        CURLOPT_POSTFIELDS => json_encode($mail, JSON_INVALID_UTF8_SUBSTITUTE)]);
+    $r = curl_exec($c); $code = curl_getinfo($c, CURLINFO_HTTP_CODE); $err = curl_error($c);
+    return $code === 200 ? '' : "HTTP $code " . ($err ?: $r);
 }
 
-// SMTP login lives outside public_html, so it is never public and a deploy never touches it.
+// The API key lives outside public_html, so it is never public and a deploy never touches it.
 $cfg = json_decode((string)@file_get_contents(dirname(__DIR__) . '/mail.config.json'), true);
-if (!empty($cfg['pass'])) {
-    $err = smtp_send($cfg, TO, $subject, $headers, $body);
-    if ($err) error_log('DeviceApps form SMTP ' . $err);
-    $sent = $err === '';
-    if ($sent) { // confirmation to the visitor; leaves out their free text so the form cannot be used to send spam to others
-        $hi = trim(mb_substr(preg_replace('/[^\p{L}\p{M} \'-]/u', '', $name), 0, 40));
-        $p1 = 'Thank you for contacting DeviceApps. We have received your enquiry and our team will get back to you shortly.';
-        $p2 = 'You can also reply to this email or call +971 52 519 5366.';
-        $ct = "Hello $hi,\n\n$p1\n\n$p2\n\nDeviceApps\nhttps://deviceapps.ae\n";
-        $ch = '<!doctype html><html><body style="margin:0;background:#f3f6ff;font-family:Arial,Helvetica,sans-serif"><div style="max-width:600px;margin:0 auto;padding:24px"><div style="background:#272780;border-radius:16px 16px 0 0;padding:22px 26px;color:#fff;font-size:22px;font-weight:700">DeviceApps</div><div style="background:#fff;border-radius:0 0 16px 16px;padding:24px 26px;color:#0d1140;font-size:15px;line-height:1.6"><p style="margin-top:0">Hello ' . $e($hi) . ',</p><p>' . $p1 . '</p><p>' . $p2 . '</p><p style="margin-bottom:0"><a href="https://deviceapps.ae" style="color:#1e7bff">deviceapps.ae</a></p></div></div></body></html>';
-        $cb = "--$bd\r\n" . $part('text/plain', $ct) . "--$bd\r\n" . $part('text/html', $ch) . "--$bd--";
-        $cerr = smtp_send($cfg, $email, 'We received your enquiry | DeviceApps', ['From: DeviceApps <' . TO . '>', 'Reply-To: ' . TO, 'Auto-Submitted: auto-replied', 'MIME-Version: 1.0', "Content-Type: multipart/alternative; boundary=\"$bd\""], $cb);
-        if ($cerr) error_log('DeviceApps form confirmation ' . $cerr);
-    }
-} else {
-    $sent = @mail(TO, $subject, $body, implode("\r\n", $headers), '-f' . TO);
+$key = $cfg['resend_key'] ?? '';
+$err = $key === '' ? 'no API key on the server' : resend($key, ['from' => 'DeviceApps Website <forms@deviceapps.ae>', 'to' => [TO], 'reply_to' => $email, 'subject' => $subject, 'html' => $html, 'text' => $text]);
+if ($err) error_log('DeviceApps form: ' . $err);
+$sent = $err === '';
+if ($sent) { // confirmation to the visitor; leaves out their free text so the form cannot be used to send spam to others
+    $hi = trim(mb_substr(preg_replace('/[^\p{L}\p{M} \'-]/u', '', $name), 0, 40));
+    $p1 = 'Thank you for contacting DeviceApps. We have received your enquiry and our team will get back to you shortly.';
+    $p2 = 'You can also reply to this email or call +971 52 519 5366.';
+    $ct = "Hello $hi,\n\n$p1\n\n$p2\n\nDeviceApps\nhttps://deviceapps.ae\n";
+    $ch = '<!doctype html><html><body style="margin:0;background:#f3f6ff;font-family:Arial,Helvetica,sans-serif"><div style="max-width:600px;margin:0 auto;padding:24px"><div style="background:#272780;border-radius:16px 16px 0 0;padding:22px 26px;color:#fff;font-size:22px;font-weight:700">DeviceApps</div><div style="background:#fff;border-radius:0 0 16px 16px;padding:24px 26px;color:#0d1140;font-size:15px;line-height:1.6"><p style="margin-top:0">Hello ' . $e($hi) . ',</p><p>' . $p1 . '</p><p>' . $p2 . '</p><p style="margin-bottom:0"><a href="https://deviceapps.ae" style="color:#1e7bff">deviceapps.ae</a></p></div></div></body></html>';
+    $cerr = resend($key, ['from' => 'DeviceApps <forms@deviceapps.ae>', 'to' => [$email], 'reply_to' => TO, 'subject' => 'We received your enquiry | DeviceApps', 'html' => $ch, 'text' => $ct, 'headers' => ['Auto-Submitted' => 'auto-replied']]);
+    if ($cerr) error_log('DeviceApps form confirmation: ' . $cerr);
 }
 out($sent ? true : false, $sent ? 'Sent' : 'Could not send right now. Please email info@deviceapps.ae.', $sent ? 200 : 500);
