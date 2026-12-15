@@ -346,6 +346,7 @@ export function Header({ active = '' }) {
               </a>
             ))}
           </nav>
+          <a className="call-btn" href={PHONE_LINK} aria-label={`Call DeviceApps ${PHONE}`}><i aria-hidden="true"><Icon name="call" size={17} /></i><span>{PHONE}</span></a>
           <a className="btn btn-primary btn-sm header-cta" href="#contact" data-magnet>Start a project</a>
           <button className="menu-btn" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}>
             <span /><span />
