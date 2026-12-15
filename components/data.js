@@ -1,6 +1,6 @@
-export const PHONE = '+971 52 519 5366';
-export const PHONE_LINK = 'tel:+971525195366';
-export const WHATSAPP = 'https://wa.me/971525195366';
+export const PHONE = '+971 52 732 6946';
+export const PHONE_LINK = 'tel:+971527326946';
+export const WHATSAPP = 'https://wa.me/971527326946';
 export const SITE = 'https://www.devicebee.com';
 // Final public address of the new site (used for canonical URLs and schema).
 export const SITE_URL = 'https://deviceapps.ae';
