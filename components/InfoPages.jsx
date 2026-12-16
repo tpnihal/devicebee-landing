@@ -21,7 +21,7 @@ function Hero({ crumb, kw, title, lead, center }) {
 export function AboutPage() {
   return (
     <Shell active="About">
-      <Hero crumb="About" kw="About DeviceApps" title={<>A Dubai team that builds apps <em>people love to use.</em></>}
+      <Hero crumb="About" kw="App development company in Dubai" title={<>A Dubai team that builds apps <em>people love to use.</em></>}
         lead="DeviceApps is a licensed UAE app development company with 13+ years of experience. We design and build mobile, web and AI products for startups, enterprises and government in Dubai, Abu Dhabi and across the UAE." />
       <section className="section">
         <div className="wrap">
@@ -54,7 +54,7 @@ export function AboutPage() {
 export function ContactPage() {
   return (
     <Shell active="Contact">
-      <Hero crumb="Contact" kw="Contact DeviceApps in Dubai" center title={<>Let’s build your <em>next app.</em></>}
+      <Hero crumb="Contact" kw="Contact our Dubai app team" center title={<>Let’s build your <em>next app.</em></>}
         lead="Tell us about your idea and get a free estimate from our Dubai team. We usually reply within one working day." />
       <section className="section">
         <div className="wrap">

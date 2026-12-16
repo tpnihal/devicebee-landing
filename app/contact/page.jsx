@@ -1,11 +1,12 @@
+import { pageMeta } from '../../components/seo.js';
 import { ContactPage } from '../../components/ContactPage.jsx';
 import { SITE_URL, PHONE } from '../../components/data.js';
 
-export const metadata = {
-  title: 'Contact DeviceApps | App Development Company in the UAE',
-  description: 'Contact DeviceApps, an app development company in Dubai. Call, WhatsApp or send your idea for a free estimate on mobile, web or AI apps.',
-  alternates: { canonical: '/contact/' },
-};
+export const metadata = pageMeta({
+  title: 'Contact DeviceApps | Get a Free App Quote in Dubai',
+  description: 'Talk to DeviceApps in Dubai. Call, WhatsApp or send your idea for a free estimate on mobile, web or AI app development in the UAE.',
+  path: '/contact/',
+});
 
 export default function Page() {
   const ld = { '@context': 'https://schema.org', '@graph': [

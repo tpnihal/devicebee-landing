@@ -1,11 +1,12 @@
+import { pageMeta } from '../../components/seo.js';
 import { AboutPage } from '../../components/InfoPages.jsx';
 import { SITE_URL } from '../../components/data.js';
 
-export const metadata = {
-  title: 'About DeviceApps | Mobile App Development Company in Dubai',
-  description: 'About DeviceApps: a licensed Dubai mobile app development company with 13+ years, 700+ projects and clients across Dubai, Abu Dhabi and the UAE.',
-  alternates: { canonical: '/about/' },
-};
+export const metadata = pageMeta({
+  title: 'About DeviceApps | Licensed App Developers in Dubai, UAE',
+  description: 'Meet DeviceApps: a licensed Dubai app development team with 13+ years, 700+ projects and 150+ clients across Dubai, Abu Dhabi and the UAE.',
+  path: '/about/',
+});
 
 export default function Page() {
   const ld = { '@context': 'https://schema.org', '@graph': [
