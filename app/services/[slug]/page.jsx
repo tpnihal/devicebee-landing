@@ -1,3 +1,4 @@
+import { pageMeta } from '../../../components/seo.js';
 import { ServiceDetail } from '../../../components/ServicePage.jsx';
 import { allServices } from '../../../components/content.js';
 import { SITE_URL } from '../../../components/data.js';
@@ -11,11 +12,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const s = allServices.find((x) => x.slug === slug);
-  return {
-    title: s.seo,
-    description: s.desc,
-    alternates: { canonical: `/services/${slug}/` },
-  };
+  return pageMeta({ title: s.seo, description: s.desc, path: `/services/${slug}/` });
 }
 
 export default async function Page({ params }) {

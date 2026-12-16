@@ -1,3 +1,4 @@
+import { pageMeta } from '../../../components/seo.js';
 import { BlogPost } from '../../../components/InfoPages.jsx';
 import { posts } from '../../../components/blogData.js';
 import { SITE_URL } from '../../../components/data.js';
@@ -8,7 +9,7 @@ export function generateStaticParams() { return posts.map((p) => ({ slug: p.slug
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const p = posts.find((x) => x.slug === slug);
-  return { title: `${p.title} | DeviceApps`, description: p.desc, alternates: { canonical: `/blog/${slug}/` } };
+  return pageMeta({ title: `${p.title} | DeviceApps`, description: p.desc, path: `/blog/${slug}/`, type: 'article' });
 }
 
 export default async function Page({ params }) {

@@ -1,3 +1,4 @@
+import { pageMeta } from '../../components/seo.js';
 import { locationList } from '../../components/locations.jsx';
 import { ServiceDetail } from '../../components/ServicePage.jsx';
 import { SITE_URL } from '../../components/data.js';
@@ -5,7 +6,7 @@ import { SITE_URL } from '../../components/data.js';
 const slug = 'mobile-app-development-london';
 const s = locationList.find((x) => x.slug === slug);
 
-export const metadata = { title: s.seo, description: s.desc, alternates: { canonical: `/${slug}/` } };
+export const metadata = pageMeta({ title: s.seo, description: s.desc, path: `/${slug}/` });
 
 export default function Page() {
   const ld = {

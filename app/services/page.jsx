@@ -1,10 +1,11 @@
+import { pageMeta } from '../../components/seo.js';
 import { ServicesIndex } from '../../components/ServicePage.jsx';
 
-export const metadata = {
+export const metadata = pageMeta({
   title: 'Mobile, Web & AI Development Services in Dubai | DeviceApps',
   description: 'Explore DeviceApps services in Dubai: iOS and Android apps, Flutter, web, e-commerce, enterprise software, cloud and UI/UX design.',
-  alternates: { canonical: '/services/' },
-};
+  path: '/services/',
+});
 
 export default function Page() {
   return <ServicesIndex />;
